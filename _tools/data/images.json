@@ -466,11 +466,11 @@
   "h": 846,
   "lg": "assets/img/blog-libro-lg.webp"
  },
- "assets/img/catalogo/EaU8eiNh3pqRhrL5mBE2.webp": {
-  "w": 1600,
-  "h": 900,
-  "lg": "assets/img/catalogo/EaU8eiNh3pqRhrL5mBE2-lg.webp",
-  "sm": "assets/img/catalogo/EaU8eiNh3pqRhrL5mBE2-sm.webp",
+ "assets/img/catalogo/prueba-mx095kel-1.webp": {
+  "w": 1276,
+  "h": 1600,
+  "lg": "assets/img/catalogo/prueba-mx095kel-1-lg.webp",
+  "sm": "assets/img/catalogo/prueba-mx095kel-1-sm.webp",
   "smw": 800
  },
  "assets/img/compromiso.webp": {
@@ -678,6 +678,13 @@
   "h": 683,
   "lg": "assets/img/productos/paloma-2-lg.webp",
   "sm": "assets/img/productos/paloma-2-sm.webp",
+  "smw": 800
+ },
+ "assets/img/tienda-hero.jpg": {
+  "w": 1500,
+  "h": 1000,
+  "lg": "assets/img/tienda-hero-lg.webp",
+  "sm": "assets/img/tienda-hero-sm.webp",
   "smw": 800
  },
  "assets/img/tree-nation-logo.png": {

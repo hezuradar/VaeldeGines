@@ -7,7 +7,8 @@ const countCat = (cat) => products.filter((p) => p.cat === cat).length;
 const countDisp = (d) => products.filter((p) => p.disponibilidad === d).length;
 
 module.exports = `
-<section class="page-header-simple">
+<section class="page-header-simple page-header--overlay">
+  <div class="page-header__bg"><img src="assets/img/tienda-hero.jpg" alt="" fetchpriority="high"></div>
   <div class="container">
     <p class="eyebrow eyebrow--center">Catálogo del taller</p>
     <h1 class="h2">Instrumentos, maderas<br><em>y conocimiento.</em></h1>
