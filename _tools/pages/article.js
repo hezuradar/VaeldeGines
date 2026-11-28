@@ -79,6 +79,10 @@ module.exports = function articlePage(a) {
     </article>
 
     <aside class="article-sidebar">
+      <div class="sidebar-card sidebar-summary">
+        <h3>Este artículo</h3>
+        <p>${a.resumen}</p>
+      </div>
       ${tocHtml}
       <div class="sidebar-card sidebar-cta">
         <h3>¿Hablamos del instrumento?</h3>

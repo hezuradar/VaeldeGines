@@ -38,6 +38,7 @@ function load() {
       title: escapeText(a.title || a.slug),
       wpTitle: escapeText(a.title || a.slug),
       excerpt,
+      resumen: escapeText(a.resumen || a.excerpt || content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 240)),
       date: a.date || iso.slice(0, 10),
       iso,
       filter: a.filter || 'lutheria',

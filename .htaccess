@@ -46,6 +46,7 @@ RewriteRule ^articulo\.html$ /blog-guitarra-clasica-vs-flamenca-luthier.html [R=
 RewriteRule ^producto\.html$ /producto-paloma.html [R=301,L,NE]
 RewriteRule ^m/?$ / [R=301,L,NE]
 RewriteRule ^m/(.+)$ /$1 [R=301,L,NE]
+RewriteRule ^los-mejores-materiales-para-cejuela/?$ /blog-los-mejores-materiales-para-cejuela.html [R=301,L,NE]
 RewriteRule ^pau-ferro/?$ /blog-pau-ferro.html [R=301,L,NE]
 RewriteRule ^cnc-en-la-lutheria/?$ /blog-cnc-en-la-lutheria.html [R=301,L,NE]
 RewriteRule ^guitarra-clasica-vs-flamenca-luthier/?$ /blog-guitarra-clasica-vs-flamenca-luthier.html [R=301,L,NE]

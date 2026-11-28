@@ -144,7 +144,9 @@ function showPreviewDialog() {
     <div class="container"><p class="eyebrow">${esc(label)}</p><h1 class="article-hero__title">${esc(title)}</h1>
     <div class="article__meta"><span>Por Ginés Martínez</span><span class="dot"></span><span>${date}</span></div></div>
   </section>
-  <section class="section section--tight"><div class="container article-layout"><article><div class="prose">${content}</div></article></div></section>
+  <section class="section section--tight"><div class="container article-layout"><article><div class="prose">${content}</div></article>
+  <aside class="article-sidebar"><div class="sidebar-card sidebar-summary"><h3>Este artículo</h3><p>${esc($('blog-resumen').value.trim() || $('blog-excerpt').value.trim())}</p></div></aside>
+  </div></section>
   </body></html>`;
   $('blogPreviewTitle').textContent = title;
   $('blogPreviewFrame').srcdoc = html;
@@ -163,6 +165,7 @@ function open(item) {
   $('blog-label').value = item ? (item.label || '') : '';
   $('blog-date').value = item ? String(item.iso || '2026-01-01').slice(0, 10) : new Date().toISOString().slice(0, 10);
   $('blog-excerpt').value = item ? (item.excerpt || '') : '';
+  $('blog-resumen').value = item ? (item.resumen || item.excerpt || '') : '';
   $('blog-image').value = item ? (item.image || '') : '';
   $('blog-publicado').checked = item ? item.publicado !== false : true;
   $('blogContent').innerHTML = content;
@@ -213,6 +216,7 @@ async function save(e) {
     const data = {
       id: currentId || `blog-${slug}`,
       slug, title, excerpt: excerpt.slice(0, 300),
+      resumen: $('blog-resumen').value.trim().slice(0, 500) || excerpt.slice(0, 240),
       date: new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }),
       iso, label, filter: 'lutheria', categories: [label],
       image: image || 'assets/img/workshop-1.jpg',

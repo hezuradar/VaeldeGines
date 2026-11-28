@@ -1534,6 +1534,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .article-sidebar { position: sticky; top: 110px; display: flex; flex-direction: column; gap: 30px; }
 .sidebar-card { padding: 26px; background: var(--cream); border: 1px solid var(--line); }
 .sidebar-card h3 { font-family: var(--sans); font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 16px; }
+.sidebar-summary p { font-size: 14px; line-height: 1.75; color: var(--ink-2); }
 .toc { display: flex; flex-direction: column; gap: 10px; }
 .toc a { font-size: 12.5px; color: var(--muted); line-height: 1.5; transition: color var(--fast), padding-left var(--fast); }
 .toc a:hover { color: var(--brass); padding-left: 4px; }
