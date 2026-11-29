@@ -33,5 +33,12 @@
   "autor": "Juan Antonio",
   "cargo": "Guitarrista",
   "activo": true
+ },
+ {
+  "id": "gonzalo-alamar",
+  "texto": "Acabo de recibir mi nueva Artemisa de Vael y no puedo estar más contento. Es preciosa, muy cómoda de tocar y tiene un sonido cálido y realmente bonito. Sin duda, ha sido todo un acierto. ¡Enhorabuena, Vael, por tu trabajo!",
+  "autor": "Gonzalo Alamar",
+  "cargo": "Guitarrista",
+  "activo": true
  }
 ]
