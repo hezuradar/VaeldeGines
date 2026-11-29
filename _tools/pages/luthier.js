@@ -4,7 +4,7 @@ const { contactUrl, icons, pageHero, ctaBand } = require('../layout');
 module.exports = `
 ${pageHero({
   eyebrow: 'Sobre mí',
-  title: 'Una historia que nace de<br><em>la curiosidad, la madera y la música.</em>',
+  title: 'Una historia que nace de la curiosidad, la madera y la música',
   text: `<p class="lead">Me llamo Ginés Martínez, aunque muchos me conocen como Vael de Ginés. Soy luthier, artesano y, sobre todo, una persona que siempre ha sentido curiosidad por descubrir cómo se hacen las cosas.</p>
 <p>Nací en un pequeño pueblo del Campo de Cartagena. Desde muy joven sentí fascinación por los instrumentos musicales. Lo que comenzó como curiosidad por reparar, modificar y experimentar con mis propias guitarras terminó convirtiéndose, poco a poco, en una vocación que cambiaría mi vida.</p>
 <p>Mi camino en la luthería me llevó a conocer talleres, maestros y diferentes formas de entender el oficio. Durante años me formé, viajé, aprendí y descubrí que detrás de cada instrumento existe mucho más que madera, herramientas y técnica. Existe historia, sensibilidad, paciencia y una manera particular de mirar el mundo.</p>
