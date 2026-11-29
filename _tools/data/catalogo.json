@@ -76,7 +76,7 @@
   "disponibilidad": "encargo",
   "orden": 1,
   "publicado": true,
-  "novedad": true,
+  "novedad": false,
   "lema": "Maestría orgánica",
   "resumen": "Una oda a las profundidades del océano. Proyección armónica colosal, cedro canadiense, koa hawaiana y detalles en pan de oro.",
   "portada": true,
@@ -87,7 +87,7 @@
    "assets/img/productos/golden-whale-2.jpg",
    "assets/img/productos/golden-whale-3.jpg"
   ],
-  "actualizado": "2026-11-28T13:34:31.719Z"
+  "actualizado": "2026-11-29T16:03:43.153Z"
  },
  {
   "slug": "freya",
