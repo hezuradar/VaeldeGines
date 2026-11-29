@@ -12,5 +12,12 @@
   "autor": "Germà Català",
   "cargo": "Guitarrista",
   "activo": true
+ },
+ {
+  "id": "nino",
+  "texto": "Five stars in every sense of the word. I visited Ginés’s workshop for a minor repair on my travel guitar, and it was an excellent experience. His lutherie workshop is fascinating, and he repaired my guitar with exceptional precision and efficiency. I hope to have the opportunity to purchase one of his guitars in the future. Thank you, Mr. Ginés",
+  "autor": "Nino",
+  "cargo": "Guitarrista",
+  "activo": true
  }
 ]
