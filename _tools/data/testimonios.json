@@ -61,5 +61,12 @@
   "autor": "Alvaro",
   "cargo": "Guitarrista -  Músico de folk",
   "activo": true
+ },
+ {
+  "id": "banda-maestro-agapito-verdeguer",
+  "texto": "Excelente trabajo de restauración en una guitarra de palillo de más de 100 años. Ginés realizó una reparación integral, respetando y conservando su aspecto original y las marcas propias del paso del tiempo. Un trabajo magnífico que demuestra un gran respeto por la historia del instrumento. ¡Muchas gracias!",
+  "autor": "Banda Maestro Agapito Verdeguer",
+  "cargo": "Agrupación musical",
+  "activo": true
  }
 ]
