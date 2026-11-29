@@ -491,9 +491,6 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .page-hero--long { align-items: start; }
 .page-hero--long .page-hero__media { position: sticky; top: 120px; }
 .page-hero--long .page-hero__title { font-size: clamp(2.1rem, 3.4vw, 3.2rem); line-height: 1.02; }
-.page-hero--long .page-hero__text { font-family: var(--serif); font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.6; max-width: 60ch; }
-.page-hero--long .page-hero__text .lead { font-size: clamp(1.3rem, 1.8vw, 1.55rem); line-height: 1.45; }
-.page-hero--long .page-hero__text h2 { margin-top: 34px; font-size: clamp(1.6rem, 2.2vw, 2rem); }
 .page-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 32px; }
 .page-hero__media { position: relative; }
 .page-hero__media img {
