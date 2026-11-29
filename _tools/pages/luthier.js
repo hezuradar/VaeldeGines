@@ -4,36 +4,29 @@ const { contactUrl, icons, pageHero, ctaBand } = require('../layout');
 module.exports = `
 ${pageHero({
   eyebrow: 'El taller · Los Alcázares, Murcia',
-  title: 'El oficio detrás<br><em>del instrumento.</em>',
-  text: 'Soy Ginés Martínez, luthier artesanal y creador de Vael de Ginés. En mi taller construyo guitarras personalizadas e instrumentos de folclore, combinando el conocimiento del oficio, la selección de materiales y el trabajo manual.',
+  title: 'Sobre mí',
+  text: `<p class="lead">Una historia que nace de la curiosidad, la madera y la música</p>
+<p>Me llamo Ginés Martínez, aunque muchos me conocen como Vael de Ginés. Soy luthier, artesano y, sobre todo, una persona que siempre ha sentido curiosidad por descubrir cómo se hacen las cosas.</p>
+<p>Nací en un pequeño pueblo del Campo de Cartagena. Desde muy joven sentí fascinación por los instrumentos musicales. Lo que comenzó como curiosidad por reparar, modificar y experimentar con mis propias guitarras terminó convirtiéndose, poco a poco, en una vocación que cambiaría mi vida.</p>
+<p>Mi camino en la luthería me llevó a conocer talleres, maestros y diferentes formas de entender el oficio. Durante años me formé, viajé, aprendí y descubrí que detrás de cada instrumento existe mucho más que madera, herramientas y técnica. Existe historia, sensibilidad, paciencia y una manera particular de mirar el mundo.</p>
+<p>Con el tiempo, aquella inquietud de adolescente se convirtió en mi profesión y en mi forma de vida. Mi taller es el lugar donde conviven la tradición, la experimentación y la búsqueda constante de algo nuevo. Un espacio donde sigo aprendiendo cada día, porque creo que este oficio nunca deja de enseñarte.</p>
+<h2>El nacimiento de Vael</h2>
+<p>Encontrar un nombre que representara mi identidad y mi manera de entender el oficio fue una búsqueda larga. Quería algo que fuera más allá de un nombre comercial; algo que tuviera una historia, un significado y una esencia propia.</p>
+<p>Fue entonces cuando descubrí a Vaelico, una divinidad de origen vetón vinculada a los bosques, la naturaleza y el mundo espiritual. Su simbolismo, unido a la posible relación etimológica con el lobo, nos inspiró para dar forma al nombre Vael.</p>
+<p>En aquella historia encontré algo que sentíamos muy cercano: la conexión con la naturaleza, el respeto por aquello que nos rodea y la idea de que no podemos crear sin ser conscientes de lo que tomamos del mundo.</p>
+<p>Así nació Vael. Una identidad que representa mi manera de entender la artesanía y mi relación con la naturaleza. El respeto por los materiales, el aprovechamiento responsable de la madera y la convicción de que nuestras manos deben crear, pero también cuidar.</p>
+<h2>El camino continúa</h2>
+<p>Desde entonces, han pasado muchos años, muchas horas de taller, aprendizajes, dificultades y momentos que han marcado mi camino. También llegaron reconocimientos que agradezco profundamente, pero que nunca han cambiado lo esencial: sigo siendo aquel joven que quería descubrir cómo se construían los instrumentos.</p>
+<p>Hoy, la luthería es mucho más que mi profesión. Es mi forma de expresarme, de conectar con la música, con la historia y con la naturaleza. Es una manera de dejar algo de mí en cada trabajo y de seguir aprendiendo de un oficio que nunca deja de sorprenderme.</p>
+<p>Y, al final, todo sigue teniendo el mismo origen: la curiosidad, las ganas de crear y el respeto por aquello que nos inspira.</p>
+<p><strong>Soy Ginés. Soy Vael de Ginés. Y esta es mi historia.</strong></p>`,
   actions: `<a class="btn" href="${contactUrl('Visita al taller')}">Visitar el taller ${icons.arrow}</a><a class="link-arrow" href="#proceso">Conocer el proceso ${icons.arrow}</a>`,
   image: 'assets/img/luthier-portrait.jpg',
   alt: 'Ginés Martínez, luthier artesanal de Vael de Ginés',
   caption: 'Ginés Martínez · Luthier',
-  portrait: true
+  portrait: true,
+  className: 'page-hero--long'
 })}
-
-<section class="section">
-  <div class="container split split--media-right">
-    <div class="split__body reveal">
-      <p class="eyebrow">Una vida junto a la madera</p>
-      <h2 class="h2">Cada instrumento tiene<br><em>una historia que contar.</em></h2>
-      <p class="lead">Vael de Ginés nace en Los Alcázares, un pueblo costero del Mar Menor, del deseo de construir instrumentos con identidad propia y de mantener vivo un oficio que se aprende con las manos.</p>
-      <p class="text-muted">Como luthier artesanal, entiendo cada instrumento como un proyecto único. Desde las guitarras diseñadas junto a cada músico hasta la construcción de instrumentos tradicionales, mi trabajo busca unir calidad artesanal, personalidad y respeto por la cultura musical.</p>
-      <p class="text-muted">El taller es un espacio de conversación, pruebas y decisiones compartidas. Allí se eligen las maderas, se trazan los planos, se ajusta la acción y se escucha por primera vez el instrumento terminado.</p>
-      <div class="split__signature">
-        <img src="assets/img/luthier-portrait.jpg" alt="Retrato de Ginés Martínez" loading="lazy">
-        <div><strong>Ginés Martínez</strong><span>Luthier · Vael de Ginés</span></div>
-      </div>
-    </div>
-    <div class="split__media reveal" data-delay="1">
-      <div class="split__frame">
-        <img src="assets/img/workshop-3.jpg" alt="Ginés Martínez trabajando en el banco del taller" loading="lazy">
-      </div>
-      <p class="split__caption">El taller · Los Alcázares, Murcia</p>
-    </div>
-  </div>
-</section>
 
 <section class="section section--warm">
   <div class="container quote-block reveal">

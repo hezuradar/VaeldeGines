@@ -484,6 +484,11 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 .page-hero__title { font-size: clamp(2.7rem, 5vw, 4.6rem); line-height: .96; }
 .page-hero__text { margin-top: 24px; max-width: 54ch; color: var(--ink-2); }
+.page-hero__text .lead { font-size: clamp(1.02rem, 1.4vw, 1.18rem); color: var(--ink); }
+.page-hero__text p + p { margin-top: 14px; }
+.page-hero__text h2 { margin-top: 30px; font-size: clamp(1.4rem, 2.2vw, 1.85rem); }
+.page-hero--long { align-items: start; }
+.page-hero--long .page-hero__media { position: sticky; top: 120px; }
 .page-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 32px; }
 .page-hero__media { position: relative; }
 .page-hero__media img {

@@ -253,15 +253,15 @@ ${tabbar(active)}
 
 /* ---------- Componentes reutilizables ---------- */
 
-function pageHero({ eyebrow, title, text, actions = '', image, alt, caption = '', portrait = false, breadcrumbs = '' }) {
+function pageHero({ eyebrow, title, text, actions = '', image, alt, caption = '', portrait = false, breadcrumbs = '', className = '' }) {
   return `
   ${breadcrumbs ? `<div class="container">${breadcrumbs}</div>` : ''}
   <section class="page-hero">
-    <div class="container page-hero__grid">
+    <div class="container page-hero__grid${className ? ` ${className}` : ''}">
       <div>
         <p class="eyebrow">${eyebrow}</p>
         <h1 class="page-hero__title">${title}</h1>
-        <p class="page-hero__text">${text}</p>
+        <div class="page-hero__text">${text}</div>
         ${actions ? `<div class="page-hero__actions">${actions}</div>` : ''}
       </div>
       <div class="page-hero__media${portrait ? ' page-hero__media--portrait' : ''}">
