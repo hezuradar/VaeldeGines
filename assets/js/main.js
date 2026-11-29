@@ -307,15 +307,20 @@
           body: new FormData(form),
           headers: { Accept: 'application/json' }
         });
-        if (!response.ok) throw new Error('Respuesta ' + response.status);
-        const data = await response.json().catch(() => ({}));
+        const raw = await response.text();
+        let data = {};
+        try { data = JSON.parse(raw); } catch (e) { /* respuesta no JSON */ }
+        if (!response.ok) throw new Error(data.error || data.message || raw.slice(0, 140) || ('HTTP ' + response.status));
         if (data.success === 'false' || data.error) throw new Error(data.error || 'No se pudo enviar');
         form.reset();
         formNotice(form, form.classList.contains('newsletter')
           ? 'Suscripción registrada. Gracias por seguir el taller.'
           : 'Gracias por escribir. Te responderé personalmente en un plazo de 24–48 h laborables.', false);
       } catch (error) {
-        formNotice(form, 'No se ha podido enviar. Escríbeme a vaeldeginesweb@gmail.com o llama al +34 609 302 713.', true);
+        const reason = error && error.message ? String(error.message) : 'desconocido';
+        console.error('Error al enviar el formulario:', reason);
+        const debug = new URLSearchParams(location.search).has('debug');
+        formNotice(form, 'No se ha podido enviar' + (debug ? ' (' + reason + ')' : '') + '. Escríbeme a vaeldeginesweb@gmail.com o llama al +34 609 302 713.', true);
       } finally {
         if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
       }
