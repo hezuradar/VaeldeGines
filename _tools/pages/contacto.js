@@ -2,7 +2,8 @@
 const { SITE, icons } = require('../layout');
 
 module.exports = `
-<section class="page-header-simple">
+<section class="page-header-simple page-header--overlay">
+  <div class="page-header__bg"><img src="assets/img/contacto-hero.jpg" alt="" fetchpriority="high"></div>
   <div class="container">
     <p class="eyebrow eyebrow--center">Contacto</p>
     <h1 class="h2">Hablemos de <em>tu instrumento.</em></h1>

@@ -487,6 +487,13 @@
   "sm": "assets/img/compromiso-sm.webp",
   "smw": 800
  },
+ "assets/img/contacto-hero.jpg": {
+  "w": 1200,
+  "h": 896,
+  "lg": "assets/img/contacto-hero-lg.webp",
+  "sm": "assets/img/contacto-hero-sm.webp",
+  "smw": 800
+ },
  "assets/img/craft-hands.jpg": {
   "w": 1023,
   "h": 1023,
