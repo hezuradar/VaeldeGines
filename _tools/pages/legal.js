@@ -53,11 +53,11 @@ module.exports = `
         <h3>Conservación</h3>
         <p>Los datos se conservan durante el tiempo necesario para atender la consulta y, si existe encargo, durante los plazos legales aplicables. Después se eliminan o se anonimizan.</p>
         <h3>Destinatarios</h3>
-        <p>No se ceden datos a terceros salvo obligación legal o necesidad imprescindible para prestar el servicio (por ejemplo, transporte del instrumento), en cuyo caso se informará al cliente.</p>
+        <p>Los datos se envían a ${SITE.email} a través del servicio FormSubmit.co, que actúa como encargado del tratamiento únicamente para entregar el correo. No se ceden a otros terceros salvo obligación legal o necesidad imprescindible para prestar el servicio (por ejemplo, transporte del instrumento), en cuyo caso se informará al cliente.</p>
         <h3>Derechos</h3>
         <p>Puedes solicitar el acceso, la rectificación, la supresión, la limitación, la portabilidad o la oposición al tratamiento escribiendo a ${SITE.email}. También puedes presentar una reclamación ante la Agencia Española de Protección de Datos.</p>
         <h3>Newsletter</h3>
-        <p>Si te suscribes a la newsletter, el correo se utilizará únicamente para enviar novedades del taller. Puedes darte de baja en cualquier momento desde el enlace incluido en cada envío.</p>
+        <p>Si te suscribes a la newsletter, tu correo se envía a ${SITE.email} a través de FormSubmit.co y se utiliza únicamente para enviar novedades del taller. Puedes darte de baja en cualquier momento escribiendo a ${SITE.email}.</p>
       </section>
 
       <section class="legal-section" id="cookies">

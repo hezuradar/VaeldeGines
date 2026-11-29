@@ -44,7 +44,10 @@ module.exports = `
       <p class="eyebrow">Escríbeme</p>
       <h2 class="h2" style="margin-bottom:28px">El primer paso es<br><em>contarlo.</em></h2>
 
-      <form class="form" data-demo novalidate>
+      <form class="form" data-contact-form novalidate action="https://formsubmit.co/ajax/luthier@vaeldegines.com" method="POST">
+        <input type="hidden" name="_subject" value="Consulta desde la web · Vael de Ginés">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_gotcha" tabindex="-1" autocomplete="off">
         <div class="field">
           <label for="nombre">Nombre y apellidos *</label>
           <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required>
@@ -83,7 +86,7 @@ module.exports = `
         <div class="field--full">
           <button class="btn" type="submit">Enviar consulta ${icons.arrow}</button>
         </div>
-        <p class="form__note">* Campos obligatorios. Este formulario es una demostración estática: no envía datos a ningún servidor.</p>
+        <p class="form__note">* Campos obligatorios. Tus datos se usan únicamente para responder a tu consulta. Consulta la <a href="legal.html#privacidad">política de privacidad</a>.</p>
         <div class="form__success" role="status" tabindex="-1"></div>
       </form>
     </div>

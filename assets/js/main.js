@@ -276,21 +276,49 @@
     });
   }
 
-  /* ---------- Formularios (demostración) ---------- */
-  $$('form[data-demo]').forEach((form) => {
-    form.addEventListener('submit', (e) => {
+  /* ---------- Formularios: envío real al correo del taller ---------- */
+  const formNotice = (form, text, isError) => {
+    const notice = form.classList.contains('newsletter')
+      ? $('small', form)
+      : $('.form__success', form);
+    if (!notice) return;
+    notice.textContent = text;
+    notice.setAttribute('role', 'status');
+    notice.setAttribute('tabindex', '-1');
+    notice.classList.toggle('is-error', !!isError);
+    if (!form.classList.contains('newsletter')) form.classList.add('is-sent');
+    notice.focus?.();
+  };
+
+  $$('form[data-contact-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
       }
-      form.classList.add('is-sent');
-      const success = $('.form__success', form);
-      if (success) {
-        success.textContent = 'Gracias por escribir. Te responderé personalmente en un plazo de 24–48 h laborables.';
-        success.focus?.();
+      const button = $('button[type="submit"]', form);
+      if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+      formNotice(form, 'Enviando…', false);
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+        if (!response.ok) throw new Error('Respuesta ' + response.status);
+        const data = await response.json().catch(() => ({}));
+        if (data.success === 'false' || data.error) throw new Error(data.error || 'No se pudo enviar');
+        form.reset();
+        formNotice(form, form.classList.contains('newsletter')
+          ? 'Suscripción registrada. Gracias por seguir el taller.'
+          : 'Gracias por escribir. Te responderé personalmente en un plazo de 24–48 h laborables.', false);
+      } catch (error) {
+        formNotice(form, 'No se ha podido enviar. Escríbeme a luthier@vaeldegines.com o llama al +34 609 302 713.', true);
+      } finally {
+        if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
       }
-      form.reset();
     });
   });
 
@@ -329,19 +357,4 @@
       sections.forEach((s) => observer.observe(s));
     }
   }
-
-  /* ---------- Newsletter ---------- */
-  $$('.newsletter').forEach((form) => {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const input = $('input[type="email"]', form);
-      if (input && input.checkValidity()) {
-        const small = $('small', form);
-        if (small) small.textContent = 'Suscripción registrada. Gracias por seguir el taller.';
-        form.reset();
-      } else if (input) {
-        input.reportValidity();
-      }
-    });
-  });
 })();
