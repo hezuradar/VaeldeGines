@@ -68,5 +68,12 @@
   "autor": "Banda Maestro Agapito Verdeguer",
   "cargo": "Agrupación musical",
   "activo": true
+ },
+ {
+  "id": "javier-gil",
+  "texto": "Un gran profesional, tanto en la construcción como en la restauración de instrumentos de cuerda. Estoy muy satisfecho con el trabajo de restauración de una guitarra de más de 200 años y también con el guitarro murciano de cinco cuerdas que Ginés construyó para mí. Se nota su pasión por el oficio y el cuidado que pone en cada instrumento. Totalmente recomendable.",
+  "autor": "Javier Gil",
+  "cargo": "Guitarrista · Músico tradicional",
+  "activo": true
  }
 ]
