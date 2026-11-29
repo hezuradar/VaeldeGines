@@ -75,5 +75,12 @@
   "autor": "Javier Gil",
   "cargo": "Guitarrista · Músico tradicional",
   "activo": true
+ },
+ {
+  "id": "teo-martinez",
+  "texto": "Siempre atento, cercano y eficiente. Ginés es un gran luthier y todo un referente en la comarca del Mar Menor. Destaca especialmente por su trabajo y conocimiento de los instrumentos folclóricos y tradicionales. Un auténtico valor para la música y la artesanía de nuestra tierra.",
+  "autor": "Teo Martínez",
+  "cargo": "guitarra, la música antigua y folclore",
+  "activo": true
  }
 ]
