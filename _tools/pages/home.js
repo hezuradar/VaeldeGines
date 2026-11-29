@@ -9,6 +9,9 @@ const tarjetasColeccion = (descOf) => guitarrasPortada.map((p, i) => guitarCard(
 })).join('\n');
 const articles = require('../data/blog');
 const testimonios = require('../data/testimonios');
+// Datos del bosque de Tree Nation, actualizados periódicamente por .github/workflows/impacto.yml.
+const impacto = require('../data/impacto.json');
+const fmtImpacto = (n) => Number(n).toFixed(2).replace('.', ',');
 const bySlug = Object.fromEntries(articles.map((a) => [a.slug, a]));
 const blogTeaser = (slug) => {
   const a = bySlug[slug];
@@ -103,30 +106,30 @@ module.exports = `
       <p class="eyebrow">Compromiso con el medio ambiente</p>
       <h2 class="h2">Cada guitarra deja<br><em>una huella positiva.</em></h2>
       <p class="lead">La madera que uso tiene una segunda vida. Colaboro con Tree Nation para compensar la huella de carbono del taller y devolver al planeta parte de lo que recibe de él.</p>
-      <p class="text-muted measure">En el bosque de Vael de Ginés ya se han plantado <strong>129 árboles</strong> y se han capturado <strong>14,92 toneladas de CO₂</strong> en proyectos de reforestación en Tanzania, Madagascar y Senegal.</p>
+      <p class="text-muted measure">En el bosque de Vael de Ginés ya se han plantado <strong>${impacto.arboles} árboles</strong> y se han capturado <strong>${fmtImpacto(impacto.co2)} toneladas de CO₂</strong> en proyectos de reforestación en Tanzania, Madagascar y Senegal.</p>
       <a class="btn" href="https://tree-nation.com/es/perfil/impacto/vael-de-gines?code=64f099c2343b7&amp;version=v1&amp;utm_source=widget&amp;utm_medium=referral&amp;utm_campaign=net-zero-website&amp;utm_term=660287" target="_blank" rel="noopener"><img src="assets/img/tree-nation-logo.png" alt="Tree Nation" width="640" height="147">Ver el bosque en Tree Nation ${icons.arrow}</a>
     </div>
 
     <div class="compromiso__visual reveal" data-delay="1">
       <img src="assets/img/compromiso.webp" alt="Manos sosteniendo tierra con una planta joven" loading="lazy">
       <div class="compromiso__rings">
-        <div class="impact-ring impact-ring--green" data-value="14.92" data-decimals="2" data-percent="75">
+        <div class="impact-ring impact-ring--green" data-value="${impacto.co2}" data-decimals="2" data-percent="75">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <circle class="impact-ring__track" cx="60" cy="60" r="52"></circle>
             <circle class="impact-ring__bar" cx="60" cy="60" r="52"></circle>
           </svg>
           <div class="impact-ring__label">
-            <strong data-count>14,92</strong>
+            <strong data-count>${fmtImpacto(impacto.co2)}</strong>
             <span>t CO₂ capturado</span>
           </div>
         </div>
-        <div class="impact-ring" data-value="129" data-decimals="0" data-percent="65">
+        <div class="impact-ring" data-value="${impacto.arboles}" data-decimals="0" data-percent="65">
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <circle class="impact-ring__track" cx="60" cy="60" r="52"></circle>
             <circle class="impact-ring__bar" cx="60" cy="60" r="52"></circle>
           </svg>
           <div class="impact-ring__label">
-            <strong data-count>129</strong>
+            <strong data-count>${impacto.arboles}</strong>
             <span>árboles plantados</span>
           </div>
         </div>

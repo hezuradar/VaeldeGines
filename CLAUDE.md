@@ -24,6 +24,7 @@ Este documento describe **cómo está construida la web ahora**. Cualquier cambi
 - **Firestore NO guarda productos**: solo el documento `adminConfig/github` con el token de GitHub del panel. No migrar el catálogo a Firestore.
 - Estado actual del repositorio: `catalogo.json` tiene 12 entradas (incluye una pieza de prueba `prueba` creada desde el panel y `libro-guitarra-lutheria` despublicada); el build publica 10 y la colección de portada cuenta 6 guitarras.
 - Las opiniones de la portada viven en `_tools/data/testimonios.json` (también editables desde `/admin`, sección «Opiniones»): `{id, texto, autor, cargo, activo}`. `_tools/data/testimonios.js` las normaliza y escapa; la portada muestra las activas en un carrusel.
+- Los datos del bosque de Tree Nation de la sección «Compromiso» viven en `_tools/data/impacto.json` (`arboles`, `co2`, `actualizado`). `.github/workflows/impacto.yml` consulta cada 10 minutos la API pública `https://api.tree-nation.com/profiles/vael-de-gines` (cabecera `X-API-VERSION: 1`) mediante `_tools/update-impact.js` y hace commit solo si los valores cambian; ese push dispara `publicar.yml`. La API no envía cabeceras CORS, por eso no se llama desde el navegador.
 
 ## 3. Panel de administración y publicación
 
