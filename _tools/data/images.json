@@ -461,6 +461,13 @@
   "sm": "assets/img/blog/ziricote-portada-sm.webp",
   "smw": 800
  },
+ "assets/img/blog-hero.jpg": {
+  "w": 1200,
+  "h": 896,
+  "lg": "assets/img/blog-hero-lg.webp",
+  "sm": "assets/img/blog-hero-sm.webp",
+  "smw": 800
+ },
  "assets/img/blog-libro.jpg": {
   "w": 650,
   "h": 846,

@@ -14,7 +14,8 @@ const filters = [
 ].filter((f) => f[2] > 0);
 
 module.exports = `
-<section class="page-header-simple">
+<section class="page-header-simple page-header--overlay">
+  <div class="page-header__bg"><img src="assets/img/blog-hero.jpg" alt="" fetchpriority="high"></div>
   <div class="container">
     <p class="eyebrow eyebrow--center">Cuaderno del taller</p>
     <h1 class="h2">Historias, maderas<br><em>y oficio.</em></h1>
