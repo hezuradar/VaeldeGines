@@ -89,10 +89,6 @@ module.exports = function articlePage(a) {
         <p>Si este artículo te ha dado ideas, cuéntame qué tienes en mente. Estudiaremos el proyecto contigo.</p>
         <a class="btn btn--light btn--sm" href="contacto.html">Hablar con el luthier ${icons.arrow}</a>
       </div>
-      <div class="sidebar-card">
-        <h3>Artículo original</h3>
-        <p style="font-size:12.5px;color:var(--muted);line-height:1.6">Publicado en el blog de Vael de Ginés. <a href="${a.link}" target="_blank" rel="noopener" style="color:var(--walnut);border-bottom:1px solid var(--brass)">Ver fuente original</a>.</p>
-      </div>
     </aside>
   </div>
 </section>
