@@ -472,13 +472,14 @@
   "disponibilidad": "encargo",
   "orden": 11,
   "publicado": true,
+  "novedad": false,
   "lema": "",
   "resumen": "",
-  "portada": true,
+  "portada": false,
   "image": "assets/img/catalogo/prueba-mx095kel-1.webp",
   "gallery": [
    "assets/img/catalogo/prueba-mx095kel-1.webp"
   ],
-  "actualizado": "2026-11-28T13:13:23.098Z"
+  "actualizado": "2026-11-29T13:23:28.681Z"
  }
 ]
