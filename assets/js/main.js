@@ -311,7 +311,7 @@
         let data = {};
         try { data = JSON.parse(raw); } catch (e) { /* respuesta no JSON */ }
         if (!response.ok) throw new Error(data.error || data.message || raw.slice(0, 140) || ('HTTP ' + response.status));
-        if (data.success === 'false' || data.error) throw new Error(data.error || 'No se pudo enviar');
+        if (data.success === 'false' || data.error) throw new Error(data.error || data.message || 'No se pudo enviar');
         form.reset();
         formNotice(form, form.classList.contains('newsletter')
           ? 'Suscripción registrada. Gracias por seguir el taller.'
