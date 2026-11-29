@@ -377,7 +377,8 @@
   ],
   "disponibilidad": "inmediata",
   "orden": 8,
-  "publicado": true
+  "publicado": false,
+  "actualizado": "2026-11-29T13:27:32.682Z"
  },
  {
   "slug": "libro-guitarra-lutheria",
