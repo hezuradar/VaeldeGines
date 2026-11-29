@@ -319,8 +319,7 @@
       } catch (error) {
         const reason = error && error.message ? String(error.message) : 'desconocido';
         console.error('Error al enviar el formulario:', reason);
-        const debug = new URLSearchParams(location.search).has('debug');
-        formNotice(form, 'No se ha podido enviar' + (debug ? ' (' + reason + ')' : '') + '. Escríbeme a vaeldeginesweb@gmail.com o llama al +34 609 302 713.', true);
+        formNotice(form, 'No se ha podido enviar (' + reason + '). Escríbeme a vaeldeginesweb@gmail.com o llama al +34 609 302 713.', true);
       } finally {
         if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
       }
