@@ -315,7 +315,7 @@
           ? 'Suscripción registrada. Gracias por seguir el taller.'
           : 'Gracias por escribir. Te responderé personalmente en un plazo de 24–48 h laborables.', false);
       } catch (error) {
-        formNotice(form, 'No se ha podido enviar. Escríbeme a luthier@vaeldegines.com o llama al +34 609 302 713.', true);
+        formNotice(form, 'No se ha podido enviar. Escríbeme a vaeldeginesweb@gmail.com o llama al +34 609 302 713.', true);
       } finally {
         if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
       }

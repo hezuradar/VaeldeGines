@@ -44,7 +44,7 @@ module.exports = `
       <p class="eyebrow">Escríbeme</p>
       <h2 class="h2" style="margin-bottom:28px">El primer paso es<br><em>contarlo.</em></h2>
 
-      <form class="form" data-contact-form novalidate action="https://formsubmit.co/ajax/luthier@vaeldegines.com" method="POST">
+      <form class="form" data-contact-form novalidate action="https://formsubmit.co/ajax/vaeldeginesweb@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="Consulta desde la web · Vael de Ginés">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_gotcha" tabindex="-1" autocomplete="off">

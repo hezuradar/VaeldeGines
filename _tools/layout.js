@@ -139,7 +139,7 @@ function footer() {
             <a href="${SITE.phoneHref}">${icons.phone}<span>${SITE.phone}</span></a>
             <div>${icons.pin}<span>Los Alcázares, Murcia<br><small class="text-muted">Visitas con cita previa</small></span></div>
           </div>
-          <form class="newsletter" data-contact-form novalidate action="https://formsubmit.co/ajax/luthier@vaeldegines.com" method="POST">
+          <form class="newsletter" data-contact-form novalidate action="https://formsubmit.co/ajax/vaeldeginesweb@gmail.com" method="POST">
             <input type="hidden" name="_subject" value="Nueva suscripción · Newsletter del taller">
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_gotcha" tabindex="-1" autocomplete="off">
