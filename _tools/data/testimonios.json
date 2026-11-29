@@ -47,5 +47,12 @@
   "autor": "Carolina",
   "cargo": "Amante de la música · Guitarrista",
   "activo": true
+ },
+ {
+  "id": "antonio",
+  "texto": "Conozco a Ginés desde hace muchos años y mi experiencia en su taller siempre ha sido excelente. Acudí a él para hacer unos huesos nuevos para el puente de mi guitarra y trabajó conmigo hasta encontrar la altura perfecta. Es una persona que transmite la pasión que siente por su oficio y que cuida cada detalle para conseguir que el cliente quede completamente satisfecho. Un gran profesional y totalmente recomendable",
+  "autor": "Antonio",
+  "cargo": "Guitarrista",
+  "activo": true
  }
 ]
