@@ -40,5 +40,12 @@
   "autor": "Gonzalo Alamar",
   "cargo": "Guitarrista",
   "activo": true
+ },
+ {
+  "id": "carolina",
+  "texto": "Los instrumentos de Vael son auténticas obras de arte, tanto por su belleza estética como por su calidad sonora. Además, el trato y la atención recibida han sido excelentes. Ginés es un gran profesional que cuida cada detalle de su trabajo. Totalmente recomendable.",
+  "autor": "Carolina",
+  "cargo": "Amante de la música · Guitarrista",
+  "activo": true
  }
 ]
