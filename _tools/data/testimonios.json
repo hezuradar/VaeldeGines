@@ -5,5 +5,12 @@
   "autor": "Beatriz Méndez",
   "cargo": "Violonchelista de cámara",
   "activo": true
+ },
+ {
+  "id": "germa-catala",
+  "texto": "Excelente trato y calidad. He adquirido dos instrumentos y he reparado otro, y estoy muy contento con el resultado final.",
+  "autor": "Germà Català",
+  "cargo": "Guitarrista",
+  "activo": true
  }
 ]
