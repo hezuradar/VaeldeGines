@@ -54,5 +54,12 @@
   "autor": "Antonio",
   "cargo": "Guitarrista",
   "activo": true
+ },
+ {
+  "id": "alvaro",
+  "texto": "¡Un gran maestro! Instrumentos de gran calidad, con un sonido excelente y construidos mediante procesos completamente artesanales. Se nota el cuidado y la dedicación que hay detrás de cada instrumento.",
+  "autor": "Alvaro",
+  "cargo": "Guitarrista -  Músico de folk",
+  "activo": true
  }
 ]
