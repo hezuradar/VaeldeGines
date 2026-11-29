@@ -26,5 +26,12 @@
   "autor": "Anthony",
   "cargo": "International Customer · Guitar Owner",
   "activo": true
+ },
+ {
+  "id": "juan-antonio",
+  "texto": "Un gran profesional de la luthería. Me hizo un guitarro tenor espectacular, tanto visualmente como de sonido.",
+  "autor": "Juan Antonio",
+  "cargo": "Guitarrista",
+  "activo": true
  }
 ]
