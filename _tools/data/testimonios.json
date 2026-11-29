@@ -19,5 +19,12 @@
   "autor": "Nino",
   "cargo": "Guitarrista",
   "activo": true
+ },
+ {
+  "id": "anthony",
+  "texto": "“I bought a flamenco guitar from Vael and I couldn't be happier. The sound is beautiful, and the whole experience was excellent. Vael was very friendly, helpful and took great care throughout the process. I'm very happy with my guitar and would highly recommend him.”",
+  "autor": "Anthony",
+  "cargo": "International Customer · Guitar Owner",
+  "activo": true
  }
 ]
