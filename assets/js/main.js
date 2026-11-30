@@ -326,6 +326,48 @@
     });
   });
 
+  /* ---------- Newsletter: alta directa en Firestore ---------- */
+  let dbPromise = null;
+  const newsletterDb = () => {
+    if (!dbPromise) {
+      dbPromise = Promise.all([
+        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js'),
+        import('../../admin/firebase-config.js')
+      ]).then(([appMod, fsMod, cfg]) => {
+        const app = appMod.getApps().length ? appMod.getApp() : appMod.initializeApp(cfg.firebaseConfig);
+        return { db: fsMod.getFirestore(app), fs: fsMod };
+      });
+    }
+    return dbPromise;
+  };
+
+  $$('form[data-newsletter-form]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = $('input[type="email"]', form);
+      if (!input || !input.checkValidity()) { input?.reportValidity(); return; }
+      const small = $('small', form);
+      const button = $('button[type="submit"]', form);
+      if (button) button.disabled = true;
+      if (small) small.textContent = 'Registrando…';
+      try {
+        const { db, fs } = await newsletterDb();
+        await fs.addDoc(fs.collection(db, 'newsletter'), {
+          email: input.value.trim().toLowerCase(),
+          fecha: fs.serverTimestamp()
+        });
+        form.reset();
+        if (small) small.textContent = 'Suscripción registrada. Gracias por seguir el taller.';
+      } catch (error) {
+        console.error('Error al suscribir:', error);
+        if (small) small.textContent = 'No se ha podido registrar. Inténtalo de nuevo más tarde.';
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  });
+
   /* ---------- Limpieza de la antigua versión móvil separada ---------- */
   try { localStorage.removeItem('vdg-view'); } catch (e) { /* almacenamiento no disponible */ }
 

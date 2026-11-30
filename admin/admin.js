@@ -17,6 +17,7 @@ import { initEditor, openEditor, formatPrice } from './editor.js';
 import { initPublish, refreshPublish } from './publicar.js';
 import { initTestimonios, refreshTestimonios } from './testimonios.js';
 import { initBlog, refreshBlog } from './blog.js';
+import { initNewsletter, refreshNewsletter } from './newsletter.js';
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -24,7 +25,7 @@ const db = getFirestore(app);
 const tokenDoc = doc(db, 'adminConfig', 'github');
 
 const CAT_NAME = { guitarras: 'Guitarras', folclore: 'Folclore', maderas: 'Maderas', formacion: 'Formación', accesorios: 'Accesorios', arte: 'Arte' };
-const sections = ['login', 'denied', 'connect', 'catalog', 'opiniones', 'blog'];
+const sections = ['login', 'denied', 'connect', 'catalog', 'opiniones', 'blog', 'newsletter'];
 const $ = (id) => document.getElementById(id);
 
 let items = [];
@@ -36,7 +37,7 @@ let pendingDelete = null;
 function show(id) {
   sections.forEach((s) => { $(s).hidden = s !== id; });
   if ($('admNav')) {
-    $('admNav').hidden = !['catalog', 'opiniones', 'blog'].includes(id);
+    $('admNav').hidden = !['catalog', 'opiniones', 'blog', 'newsletter'].includes(id);
     $('admNav').querySelectorAll('[data-section]').forEach((b) => {
       b.classList.toggle('is-active', b.dataset.section === id);
     });
@@ -129,6 +130,9 @@ $('admNav').querySelectorAll('[data-section]').forEach((b) => {
     }
     if (b.dataset.section === 'blog') {
       refreshBlog().catch((error) => setStatus(friendlyError(error), 'error'));
+    }
+    if (b.dataset.section === 'newsletter') {
+      refreshNewsletter().catch((error) => setStatus(friendlyError(error), 'error'));
     }
   });
 });
@@ -306,3 +310,5 @@ initBlog({
   setStatus,
   onSaved: (message) => { setStatus(message, 'ok'); refreshPublish().catch(() => {}); }
 });
+
+initNewsletter({ friendlyError, setStatus });

@@ -59,6 +59,14 @@ async function api(path, options = {}) {
   return res.status === 204 ? null : res.json();
 }
 
+/** Lanza un workflow con datos (p. ej. el envío de la newsletter). */
+export function dispatchWorkflow(workflow, inputs) {
+  return api(`actions/workflows/${workflow}/dispatches`, {
+    method: 'POST',
+    body: JSON.stringify({ ref: REPO.branch, inputs })
+  });
+}
+
 const NO_WRITE = 'El token puede leer pero no escribir. En GitHub, edita el token y pon «Contents» en «Read and write».';
 
 /**

@@ -1,0 +1,136 @@
+# Envía la newsletter a todos los suscriptores guardados en Firestore.
+# Se lanza desde el panel /admin, sección Newsletter. Necesita tres secretos del repo:
+#   FIREBASE_SERVICE_ACCOUNT  JSON de una cuenta de servicio con acceso a Firestore
+#   RESEND_API_KEY            clave de la API de Resend
+#   RESEND_FROM               remitente verificado en Resend (variable del repo)
+name: Enviar newsletter
+
+on:
+  workflow_dispatch:
+    inputs:
+      asunto:
+        description: 'Asunto del correo'
+        required: true
+        type: string
+      titulo:
+        description: 'Título que aparece encima del mensaje'
+        required: false
+        type: string
+      mensaje:
+        description: 'Contenido del correo (HTML simple)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Comprobar configuración
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM: ${{ vars.RESEND_FROM }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          [ -n "$RESEND_API_KEY" ] || { echo "Falta el secreto RESEND_API_KEY"; exit 1; }
+          [ -n "$RESEND_FROM" ] || { echo "Falta la variable RESEND_FROM"; exit 1; }
+          [ -n "$FIREBASE_SERVICE_ACCOUNT" ] || { echo "Falta el secreto FIREBASE_SERVICE_ACCOUNT"; exit 1; }
+
+      - id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/cloud-platform
+
+      - name: Leer suscriptores de Firestore
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          curl -fsS -H "Authorization: Bearer $ACCESS_TOKEN" \
+            "https://firestore.googleapis.com/v1/projects/vael-de-gines/databases/(default)/documents/newsletter" \
+            -o subs.json
+          python3 - <<'PY'
+          import json
+          data = json.load(open('subs.json', encoding='utf-8'))
+          emails = []
+          for document in data.get('documents', []):
+              value = document.get('fields', {}).get('email', {}).get('stringValue')
+              if value and '@' in value:
+                  emails.append(value.strip().lower())
+          emails = sorted(set(emails))
+          open('emails.txt', 'w', encoding='utf-8').write('\n'.join(emails))
+          print(f'Suscriptores encontrados: {len(emails)}')
+          PY
+
+      - name: Enviar un correo a cada dirección
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM: ${{ vars.RESEND_FROM }}
+          ASUNTO: ${{ inputs.asunto }}
+          TITULO: ${{ inputs.titulo }}
+          MENSAJE: ${{ inputs.mensaje }}
+        run: |
+          python3 - <<'PY'
+          import html, json, os, urllib.request, urllib.error
+
+          emails = [line.strip() for line in open('emails.txt', encoding='utf-8') if line.strip()]
+          if not emails:
+              raise SystemExit('No hay suscriptores; nothing to send')
+
+          titulo = (os.environ.get('TITULO') or '').strip()
+          mensaje = os.environ['MENSAJE']
+          contenido = (f'<h1>{html.escape(titulo)}</h1>' if titulo else '') + mensaje
+          contenido += (
+              '<p style="margin-top:32px;font-size:13px;color:#6f655a">'
+              'Has recibido este correo porque te has suscrito a la newsletter de Vael de Ginés. '
+              'Puedes darte de baja escribiendo a '
+              '<a href="mailto:luthier@vaeldegines.com">luthier@vaeldegines.com</a>.</p>'
+          )
+
+          enviados = 0
+          fallidos = []
+          for email in emails:
+              payload = json.dumps({
+                  'from': os.environ['RESEND_FROM'],
+                  'to': [email],
+                  'subject': os.environ['ASUNTO'],
+                  'html': contenido
+              }).encode('utf-8')
+              request = urllib.request.Request(
+                  'https://api.resend.com/emails',
+                  data=payload,
+                  headers={
+                      'Authorization': 'Bearer ' + os.environ['RESEND_API_KEY'],
+                      'Content-Type': 'application/json'
+                  }
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      response.read()
+                      enviados += 1
+              except urllib.error.HTTPError as error:
+                  fallidos.append(f'{email}: HTTP {error.code} {error.read().decode("utf-8", "replace")[:200]}')
+              except Exception as error:
+                  fallidos.append(f'{email}: {error}')
+
+          print(f'Correos enviados: {enviados} de {len(emails)}')
+          for fallo in fallidos:
+              print('FALLIDO ' + fallo)
+          if fallidos and enviados == 0:
+              raise SystemExit(1)
+          with open('newsletter-result.md', 'w', encoding='utf-8') as f:
+              f.write(f'Enviados: {enviados}/{len(emails)}\n\n' + '\n'.join(fallidos))
+          PY
+
+      - name: Resumen
+        if: always()
+        run: |
+          if [ -f newsletter-result.md ]; then cat newsletter-result.md >> $GITHUB_STEP_SUMMARY; fi

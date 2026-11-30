@@ -25,6 +25,17 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
+    // Newsletter del pie de página: cualquiera puede darse de alta (solo crear);
+    // el panel puede listar, borrar y corregir las direcciones.
+    match /newsletter/{suscripcion} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'fecha'])
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 120
+        && request.resource.data.email.matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$')
+        && request.resource.data.fecha == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+
     // Todo lo demás (incluidas las antiguas colecciones instrumentos, fotos, sistema y admins) queda cerrado.
     match /{document=**} {
       allow read, write: if false;

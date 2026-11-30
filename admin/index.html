@@ -21,6 +21,7 @@
       <button type="button" class="adm-btn adm-btn--ghost-light is-active" data-section="catalog">Catálogo</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="opiniones">Opiniones</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="blog">Blog</button>
+      <button type="button" class="adm-btn adm-btn--ghost-light" data-section="newsletter">Newsletter</button>
     </nav>
     <div class="adm-session" id="session" hidden>
       <span id="sessionEmail"></span>
@@ -146,6 +147,39 @@
         <p>Todavía no hay artículos. Pulsa «Nuevo artículo» para escribir el primero.</p>
       </div>
       <div class="adm-grid-cards" id="blogList"></div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="newsletter" hidden>
+      <div class="adm-toolbar">
+        <div>
+          <p class="adm-eyebrow">Suscriptores</p>
+          <h1>Newsletter <em>del taller</em></h1>
+          <p class="adm-muted"><span id="nlCount">0</span> correos dados de alta en la web</p>
+        </div>
+        <div class="adm-toolbar__actions">
+          <input type="search" id="nlSearch" placeholder="Buscar correo…" aria-label="Buscar correo">
+          <button type="button" class="adm-btn adm-btn--ghost" id="nlExport">Exportar CSV</button>
+        </div>
+      </div>
+
+      <div class="adm-card nl-compose">
+        <p class="adm-eyebrow">Enviar</p>
+        <h2>Redactar la newsletter</h2>
+        <p class="adm-muted">Se enviará un correo individual a cada dirección de la lista. Puedes usar HTML simple (negrita, enlaces, párrafos).</p>
+        <form id="nlForm" novalidate>
+          <div class="adm-field"><label for="nlAsunto">Asunto *</label><input id="nlAsunto" maxlength="120" required></div>
+          <div class="adm-field"><label for="nlTitulo">Título del correo</label><input id="nlTitulo" maxlength="120" placeholder="Novedades del taller"></div>
+          <div class="adm-field"><label for="nlMensaje">Mensaje *</label><textarea id="nlMensaje" rows="8" required placeholder="<p>Hola…</p>"></textarea></div>
+          <button type="submit" class="adm-btn" id="nlSend">Enviar a toda la lista</button>
+          <p class="adm-muted" id="nlHelp">El envío lo ejecuta GitHub Actions; puede tardar unos minutos.</p>
+        </form>
+      </div>
+
+      <div class="adm-empty adm-card" id="nlEmpty" hidden>
+        <p>Todavía no hay suscriptores. Los correos que se den de alta en el pie de la web aparecerán aquí.</p>
+      </div>
+      <div class="adm-nl-list" id="nlList"></div>
     </section>
   </main>
 
