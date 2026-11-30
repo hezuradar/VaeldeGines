@@ -210,9 +210,10 @@
   ],
   "disponibilidad": "encargo",
   "orden": 4,
-  "publicado": true,
+  "publicado": false,
   "lema": "Instinto y ataque",
-  "resumen": "Carácter salvaje e imponente. Ataque veloz, graves aterciopelados y una presencia elegante sobre el escenario."
+  "resumen": "Carácter salvaje e imponente. Ataque veloz, graves aterciopelados y una presencia elegante sobre el escenario.",
+  "actualizado": "2026-11-30T14:33:35.239Z"
  },
  {
   "slug": "venus",
