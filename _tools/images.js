@@ -47,9 +47,12 @@ function optimizeTag(tag) {
   return out;
 }
 
+/** Ruta de la versión WebP grande de una imagen (o la original si no se ha optimizado). */
+const optimizedSrc = (src) => (manifest[src] && manifest[src].lg) || src;
+
 /** @param {string} html @returns {string} */
 function optimizeImages(html) {
   return html.replace(/<img\b[^>]*>/g, optimizeTag);
 }
 
-module.exports = { optimizeImages };
+module.exports = { optimizeImages, optimizedSrc };

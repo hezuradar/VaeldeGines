@@ -1,8 +1,11 @@
-# Envía la newsletter a todos los suscriptores guardados en Firestore.
-# Se lanza desde el panel /admin, sección Newsletter, que pasa la lista de correos
-# (el panel ya tiene acceso a Firestore con la sesión del administrador).
-# Necesita solo dos secretos del repo: RESEND_API_KEY y la variable RESEND_FROM.
+# Envía la newsletter: un correo individual por cada dirección.
+# Lo lanza el panel /admin (sección Newsletter), que ya tiene la lista de Firestore con la sesión
+# del administrador y genera el HTML final a partir de una plantilla. Si la lista es larga, el
+# panel la reparte en varios lanzamientos (lote 1/3, 2/3…), porque GitHub limita el tamaño de los datos.
+# En el HTML se sustituyen, para cada destinatario: {{nombre}}, {{email}} y {{baja}} (enlace de baja).
+# Necesita el secreto RESEND_API_KEY y la variable RESEND_FROM (remitente verificado en Resend).
 name: Enviar newsletter
+run-name: "Newsletter · ${{ inputs.asunto }} (${{ inputs.lote }})"
 
 on:
   workflow_dispatch:
@@ -11,105 +14,145 @@ on:
         description: 'Asunto del correo'
         required: true
         type: string
-      titulo:
-        description: 'Título que aparece encima del mensaje'
+      html:
+        description: 'Correo completo en HTML (con {{nombre}}, {{email}} y {{baja}})'
+        required: true
+        type: string
+      destinatarios:
+        description: 'Lista JSON [{"e": correo, "i": id de Firestore, "n": nombre}]'
+        required: true
+        type: string
+      web:
+        description: 'Dirección pública de la web (para el enlace de baja)'
+        required: true
+        type: string
+      lote:
+        description: 'Lote, p. ej. 1/1'
         required: false
-        type: string
-      mensaje:
-        description: 'Contenido del correo (HTML simple)'
-        required: true
-        type: string
-      correos:
-        description: 'Lista de correos en JSON'
-        required: true
+        default: '1/1'
         type: string
 
 permissions:
   contents: read
 
-concurrency:
-  group: newsletter
-  cancel-in-progress: false
-
 jobs:
   enviar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - name: Comprobar configuración
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_FROM: ${{ vars.RESEND_FROM }}
         run: |
-          [ -n "$RESEND_API_KEY" ] || { echo "Falta el secreto RESEND_API_KEY"; exit 1; }
-          [ -n "$RESEND_FROM" ] || { echo "Falta la variable RESEND_FROM"; exit 1; }
+          [ -n "$RESEND_API_KEY" ] || { echo "::error::Falta el secreto RESEND_API_KEY"; exit 1; }
+          [ -n "$RESEND_FROM" ] || { echo "::error::Falta la variable RESEND_FROM"; exit 1; }
 
       - name: Enviar un correo a cada dirección
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_FROM: ${{ vars.RESEND_FROM }}
           ASUNTO: ${{ inputs.asunto }}
-          TITULO: ${{ inputs.titulo }}
-          MENSAJE: ${{ inputs.mensaje }}
-          CORREOS: ${{ inputs.correos }}
+          PLANTILLA: ${{ inputs.html }}
+          DESTINATARIOS: ${{ inputs.destinatarios }}
+          WEB: ${{ inputs.web }}
         run: |
           python3 - <<'PY'
-          import html, json, os, urllib.request, urllib.error
+          import hashlib, html, json, os, re, time, urllib.parse, urllib.request, urllib.error
+
+          EMAIL = re.compile(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
+          ID = re.compile(r'^[A-Za-z0-9]{1,40}$')
+          PAUSA = 0.6  # Resend admite 2 peticiones por segundo (entre todos los lotes a la vez)
+          INTENTOS = 6
+          EJECUCION = os.environ.get('GITHUB_RUN_ID', 'local')
 
           try:
-              emails = json.loads(os.environ['CORREOS'])
+              lista = json.loads(os.environ['DESTINATARIOS'])
           except Exception as error:
-              raise SystemExit(f'Lista de correos no válida: {error}')
-          emails = sorted({str(e).strip().lower() for e in emails if '@' in str(e)})
-          if not emails:
-              raise SystemExit('No hay suscriptores; nothing to send')
+              raise SystemExit(f'Lista de destinatarios no válida: {error}')
 
-          titulo = (os.environ.get('TITULO') or '').strip()
-          mensaje = os.environ['MENSAJE']
-          contenido = (f'<h1>{html.escape(titulo)}</h1>' if titulo else '') + mensaje
-          contenido += (
-              '<p style="margin-top:32px;font-size:13px;color:#6f655a">'
-              'Has recibido este correo porque te has suscrito a la newsletter de Vael de Ginés. '
-              'Puedes darte de baja escribiendo a '
-              '<a href="mailto:luthier@vaeldegines.com">luthier@vaeldegines.com</a>.</p>'
-          )
+          vistos, destinatarios = set(), []
+          for d in lista if isinstance(lista, list) else []:
+              email = str(d.get('e', '')).strip().lower()
+              if not EMAIL.match(email) or email in vistos:
+                  continue
+              vistos.add(email)
+              ident = str(d.get('i', ''))
+              destinatarios.append({'email': email, 'id': ident if ID.match(ident) else '', 'nombre': str(d.get('n', '')).strip()[:80]})
+          if not destinatarios:
+              raise SystemExit('No hay destinatarios válidos')
 
-          enviados = 0
-          fallidos = []
-          for email in emails:
-              payload = json.dumps({
+          web = os.environ['WEB'].rstrip('/') + '/'
+          if not web.startswith('https://'):
+              raise SystemExit('La dirección de la web debe empezar por https://')
+          plantilla = os.environ['PLANTILLA']
+          asunto = os.environ['ASUNTO']
+
+          def personalizar(texto, d, escapar):
+              baja = web + 'baja.html?id=' + urllib.parse.quote(d['id'] or 'sin-id')
+              valores = {'nombre': d['nombre'] or 'amigo/a del taller', 'email': d['email'], 'baja': baja}
+              for clave, valor in valores.items():
+                  texto = texto.replace('{{' + clave + '}}', html.escape(valor, quote=True) if escapar else valor)
+              return texto
+
+          enviados, fallidos = 0, []
+          for d in destinatarios:
+              cuerpo = {
                   'from': os.environ['RESEND_FROM'],
-                  'to': [email],
-                  'subject': os.environ['ASUNTO'],
-                  'html': contenido
-              }).encode('utf-8')
-              request = urllib.request.Request(
+                  'to': [d['email']],
+                  'subject': personalizar(asunto, d, False),
+                  'html': personalizar(plantilla, d, True),
+              }
+              if d['id']:
+                  url_baja = web + 'baja.html?id=' + d['id']
+                  cuerpo['headers'] = {'List-Unsubscribe': f'<{url_baja}>'}
+              # Misma clave en los reintentos de esta ejecución: si Resend ya aceptó el correo, no lo duplica.
+              clave = hashlib.sha256(f"{EJECUCION}:{d['email']}".encode()).hexdigest()
+              peticion = urllib.request.Request(
                   'https://api.resend.com/emails',
-                  data=payload,
+                  data=json.dumps(cuerpo).encode('utf-8'),
                   headers={
                       'Authorization': 'Bearer ' + os.environ['RESEND_API_KEY'],
-                      'Content-Type': 'application/json'
-                  }
+                      'Content-Type': 'application/json',
+                      'Idempotency-Key': clave,
+                  },
               )
-              try:
-                  with urllib.request.urlopen(request, timeout=30) as response:
-                      response.read()
+              for intento in range(INTENTOS):
+                  try:
+                      with urllib.request.urlopen(peticion, timeout=30) as respuesta:
+                          respuesta.read()
                       enviados += 1
-              except urllib.error.HTTPError as error:
-                  fallidos.append(f'{email}: HTTP {error.code} {error.read().decode("utf-8", "replace")[:200]}')
-              except Exception as error:
-                  fallidos.append(f'{email}: {error}')
+                      break
+                  except urllib.error.HTTPError as error:
+                      detalle = error.read().decode('utf-8', 'replace')[:200]
+                      if (error.code == 429 or error.code >= 500) and intento < INTENTOS - 1:
+                          try:
+                              espera = float(error.headers.get('retry-after') or 0)
+                          except ValueError:
+                              espera = 0
+                          time.sleep(max(espera, 2 * (intento + 1)))
+                          continue
+                      fallidos.append(f"{d['email']}: HTTP {error.code} {detalle}")
+                      break
+                  except Exception as error:
+                      if intento < INTENTOS - 1:
+                          time.sleep(2 * (intento + 1))
+                          continue
+                      fallidos.append(f"{d['email']}: {error}")
+              time.sleep(PAUSA)
 
-          print(f'Correos enviados: {enviados} de {len(emails)}')
+          resumen = f'Enviados: {enviados} de {len(destinatarios)}'
+          print(resumen)
           for fallo in fallidos:
-              print('FALLIDO ' + fallo)
+              print('::warning::FALLIDO ' + fallo)
           with open('newsletter-result.md', 'w', encoding='utf-8') as f:
-              f.write(f'Enviados: {enviados}/{len(emails)}\n\n' + '\n'.join(fallidos))
-          if fallidos and enviados == 0:
+              f.write(f'### {resumen}\n\n' + ''.join(f'- {x}\n' for x in fallidos))
+          # Cualquier fallo marca la ejecución en rojo («Con errores» en el panel) para revisarla.
+          if fallidos:
               raise SystemExit(1)
           PY
 
       - name: Resumen
         if: always()
         run: |
-          if [ -f newsletter-result.md ]; then cat newsletter-result.md >> $GITHUB_STEP_SUMMARY; fi
+          if [ -f newsletter-result.md ]; then cat newsletter-result.md >> "$GITHUB_STEP_SUMMARY"; fi

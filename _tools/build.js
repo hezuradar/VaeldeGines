@@ -69,13 +69,26 @@ function productSchema(p) {
   };
 }
 
+/** Fecha ISO de WordPress (hora de Madrid, sin zona) → ISO 8601 con desfase, como pide schema.org. */
+function withZone(iso) {
+  if (/(Z|[+-]\d{2}:\d{2})$/.test(iso)) return iso;
+  const local = iso.length === 10 ? `${iso}T00:00:00` : iso;
+  const guess = new Date(`${local}Z`);
+  if (Number.isNaN(guess.getTime())) return iso;
+  const name = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Madrid', timeZoneName: 'longOffset' })
+    .formatToParts(guess).find((part) => part.type === 'timeZoneName').value;
+  const offset = name.replace('GMT', '') || '+00:00';
+  return `${local}${offset}`;
+}
+
 function articleSchema(a) {
   return {
     '@type': 'BlogPosting',
     headline: a.title,
     description: describe(a.excerpt),
     image: `${SITE.url}/${a.image}`,
-    datePublished: a.iso,
+    datePublished: withZone(a.iso),
+    dateModified: withZone(a.modified || a.iso),
     inLanguage: 'es-ES',
     mainEntityOfPage: absUrl(a.file),
     author: { '@type': 'Person', name: 'Ginés Martínez' },
@@ -112,6 +125,7 @@ const pages = [
   { file: 'podcast.html', active: 'podcast', title: 'La cabaña del luthier · Podcast · Vael de Ginés', description: 'Podcast de Vael de Ginés: conversaciones sobre luthería, artesanía y música con luthiers, músicos y artesanos.', body: require('./pages/podcast'), priority: '0.6' },
   { file: 'contacto.html', active: 'contacto', title: 'Contacto · Vael de Ginés', description: 'Escríbeme para hablar de tu guitarra personalizada, un instrumento de folclore o una visita al taller en Los Alcázares.', body: require('./pages/contacto'), jsonLd: [business], priority: '0.8' },
   { file: 'legal.html', active: 'legal', title: 'Aviso legal, privacidad y cookies · Vael de Ginés', description: 'Información legal, política de privacidad, cookies y condiciones de devolución y garantía de Vael de Ginés.', body: require('./pages/legal'), priority: '0.2' },
+  { file: 'baja.html', active: '', title: 'Baja de la newsletter · Vael de Ginés', description: 'Confirmación de baja de la newsletter del taller de Vael de Ginés.', body: require('./pages/baja'), noindex: true, sitemap: false },
   { file: '404.html', active: '', title: 'Página no encontrada · Vael de Ginés', description: 'La página que buscas no existe o ha cambiado de dirección.', body: require('./pages/404'), noindex: true, baseHref: SITE_BASE, sitemap: false },
 
   ...articles.map((a) => ({

@@ -57,7 +57,7 @@ module.exports = `
         <h3>Derechos</h3>
         <p>Puedes solicitar el acceso, la rectificación, la supresión, la limitación, la portabilidad o la oposición al tratamiento escribiendo a ${SITE.email}. También puedes presentar una reclamación ante la Agencia Española de Protección de Datos.</p>
         <h3>Newsletter</h3>
-        <p>Si te suscribes a la newsletter, tu dirección se guarda en la base de datos Firestore de Google Cloud y se utiliza únicamente para enviarte las novedades del taller. El envío se realiza con el servicio Resend, que recibe tu correo solo como destinatario. Puedes darte de baja en cualquier momento escribiendo a ${SITE.email}.</p>
+        <p>Si te suscribes a la newsletter, tu dirección se guarda en la base de datos Firestore de Google Cloud y se utiliza únicamente para enviarte las novedades del taller. El envío se realiza con el servicio Resend, que recibe tu correo solo como destinatario. Puedes darte de baja en cualquier momento con el enlace «Darme de baja» que aparece al pie de cada correo, o escribiendo a ${SITE.email}.</p>
       </section>
 
       <section class="legal-section" id="cookies">

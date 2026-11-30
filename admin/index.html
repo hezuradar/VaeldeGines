@@ -153,33 +153,160 @@
     <section id="newsletter" hidden>
       <div class="adm-toolbar">
         <div>
-          <p class="adm-eyebrow">Suscriptores</p>
+          <p class="adm-eyebrow">Correo a los suscriptores</p>
           <h1>Newsletter <em>del taller</em></h1>
-          <p class="adm-muted"><span id="nlCount">0</span> correos dados de alta en la web</p>
-        </div>
-        <div class="adm-toolbar__actions">
-          <input type="search" id="nlSearch" placeholder="Buscar correo…" aria-label="Buscar correo">
-          <button type="button" class="adm-btn adm-btn--ghost" id="nlExport">Exportar CSV</button>
         </div>
       </div>
 
-      <div class="adm-card nl-compose">
-        <p class="adm-eyebrow">Enviar</p>
-        <h2>Redactar la newsletter</h2>
-        <p class="adm-muted">Se enviará un correo individual a cada dirección de la lista. Puedes usar HTML simple (negrita, enlaces, párrafos).</p>
-        <form id="nlForm" novalidate>
-          <div class="adm-field"><label for="nlAsunto">Asunto *</label><input id="nlAsunto" maxlength="120" required></div>
-          <div class="adm-field"><label for="nlTitulo">Título del correo</label><input id="nlTitulo" maxlength="120" placeholder="Novedades del taller"></div>
-          <div class="adm-field"><label for="nlMensaje">Mensaje *</label><textarea id="nlMensaje" rows="8" required placeholder="<p>Hola…</p>"></textarea></div>
-          <button type="submit" class="adm-btn" id="nlSend">Enviar a toda la lista</button>
-          <p class="adm-muted" id="nlHelp">El envío lo ejecuta GitHub Actions; puede tardar unos minutos.</p>
-        </form>
+      <dl class="nl-stats" aria-label="Resumen de suscriptores">
+        <div><dt>Activos</dt><dd id="nlStatActivos">0</dd></div>
+        <div><dt>Nuevos (30 días)</dt><dd id="nlStatNuevos">0</dd></div>
+        <div><dt>Bajas</dt><dd id="nlStatBajas">0</dd></div>
+        <div><dt>Duplicados</dt><dd id="nlStatDuplicados">0</dd></div>
+      </dl>
+
+      <div class="nl-tabs" role="tablist" aria-label="Apartados de la newsletter">
+        <button type="button" role="tab" class="nl-tab is-active" data-nl-tab="subs" aria-selected="true">Suscriptores</button>
+        <button type="button" role="tab" class="nl-tab" data-nl-tab="compose" aria-selected="false">Redactar y enviar</button>
+        <button type="button" role="tab" class="nl-tab" data-nl-tab="templates" aria-selected="false">Plantillas</button>
+        <button type="button" role="tab" class="nl-tab" data-nl-tab="history" aria-selected="false">Historial</button>
       </div>
 
-      <div class="adm-empty adm-card" id="nlEmpty" hidden>
-        <p>Todavía no hay suscriptores. Los correos que se den de alta en el pie de la web aparecerán aquí.</p>
+      <!-- Suscriptores -->
+      <div class="nl-panel" data-nl-panel="subs" role="tabpanel">
+        <div class="nl-subbar">
+          <div class="adm-chips nl-filter" role="group" aria-label="Filtrar por estado">
+            <button type="button" class="adm-chip is-active" data-nl-filter="activo">Activos</button>
+            <button type="button" class="adm-chip" data-nl-filter="baja">Bajas</button>
+            <button type="button" class="adm-chip" data-nl-filter="all">Todos</button>
+          </div>
+          <div class="adm-toolbar__actions">
+            <input type="search" id="nlSearch" placeholder="Buscar correo o nombre…" aria-label="Buscar suscriptor">
+            <button type="button" class="adm-btn" id="nlAdd">+ Añadir</button>
+            <button type="button" class="adm-btn adm-btn--ghost" id="nlImport">Importar</button>
+            <button type="button" class="adm-btn adm-btn--ghost" id="nlExport">Exportar CSV</button>
+          </div>
+        </div>
+
+        <div class="nl-bulk" id="nlBulk" hidden>
+          <strong><span id="nlSelCount">0</span> seleccionados</strong>
+          <button type="button" class="adm-btn adm-btn--sm" id="nlBulkSend">Enviar solo a estos</button>
+          <button type="button" class="adm-btn adm-btn--sm adm-btn--ghost" id="nlBulkBaja">Dar de baja</button>
+          <button type="button" class="adm-btn adm-btn--sm adm-btn--ghost" id="nlBulkAlta">Reactivar</button>
+          <button type="button" class="adm-btn adm-btn--sm adm-btn--danger-ghost" id="nlBulkDelete">Borrar</button>
+          <button type="button" class="adm-link" id="nlBulkClear">Quitar selección</button>
+        </div>
+
+        <p class="nl-dupes" id="nlDupes" hidden>Hay direcciones repetidas (la misma persona se suscribió varias veces). Al enviar solo recibe un correo cada una. <button type="button" class="adm-link" id="nlDedupe">Limpiar duplicados</button></p>
+
+        <div class="adm-empty adm-card" id="nlEmpty" hidden>
+          <p>No hay suscriptores en esta vista. Los correos que se den de alta en el pie de la web aparecerán aquí.</p>
+        </div>
+        <div class="nl-table-wrap" id="nlTableWrap">
+          <table class="nl-table">
+            <thead>
+              <tr>
+                <th scope="col" class="nl-check"><input type="checkbox" id="nlSelectAll" aria-label="Seleccionar todos los visibles"></th>
+                <th scope="col">Correo</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Origen</th>
+                <th scope="col">Alta</th>
+                <th scope="col"><span class="sr-only">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody id="nlList"></tbody>
+          </table>
+        </div>
       </div>
-      <div class="adm-nl-list" id="nlList"></div>
+
+      <!-- Redactar -->
+      <div class="nl-panel" data-nl-panel="compose" role="tabpanel" hidden>
+        <div class="nl-compose">
+          <form id="nlForm" class="adm-card nl-compose__form" novalidate>
+            <div class="nl-compose__head">
+              <div class="adm-field">
+                <label for="nlTemplate">Plantilla</label>
+                <select id="nlTemplate"></select>
+              </div>
+              <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="nlSaveTemplate">Guardar como plantilla</button>
+            </div>
+            <div class="adm-field"><label for="nlAsunto">Asunto *</label><input id="nlAsunto" maxlength="140" required></div>
+            <div class="adm-field"><label for="nlPreheader">Texto de vista previa <small>Lo que se ve junto al asunto en la bandeja de entrada</small></label><input id="nlPreheader" maxlength="140"></div>
+            <div class="adm-field"><label for="nlTitulo">Título del correo</label><input id="nlTitulo" maxlength="120"></div>
+            <div class="adm-field">
+              <label for="nlImagen">Imagen de cabecera <small>Ruta de la web (assets/…) o dirección completa. Vacío = sin imagen</small></label>
+              <input id="nlImagen" maxlength="400" placeholder="assets/img/guitar-paloma.jpg">
+            </div>
+            <div class="adm-field">
+              <span class="nl-label">Mensaje *</span>
+              <div class="adm-rich">
+                <div class="adm-rich__tools" id="nlTools">
+                  <button type="button" data-cmd="bold" title="Negrita"><b>B</b></button>
+                  <button type="button" data-cmd="italic" title="Cursiva"><i>I</i></button>
+                  <button type="button" data-block="h2" title="Subtítulo">H2</button>
+                  <button type="button" data-block="p" title="Párrafo">¶</button>
+                  <button type="button" data-cmd="insertUnorderedList" title="Lista">• Lista</button>
+                  <button type="button" data-block="blockquote" title="Cita">Cita</button>
+                  <button type="button" data-link title="Enlace">Enlace</button>
+                  <button type="button" data-image title="Imagen">Imagen</button>
+                  <button type="button" data-var="{{nombre}}" title="Insertar el nombre del suscriptor">{{nombre}}</button>
+                  <button type="button" class="adm-rich__mode" id="nlMode">Ver HTML</button>
+                </div>
+                <div class="adm-rich__editor nl-editor" id="nlEditor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mensaje"></div>
+                <textarea class="adm-rich__html" id="nlHtml" rows="14" aria-label="Mensaje en HTML" hidden></textarea>
+              </div>
+            </div>
+            <div class="adm-grid">
+              <div class="adm-field"><label for="nlBoton">Texto del botón <small>Vacío = sin botón</small></label><input id="nlBoton" maxlength="40"></div>
+              <div class="adm-field"><label for="nlBotonUrl">Enlace del botón</label><input id="nlBotonUrl" maxlength="400" placeholder="guitarras.html"></div>
+            </div>
+
+            <fieldset class="nl-recipients">
+              <legend>Destinatarios</legend>
+              <label class="nl-radio"><input type="radio" name="nlTo" value="activos" checked> Todos los activos (<span id="nlToActivos">0</span>)</label>
+              <label class="nl-radio"><input type="radio" name="nlTo" value="seleccion" id="nlToSelRadio"> Solo los seleccionados en «Suscriptores» (<span id="nlToSel">0</span>)</label>
+            </fieldset>
+
+            <div class="nl-actions">
+              <button type="submit" class="adm-btn adm-btn--publish" id="nlSend">Enviar newsletter</button>
+              <button type="button" class="adm-btn adm-btn--ghost" id="nlTest">Enviarme una prueba</button>
+              <button type="button" class="adm-link" id="nlClear">Vaciar</button>
+            </div>
+            <p class="adm-muted nl-help">Cada suscriptor recibe un correo individual, con su nombre y su propio enlace de baja. El envío lo hace GitHub Actions con Resend y tarda alrededor de un segundo por correo.</p>
+          </form>
+
+          <aside class="nl-preview" aria-label="Vista previa del correo">
+            <div class="nl-preview__bar">
+              <span class="adm-eyebrow">Vista previa</span>
+              <div class="nl-preview__modes">
+                <button type="button" class="adm-chip is-active" data-nl-device="desktop">Ordenador</button>
+                <button type="button" class="adm-chip" data-nl-device="mobile">Móvil</button>
+              </div>
+            </div>
+            <div class="nl-inbox"><strong id="nlPrevSubject">Asunto</strong><span id="nlPrevPre"></span></div>
+            <div class="nl-frame" id="nlFrameWrap"><iframe id="nlFrame" title="Vista previa del correo" sandbox="allow-same-origin"></iframe></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Plantillas -->
+      <div class="nl-panel" data-nl-panel="templates" role="tabpanel" hidden>
+        <p class="adm-muted">Las plantillas del taller vienen incluidas. Para crear una propia, prepara el correo en «Redactar y enviar» y pulsa «Guardar como plantilla».</p>
+        <div class="nl-templates" id="nlTemplates"></div>
+      </div>
+
+      <!-- Historial -->
+      <div class="nl-panel" data-nl-panel="history" role="tabpanel" hidden>
+        <div class="nl-history-head">
+          <p class="adm-muted">Envíos lanzados desde el panel. El estado real se consulta en GitHub Actions.</p>
+          <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="nlHistoryRefresh">Actualizar</button>
+        </div>
+        <div class="adm-empty adm-card" id="nlHistoryEmpty" hidden><p>Todavía no se ha enviado ninguna newsletter.</p></div>
+        <div class="nl-history" id="nlHistory"></div>
+        <h3 class="nl-runs-title">Estado en GitHub</h3>
+        <div class="nl-runs" id="nlRuns"><p class="adm-muted">Cargando…</p></div>
+      </div>
     </section>
   </main>
 
@@ -469,6 +596,73 @@
   </dialog>
 
   <!-- Confirmación de borrado -->
+  <!-- Newsletter: suscriptor -->
+  <dialog class="adm-dialog adm-dialog--small" id="nlSubDialog" aria-labelledby="nlSubTitle">
+    <form id="nlSubForm" novalidate>
+      <header class="adm-dialog__head">
+        <div><p class="adm-eyebrow">Newsletter</p><h2 id="nlSubTitle">Suscriptor</h2></div>
+        <button type="button" class="adm-icon" data-nl-close aria-label="Cerrar">×</button>
+      </header>
+      <div class="nl-dialog-fields">
+        <div class="adm-field"><label for="nlSubEmail">Correo *</label><input id="nlSubEmail" type="email" maxlength="120" required></div>
+        <div class="adm-field"><label for="nlSubNombre">Nombre <small>Se usa en {{nombre}}</small></label><input id="nlSubNombre" maxlength="80"></div>
+        <div class="adm-field"><label for="nlSubEstado">Estado</label>
+          <select id="nlSubEstado"><option value="activo">Activo</option><option value="baja">Baja</option></select></div>
+        <div class="adm-field"><label for="nlSubNotas">Notas internas</label><textarea id="nlSubNotas" rows="3" maxlength="500"></textarea></div>
+      </div>
+      <p class="adm-muted nl-consent">Añade solo a personas que hayan pedido recibir la newsletter (por ejemplo, clientes que lo aceptaron por escrito).</p>
+      <p class="adm-error" id="nlSubError"></p>
+      <footer class="adm-dialog__foot">
+        <button type="submit" class="adm-btn">Guardar</button>
+        <button type="button" class="adm-btn adm-btn--ghost" data-nl-close>Cancelar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Newsletter: importar -->
+  <dialog class="adm-dialog" id="nlImportDialog" aria-labelledby="nlImportTitle">
+    <form id="nlImportForm" novalidate>
+      <header class="adm-dialog__head">
+        <div><p class="adm-eyebrow">Newsletter</p><h2 id="nlImportTitle">Importar suscriptores</h2></div>
+        <button type="button" class="adm-icon" data-nl-close aria-label="Cerrar">×</button>
+      </header>
+      <p class="adm-muted">Pega una lista (un correo por línea, o «correo, nombre») o elige un archivo CSV. Las direcciones que ya están en la lista se ignoran.</p>
+      <div class="nl-dialog-fields">
+        <div class="adm-field"><label for="nlImportText">Correos</label><textarea id="nlImportText" rows="9" placeholder="ana@ejemplo.com, Ana&#10;luis@ejemplo.com"></textarea></div>
+        <div class="adm-field"><label for="nlImportFile">O un archivo CSV</label><input id="nlImportFile" type="file" accept=".csv,.txt,text/csv,text/plain"></div>
+      </div>
+      <p class="adm-muted" id="nlImportSummary"></p>
+      <footer class="adm-dialog__foot">
+        <button type="submit" class="adm-btn" id="nlImportGo">Importar</button>
+        <button type="button" class="adm-btn adm-btn--ghost" data-nl-close>Cancelar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Newsletter: confirmación -->
+  <dialog class="adm-dialog adm-dialog--small" id="nlConfirm" aria-labelledby="nlConfirmTitle">
+    <form method="dialog">
+      <h2 id="nlConfirmTitle">¿Seguro?</h2>
+      <div id="nlConfirmText" class="nl-confirm-text"></div>
+      <footer class="adm-dialog__foot">
+        <span class="adm-spacer"></span>
+        <button class="adm-btn adm-btn--ghost" value="cancel">Cancelar</button>
+        <button class="adm-btn" value="ok" id="nlConfirmOk">Aceptar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Newsletter: ver un envío -->
+  <dialog class="adm-dialog adm-dialog--wide adm-preview" id="nlViewDialog" aria-labelledby="nlViewTitle">
+    <form method="dialog">
+      <header class="adm-dialog__head">
+        <div><p class="adm-eyebrow" id="nlViewMeta">Envío</p><h2 id="nlViewTitle">Correo enviado</h2></div>
+        <button type="submit" class="adm-icon" aria-label="Cerrar">×</button>
+      </header>
+      <iframe id="nlViewFrame" title="Correo enviado" sandbox="allow-same-origin"></iframe>
+    </form>
+  </dialog>
+
   <dialog class="adm-dialog adm-dialog--small" id="confirm" aria-labelledby="confirmTitle">
     <form method="dialog">
       <h2 id="confirmTitle">¿Borrar esta pieza?</h2>

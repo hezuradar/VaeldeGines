@@ -1,6 +1,7 @@
 'use strict';
 const { icons, postCard, ctaBand, readTime } = require('../layout');
 const articles = require('../data/blog');
+const { optimizedSrc } = require('../images');
 
 const bySlug = Object.fromEntries(articles.map((a) => [a.slug, a]));
 
@@ -35,7 +36,7 @@ module.exports = function articlePage(a) {
       </div>` : '';
 
   return `
-<section class="article-hero" style="background-image: url('${a.image}')">
+<section class="article-hero" style="background-image: url('${optimizedSrc(a.image)}')">
   <div class="article-hero__shade" aria-hidden="true"></div>
   <div class="container article-hero__inner">
     ${breadcrumbs}

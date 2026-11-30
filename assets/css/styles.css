@@ -1605,6 +1605,12 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 .newsletter small.is-error { color: #e6a59e; }
 .newsletter button[disabled] { opacity: .5; cursor: progress; }
+.newsletter__hp, .form__hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.newsletter small a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.newsletter small a:hover { color: var(--paper); }
+.unsubscribe { min-height: 62vh; }
+.unsubscribe__confirm { margin-top: 28px; }
+.unsubscribe__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
 
 .contact-card { padding: 34px; background: var(--cream); border: 1px solid var(--line); }
 .contact-card h2 { font-size: 1.8rem; }

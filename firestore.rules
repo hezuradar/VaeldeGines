@@ -25,15 +25,30 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
-    // Newsletter del pie de página: cualquiera puede darse de alta (solo crear);
-    // el panel puede listar, borrar y corregir las direcciones.
+    // Newsletter del pie de página: cualquiera puede darse de alta (solo crear, sin leer nada).
+    // La baja pública (baja.html?id=…) solo puede marcar estado «baja»: el identificador del
+    // documento es aleatorio (20 caracteres) y solo lo conoce quien recibe el correo.
+    // El panel puede listar, crear, corregir y borrar direcciones.
     match /newsletter/{suscripcion} {
-      allow create: if request.resource.data.keys().hasOnly(['email', 'fecha'])
+      allow create: if isAdmin() || (
+        request.resource.data.keys().hasOnly(['email', 'fecha'])
         && request.resource.data.email is string
         && request.resource.data.email.size() <= 120
         && request.resource.data.email.matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$')
-        && request.resource.data.fecha == request.time;
-      allow read, update, delete: if isAdmin();
+        && request.resource.data.fecha == request.time);
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'fechaBaja'])
+        && request.resource.data.estado == 'baja'
+        && request.resource.data.fechaBaja == request.time);
+      allow read, delete: if isAdmin();
+    }
+
+    // Plantillas de correo y registro de envíos de la newsletter: solo el panel.
+    match /newsletterPlantillas/{plantilla} {
+      allow read, write: if isAdmin();
+    }
+    match /newsletterEnvios/{envio} {
+      allow read, write: if isAdmin();
     }
 
     // Todo lo demás (incluidas las antiguas colecciones instrumentos, fotos, sistema y admins) queda cerrado.

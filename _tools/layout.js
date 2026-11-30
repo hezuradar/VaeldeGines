@@ -142,10 +142,11 @@ function footer() {
           <form class="newsletter" data-newsletter-form novalidate>
             <label class="newsletter__label" for="newsletter-email">Newsletter del taller</label>
             <div class="newsletter__row">
-              <input id="newsletter-email" type="email" name="email" placeholder="Tu correo electrónico" required>
+              <input id="newsletter-email" type="email" name="email" placeholder="Tu correo electrónico" autocomplete="email" maxlength="120" required>
               <button type="submit" aria-label="Suscribirme">${icons.arrow}</button>
             </div>
-            <small>Novedades, procesos y nuevas piezas. Sin ruido.</small>
+            <input class="newsletter__hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <small>Novedades, procesos y nuevas piezas. Sin ruido. Baja en un clic · <a href="legal.html#privacidad">Privacidad</a></small>
           </form>
         </div>
       </div>
@@ -265,7 +266,7 @@ function pageHero({ eyebrow, title, text, actions = '', image, alt, caption = ''
         ${actions ? `<div class="page-hero__actions">${actions}</div>` : ''}
       </div>
       <div class="page-hero__media${portrait ? ' page-hero__media--portrait' : ''}">
-        <img src="${image}" alt="${alt}" width="720" height="540">
+        <img src="${image}" alt="${alt}" width="720" height="540" fetchpriority="high">
         ${caption ? `<span class="page-hero__caption">${caption}</span>` : ''}
       </div>
     </div>

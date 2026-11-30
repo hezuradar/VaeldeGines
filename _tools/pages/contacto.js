@@ -48,7 +48,7 @@ module.exports = `
       <form class="form" data-contact-form novalidate action="https://formsubmit.co/ajax/vaeldeginesweb@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="Consulta desde la web · Vael de Ginés">
         <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_gotcha" tabindex="-1" autocomplete="off">
+        <input class="form__hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="field">
           <label for="nombre">Nombre y apellidos *</label>
           <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required>

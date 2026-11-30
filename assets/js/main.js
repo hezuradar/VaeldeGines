@@ -349,6 +349,13 @@
       if (!input || !input.checkValidity()) { input?.reportValidity(); return; }
       const small = $('small', form);
       const button = $('button[type="submit"]', form);
+      const honeypot = $('input[name="web"]', form);
+      // Campo trampa: solo lo rellenan los robots. Se simula el éxito sin guardar nada.
+      if (honeypot && honeypot.value) {
+        form.reset();
+        if (small) small.textContent = 'Suscripción registrada. Gracias por seguir el taller.';
+        return;
+      }
       if (button) button.disabled = true;
       if (small) small.textContent = 'Registrando…';
       try {
@@ -367,6 +374,41 @@
       }
     });
   });
+
+  /* ---------- Newsletter: baja desde el enlace del correo (baja.html?id=…) ---------- */
+  const bajaBox = $('[data-baja]');
+  if (bajaBox) {
+    const title = $('[data-baja-title]', bajaBox);
+    const text = $('[data-baja-text]', bajaBox);
+    const id = new URLSearchParams(location.search).get('id') || '';
+    const show = (heading, message) => {
+      if (title) title.innerHTML = heading;
+      if (text) text.textContent = message;
+    };
+    if (!/^[A-Za-z0-9]{12,40}$/.test(id)) {
+      show('Enlace de baja<br><em>no válido.</em>', 'El enlace está incompleto. Escríbeme a luthier@vaeldegines.com y te daré de baja a mano.');
+    } else {
+      // Se pide un clic: los antivirus de correo abren los enlaces y no deben dar de baja a nadie.
+      const confirmButton = $('[data-baja-confirm]', bajaBox);
+      if (confirmButton) confirmButton.hidden = false;
+      confirmButton?.addEventListener('click', () => {
+        confirmButton.disabled = true;
+        if (text) text.textContent = 'Procesando tu baja…';
+        newsletterDb()
+          .then(({ db, fs }) => fs.updateDoc(fs.doc(db, 'newsletter', id), { estado: 'baja', fechaBaja: fs.serverTimestamp() }))
+          .then(() => confirmButton.remove())
+          .then(() => show('Te has dado<br><em>de baja.</em>', 'No volverás a recibir la newsletter del taller. Si ha sido un error, puedes suscribirte de nuevo desde el pie de cualquier página.'))
+          .catch((error) => {
+            const code = String((error && error.code) || '');
+            console.error('Error al dar de baja:', code || error);
+            show('No hemos podido<br><em>darte de baja.</em>', code.includes('not-found') || code.includes('permission')
+              ? 'Este enlace ya no es válido o ya estabas dado de baja. Si sigues recibiendo correos, escríbeme a luthier@vaeldegines.com.'
+              : 'Ha fallado la conexión. Vuelve a intentarlo en unos minutos o escríbeme a luthier@vaeldegines.com.');
+            confirmButton.disabled = false;
+          });
+      });
+    }
+  }
 
   /* ---------- Limpieza de la antigua versión móvil separada ---------- */
   try { localStorage.removeItem('vdg-view'); } catch (e) { /* almacenamiento no disponible */ }

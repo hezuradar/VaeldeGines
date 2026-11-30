@@ -311,4 +311,4 @@ initBlog({
   onSaved: (message) => { setStatus(message, 'ok'); refreshPublish().catch(() => {}); }
 });
 
-initNewsletter({ friendlyError, setStatus });
+initNewsletter({ friendlyError, setStatus, getUserEmail: () => (auth.currentUser && auth.currentUser.email) || '' });
