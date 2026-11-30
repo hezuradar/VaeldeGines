@@ -52,6 +52,7 @@ export async function refreshQuota() {
 /* ---------- Envío por tandas ---------- */
 
 function validate(f) {
+  if (ctx.isEditingTemplate && ctx.isEditingTemplate()) return 'Estás editando una plantilla: guárdala o cancela antes de enviar.';
   if (!f.asunto) return 'Escribe el asunto.';
   if (!textOf(f.cuerpo)) return 'Escribe el mensaje.';
   if (/data:image\//i.test(f.cuerpo)) return 'Hay imágenes pegadas dentro del texto. Usa imágenes de la web (assets/img/…) o direcciones https://.';

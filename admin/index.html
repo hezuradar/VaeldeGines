@@ -224,7 +224,23 @@
       <div class="nl-panel" data-nl-panel="compose" role="tabpanel" hidden>
         <div class="nl-compose">
           <form id="nlForm" class="adm-card nl-compose__form" novalidate>
-            <div class="nl-compose__head">
+            <div class="nl-tpl-edit" id="nlTplEdit" hidden>
+              <div>
+                <p class="adm-eyebrow">Plantilla</p>
+                <h2 id="nlTplTitle">Nueva plantilla</h2>
+                <p class="adm-muted">Mientras editas una plantilla no se envía nada. Al guardar o cancelar vuelves al correo que estabas redactando.</p>
+              </div>
+              <div class="adm-grid">
+                <div class="adm-field"><label for="nlTplName">Nombre de la plantilla *</label><input id="nlTplName" maxlength="60" autocomplete="off"></div>
+                <div class="adm-field"><label for="nlTplDesc">Descripción <small>Para qué sirve (opcional)</small></label><input id="nlTplDesc" maxlength="120" autocomplete="off"></div>
+              </div>
+              <p class="adm-error" id="nlTplError" role="alert"></p>
+              <div class="nl-actions">
+                <button type="button" class="adm-btn adm-btn--publish" id="nlTplSave">Guardar plantilla</button>
+                <button type="button" class="adm-btn adm-btn--ghost" id="nlTplCancel">Cancelar</button>
+              </div>
+            </div>
+            <div class="nl-compose__head nl-send-only">
               <div class="adm-field">
                 <label for="nlTemplate">Plantilla</label>
                 <select id="nlTemplate"></select>
@@ -262,19 +278,19 @@
               <div class="adm-field"><label for="nlBotonUrl">Enlace del botón</label><input id="nlBotonUrl" maxlength="400" placeholder="guitarras.html"></div>
             </div>
 
-            <fieldset class="nl-recipients">
+            <fieldset class="nl-recipients nl-send-only">
               <legend>Destinatarios</legend>
               <label class="nl-radio"><input type="radio" name="nlTo" value="activos" checked> Todos los activos (<span id="nlToActivos">0</span>)</label>
               <label class="nl-radio"><input type="radio" name="nlTo" value="seleccion" id="nlToSelRadio"> Solo los seleccionados en «Suscriptores» (<span id="nlToSel">0</span>)</label>
             </fieldset>
 
-            <p class="nl-quota" id="nlQuota" role="status"></p>
-            <div class="nl-actions">
+            <p class="nl-quota nl-send-only" id="nlQuota" role="status"></p>
+            <div class="nl-actions nl-send-only">
               <button type="submit" class="adm-btn adm-btn--publish" id="nlSend">Enviar newsletter</button>
               <button type="button" class="adm-btn adm-btn--ghost" id="nlTest">Enviarme una prueba</button>
               <button type="button" class="adm-link" id="nlClear">Vaciar</button>
             </div>
-            <p class="adm-muted nl-help">Cada suscriptor recibe un correo individual desde el Gmail del taller, con su nombre y su propio enlace de baja. Gmail permite unos 100 envíos al día: si la lista es más larga, el resto queda pendiente para el día siguiente.</p>
+            <p class="adm-muted nl-help nl-send-only">Cada suscriptor recibe un correo individual desde el Gmail del taller, con su nombre y su propio enlace de baja. Gmail permite unos 100 envíos al día: si la lista es más larga, el resto queda pendiente para el día siguiente.</p>
           </form>
 
           <aside class="nl-preview" aria-label="Vista previa del correo">
@@ -293,7 +309,14 @@
 
       <!-- Plantillas -->
       <div class="nl-panel" data-nl-panel="templates" role="tabpanel" hidden>
-        <p class="adm-muted">Las plantillas del taller vienen incluidas. Para crear una propia, prepara el correo en «Redactar y enviar» y pulsa «Guardar como plantilla».</p>
+        <div class="nl-tpl-bar">
+          <p class="adm-muted">Crea, modifica, duplica o borra plantillas. Las del taller también se pueden cambiar; si las modificas puedes volver a su versión original.</p>
+          <div class="adm-toolbar__actions">
+            <button type="button" class="adm-link" id="nlTplRestore" hidden>Recuperar plantillas del taller</button>
+            <button type="button" class="adm-btn" id="nlTplNew">+ Nueva plantilla</button>
+          </div>
+        </div>
+        <div class="adm-empty adm-card" id="nlTemplatesEmpty" hidden><p>No hay plantillas. Pulsa «Nueva plantilla» para crear una.</p></div>
         <div class="nl-templates" id="nlTemplates"></div>
       </div>
 
