@@ -4,19 +4,18 @@
   "name": "Paloma",
   "cat": "guitarras",
   "label": "Guitarras de autor",
-  "price": 6200,
-  "priceLabel": "Desde 6.200 €",
+  "price": 0,
+  "priceLabel": "12000",
   "desc": "Abeto alemán · Palosanto de Madagascar. Tono cristalino y respuesta inmediata.",
   "subtitle": "Inspirada en la sutileza y ligereza del vuelo libre.",
-  "image": "assets/img/guitar-paloma.jpg",
   "specs": [
    {
     "nombre": "Tapa armónica",
-    "valor": "Abeto alemán selecto"
+    "valor": "Secuoya selecta"
    },
    {
     "nombre": "Aros y fondo",
-    "valor": "Palosanto de Madagascar"
+    "valor": "Palosanto de Rio"
    },
    {
     "nombre": "Diapasón",
@@ -31,16 +30,24 @@
     "valor": "Goma laca a muñequilla"
    }
   ],
-  "gallery": [
-   "assets/img/guitar-paloma.jpg",
-   "assets/img/productos/paloma-1.jpg",
-   "assets/img/productos/paloma-2.jpg"
-  ],
   "disponibilidad": "encargo",
   "orden": 0,
   "publicado": true,
-  "lema": "Serie exclusiva",
-  "resumen": "Inspirada en la sutileza del vuelo libre. Tono cristalino y respuesta inmediata, con tapa de abeto alemán y palosanto de Madagascar."
+  "novedad": false,
+  "lema": "pieza única",
+  "resumen": "Inspirada en la sutileza del vuelo libre. Tono cristalino y respuesta inmediata, con tapa de abeto alemán y palosanto de Madagascar.",
+  "portada": true,
+  "image": "assets/img/guitar-paloma.jpg",
+  "gallery": [
+   "assets/img/guitar-paloma.jpg",
+   "assets/img/productos/paloma-1.jpg",
+   "assets/img/catalogo/paloma-mx3uew7x-3.webp",
+   "assets/img/catalogo/paloma-mx3uew7x-4.webp",
+   "assets/img/catalogo/paloma-mx3uew7x-5.webp",
+   "assets/img/catalogo/paloma-mx3uew7x-6.webp",
+   "assets/img/catalogo/paloma-mx3uew7x-7.webp"
+  ],
+  "actualizado": "2026-11-30T22:31:58.300Z"
  },
  {
   "slug": "golden-whale",
