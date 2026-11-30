@@ -36,6 +36,8 @@ module.exports = `
             <button class="filter-btn" type="button" data-filter="folclore">Folclore <span>${countCat('folclore')}</span></button>
             <button class="filter-btn" type="button" data-filter="maderas">Maderas <span>${countCat('maderas')}</span></button>
             <button class="filter-btn" type="button" data-filter="formacion">Formación <span>${countCat('formacion')}</span></button>
+            <button class="filter-btn" type="button" data-filter="accesorios">Accesorios <span>${countCat('accesorios')}</span></button>
+            <button class="filter-btn" type="button" data-filter="arte">Arte <span>${countCat('arte')}</span></button>
           </div>
         </div>
         <div class="filter-group">

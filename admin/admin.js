@@ -23,7 +23,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 const tokenDoc = doc(db, 'adminConfig', 'github');
 
-const CAT_NAME = { guitarras: 'Guitarras', folclore: 'Folclore', maderas: 'Maderas', formacion: 'Formación' };
+const CAT_NAME = { guitarras: 'Guitarras', folclore: 'Folclore', maderas: 'Maderas', formacion: 'Formación', accesorios: 'Accesorios', arte: 'Arte' };
 const sections = ['login', 'denied', 'connect', 'catalog', 'opiniones', 'blog'];
 const $ = (id) => document.getElementById(id);
 

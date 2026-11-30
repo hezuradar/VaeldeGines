@@ -47,7 +47,7 @@ const breadcrumb = (items) => ({
   itemListElement: items.map(([name, file], i) => ({ '@type': 'ListItem', position: i + 1, name, item: absUrl(file) }))
 });
 
-const AVAILABILITY = { guitarras: 'MadeToOrder', folclore: 'MadeToOrder', formacion: 'InStock' };
+const AVAILABILITY = { guitarras: 'MadeToOrder', folclore: 'MadeToOrder', formacion: 'InStock', accesorios: 'InStock', arte: 'InStock' };
 
 function productSchema(p) {
   const availability = AVAILABILITY[p.cat];

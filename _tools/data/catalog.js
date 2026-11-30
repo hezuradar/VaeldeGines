@@ -14,7 +14,9 @@ const CATEGORIES = {
   guitarras: { label: 'Guitarras de autor', disponibilidad: 'encargo' },
   folclore: { label: 'Instrumentos de folclore', disponibilidad: 'encargo' },
   maderas: { label: 'Maderas', disponibilidad: 'inmediata' },
-  formacion: { label: 'Libros y formación', disponibilidad: 'inmediata' }
+  formacion: { label: 'Libros y formación', disponibilidad: 'inmediata' },
+  accesorios: { label: 'Accesorios', disponibilidad: 'inmediata' },
+  arte: { label: 'Arte', disponibilidad: 'inmediata' }
 };
 
 const escapeHtml = (value) => String(value ?? '')

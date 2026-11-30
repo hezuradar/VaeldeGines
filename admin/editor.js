@@ -7,7 +7,7 @@ import {
 
 const SLUG = /^[a-z0-9-]{1,60}$/;
 const MAX_PHOTOS = 12;
-const CAT_LABEL = { guitarras: 'Guitarras de autor', folclore: 'Instrumentos de folclore', maderas: 'Maderas', formacion: 'Libros y formación' };
+const CAT_LABEL = { guitarras: 'Guitarras de autor', folclore: 'Instrumentos de folclore', maderas: 'Maderas', formacion: 'Libros y formación', accesorios: 'Accesorios', arte: 'Arte' };
 
 const $ = (id) => document.getElementById(id);
 const field = (name) => $(`f-${name}`);
