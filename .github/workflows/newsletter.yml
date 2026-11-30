@@ -1,8 +1,7 @@
 # Envía la newsletter a todos los suscriptores guardados en Firestore.
-# Se lanza desde el panel /admin, sección Newsletter. Necesita tres secretos del repo:
-#   FIREBASE_SERVICE_ACCOUNT  JSON de una cuenta de servicio con acceso a Firestore
-#   RESEND_API_KEY            clave de la API de Resend
-#   RESEND_FROM               remitente verificado en Resend (variable del repo)
+# Se lanza desde el panel /admin, sección Newsletter, que pasa la lista de correos
+# (el panel ya tiene acceso a Firestore con la sesión del administrador).
+# Necesita solo dos secretos del repo: RESEND_API_KEY y la variable RESEND_FROM.
 name: Enviar newsletter
 
 on:
@@ -18,6 +17,10 @@ on:
         type: string
       mensaje:
         description: 'Contenido del correo (HTML simple)'
+        required: true
+        type: string
+      correos:
+        description: 'Lista de correos en JSON'
         required: true
         type: string
 
@@ -37,38 +40,9 @@ jobs:
         env:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_FROM: ${{ vars.RESEND_FROM }}
-          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
         run: |
           [ -n "$RESEND_API_KEY" ] || { echo "Falta el secreto RESEND_API_KEY"; exit 1; }
           [ -n "$RESEND_FROM" ] || { echo "Falta la variable RESEND_FROM"; exit 1; }
-          [ -n "$FIREBASE_SERVICE_ACCOUNT" ] || { echo "Falta el secreto FIREBASE_SERVICE_ACCOUNT"; exit 1; }
-
-      - id: auth
-        uses: google-github-actions/auth@v2
-        with:
-          credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/cloud-platform
-
-      - name: Leer suscriptores de Firestore
-        env:
-          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
-        run: |
-          curl -fsS -H "Authorization: Bearer $ACCESS_TOKEN" \
-            "https://firestore.googleapis.com/v1/projects/vael-de-gines/databases/(default)/documents/newsletter" \
-            -o subs.json
-          python3 - <<'PY'
-          import json
-          data = json.load(open('subs.json', encoding='utf-8'))
-          emails = []
-          for document in data.get('documents', []):
-              value = document.get('fields', {}).get('email', {}).get('stringValue')
-              if value and '@' in value:
-                  emails.append(value.strip().lower())
-          emails = sorted(set(emails))
-          open('emails.txt', 'w', encoding='utf-8').write('\n'.join(emails))
-          print(f'Suscriptores encontrados: {len(emails)}')
-          PY
 
       - name: Enviar un correo a cada dirección
         env:
@@ -77,11 +51,16 @@ jobs:
           ASUNTO: ${{ inputs.asunto }}
           TITULO: ${{ inputs.titulo }}
           MENSAJE: ${{ inputs.mensaje }}
+          CORREOS: ${{ inputs.correos }}
         run: |
           python3 - <<'PY'
           import html, json, os, urllib.request, urllib.error
 
-          emails = [line.strip() for line in open('emails.txt', encoding='utf-8') if line.strip()]
+          try:
+              emails = json.loads(os.environ['CORREOS'])
+          except Exception as error:
+              raise SystemExit(f'Lista de correos no válida: {error}')
+          emails = sorted({str(e).strip().lower() for e in emails if '@' in str(e)})
           if not emails:
               raise SystemExit('No hay suscriptores; nothing to send')
 
@@ -124,10 +103,10 @@ jobs:
           print(f'Correos enviados: {enviados} de {len(emails)}')
           for fallo in fallidos:
               print('FALLIDO ' + fallo)
-          if fallidos and enviados == 0:
-              raise SystemExit(1)
           with open('newsletter-result.md', 'w', encoding='utf-8') as f:
               f.write(f'Enviados: {enviados}/{len(emails)}\n\n' + '\n'.join(fallidos))
+          if fallidos and enviados == 0:
+              raise SystemExit(1)
           PY
 
       - name: Resumen

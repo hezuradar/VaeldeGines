@@ -91,12 +91,18 @@ export function initNewsletter(context) {
     const mensaje = $('nlMensaje').value.trim();
     if (!asunto || !mensaje) { ctx.setStatus('Escribe el asunto y el mensaje.', 'error'); return; }
     if (!items.length) { ctx.setStatus('No hay suscriptores en la lista.', 'error'); return; }
+    if (items.length > 500) { ctx.setStatus('Hay más de 500 suscriptores. Reduce la lista antes de enviar.', 'error'); return; }
     if (!confirm(`Enviar la newsletter a ${items.length} direcciones? Se enviará un correo individual a cada una.`)) return;
 
     ctx.setStatus('Lanzando el envío…');
     $('nlSend').disabled = true;
     try {
-      await dispatchWorkflow('newsletter.yml', { asunto, titulo, mensaje });
+      await dispatchWorkflow('newsletter.yml', {
+        asunto,
+        titulo,
+        mensaje,
+        correos: JSON.stringify(items.map((s) => s.email))
+      });
       ctx.setStatus('Envío lanzado. Puedes seguirlo en la pestaña Actions de GitHub.', 'ok');
       $('nlForm').reset();
     } catch (error) {
