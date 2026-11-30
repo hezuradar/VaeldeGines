@@ -59,20 +59,6 @@ async function api(path, options = {}) {
   return res.status === 204 ? null : res.json();
 }
 
-/** Lanza un workflow con datos (p. ej. el envío de la newsletter). */
-export function dispatchWorkflow(workflow, inputs) {
-  return api(`actions/workflows/${workflow}/dispatches`, {
-    method: 'POST',
-    body: JSON.stringify({ ref: REPO.branch, inputs })
-  });
-}
-
-/** Últimas ejecuciones de un workflow (p. ej. los envíos de la newsletter). */
-export async function workflowRuns(workflow, perPage = 10) {
-  const data = await api(`actions/workflows/${workflow}/runs?per_page=${perPage}`, { allow404: true });
-  return data && Array.isArray(data.workflow_runs) ? data.workflow_runs : [];
-}
-
 const NO_WRITE = 'El token puede leer pero no escribir. En GitHub, edita el token y pon «Contents» en «Read and write».';
 
 /**

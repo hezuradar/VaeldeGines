@@ -268,12 +268,13 @@
               <label class="nl-radio"><input type="radio" name="nlTo" value="seleccion" id="nlToSelRadio"> Solo los seleccionados en «Suscriptores» (<span id="nlToSel">0</span>)</label>
             </fieldset>
 
+            <p class="nl-quota" id="nlQuota" role="status"></p>
             <div class="nl-actions">
               <button type="submit" class="adm-btn adm-btn--publish" id="nlSend">Enviar newsletter</button>
               <button type="button" class="adm-btn adm-btn--ghost" id="nlTest">Enviarme una prueba</button>
               <button type="button" class="adm-link" id="nlClear">Vaciar</button>
             </div>
-            <p class="adm-muted nl-help">Cada suscriptor recibe un correo individual, con su nombre y su propio enlace de baja. El envío lo hace GitHub Actions con Resend y tarda alrededor de un segundo por correo.</p>
+            <p class="adm-muted nl-help">Cada suscriptor recibe un correo individual desde el Gmail del taller, con su nombre y su propio enlace de baja. Gmail permite unos 100 envíos al día: si la lista es más larga, el resto queda pendiente para el día siguiente.</p>
           </form>
 
           <aside class="nl-preview" aria-label="Vista previa del correo">
@@ -299,13 +300,11 @@
       <!-- Historial -->
       <div class="nl-panel" data-nl-panel="history" role="tabpanel" hidden>
         <div class="nl-history-head">
-          <p class="adm-muted">Envíos lanzados desde el panel. El estado real se consulta en GitHub Actions.</p>
+          <p class="adm-muted">Envíos hechos desde el panel, con lo que se ha enviado, los errores y lo que queda pendiente.</p>
           <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="nlHistoryRefresh">Actualizar</button>
         </div>
         <div class="adm-empty adm-card" id="nlHistoryEmpty" hidden><p>Todavía no se ha enviado ninguna newsletter.</p></div>
         <div class="nl-history" id="nlHistory"></div>
-        <h3 class="nl-runs-title">Estado en GitHub</h3>
-        <div class="nl-runs" id="nlRuns"><p class="adm-muted">Cargando…</p></div>
       </div>
     </section>
   </main>
@@ -659,6 +658,10 @@
         <div><p class="adm-eyebrow" id="nlViewMeta">Envío</p><h2 id="nlViewTitle">Correo enviado</h2></div>
         <button type="submit" class="adm-icon" aria-label="Cerrar">×</button>
       </header>
+      <details class="nl-fails" id="nlViewFails" hidden>
+        <summary>Direcciones con error</summary>
+        <ul id="nlViewFailList"></ul>
+      </details>
       <iframe id="nlViewFrame" title="Correo enviado" sandbox="allow-same-origin"></iframe>
     </form>
   </dialog>

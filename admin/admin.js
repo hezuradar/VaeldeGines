@@ -311,4 +311,10 @@ initBlog({
   onSaved: (message) => { setStatus(message, 'ok'); refreshPublish().catch(() => {}); }
 });
 
-initNewsletter({ friendlyError, setStatus, getUserEmail: () => (auth.currentUser && auth.currentUser.email) || '' });
+initNewsletter({
+  friendlyError,
+  setStatus,
+  getUserEmail: () => (auth.currentUser && auth.currentUser.email) || '',
+  // Sesión de Firebase que comprueba el Apps Script de envío de correo (igual que en HezurAdar).
+  getIdToken: () => (auth.currentUser ? auth.currentUser.getIdToken() : Promise.reject(new Error('Vuelve a entrar en el panel.')))
+});
