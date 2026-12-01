@@ -1,8 +1,9 @@
 /* Newsletter · redacción del correo.
    - Plantillas (crear, modificar, duplicar, borrar): nl-templates.js.
    - Envío (desde Gmail con el Apps Script del taller) e historial: nl-send.js. */
-import { buildEmail, fillPreview, sanitizeHtml, isHtmlTemplate, absolute } from './nl-email.js';
+import { buildEmail, fillPreview, sanitizeHtml, isHtmlTemplate } from './nl-email.js';
 import { extractParams, extractBlocks, sourceDefaults } from './nl-html.js';
+import { imageField, previewRecent, initImages } from './nl-images.js';
 import { initSend, refreshQuota } from './nl-send.js';
 import {
   initTemplates, loadTemplates, renderTemplates, allTemplates, findTemplate, saveCurrentAs, isEditingTemplate
@@ -43,17 +44,14 @@ function hiddenBlocks() {
 }
 
 function paramInput(p, value) {
+  if (p.kind === 'image') return imageField(p, value, ctx.setStatus);
   const id = `nlp-${p.key.replace(/[^\w-]/g, '_')}`;
   const input = p.kind === 'textarea'
     ? el('textarea', { id, rows: 3, value })
     : el('input', { id, type: p.kind === 'email' ? 'email' : 'text', value });
   input.dataset.key = p.key;
   input.addEventListener('input', onEdit);
-  const label = el('label', { htmlFor: id, textContent: p.label });
-  if (p.kind !== 'image') return el('div', { className: 'adm-field' }, [label, input]);
-  const thumb = el('img', { alt: '', src: absolute(value) });
-  input.addEventListener('input', () => { thumb.src = absolute(input.value.trim()); });
-  return el('div', { className: 'adm-field' }, [label, el('div', { className: 'nl-param-image' }, [input, thumb])]);
+  return el('div', { className: 'adm-field' }, [el('label', { htmlFor: id, textContent: p.label }), input]);
 }
 
 /** Pinta un bloque de campos por cada bloque de la plantilla, con su interruptor. */
@@ -137,7 +135,7 @@ const hasWork = () => dirty && (htmlSource !== null || Boolean(textOf(bodyHtml()
 /* ---------- Vista previa y borrador ---------- */
 
 function previewHtml(f = readFields()) {
-  return fillPreview(buildEmail(f), { nombre: 'Ginés', email: 'suscriptor@ejemplo.com', baja: '#' });
+  return previewRecent(fillPreview(buildEmail(f), { nombre: 'Ginés', email: 'suscriptor@ejemplo.com', baja: '#' }));
 }
 
 // El borrador es el correo que se está redactando; mientras se edita una plantilla no se toca.
@@ -268,6 +266,8 @@ export function initCompose(context) {
   $('nlEditor').addEventListener('input', onEdit);
   $('nlHtml').addEventListener('input', onEdit);
   $('nlSource').addEventListener('input', onSourceEdit);
+  $('nlParamList').addEventListener('input', (e) => { if (e.target.closest('.nl-img-card')) onEdit(); });
+  initImages();
   Object.values(INPUTS).forEach((id) => $(id).addEventListener('input', onEdit));
   $('nlTemplate').addEventListener('change', () => applyTemplate($('nlTemplate').value));
   $('nlSaveTemplate').addEventListener('click', saveAsTemplate);

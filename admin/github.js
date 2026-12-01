@@ -80,6 +80,12 @@ export async function checkAccess() {
   return true;
 }
 
+/** Archivos de una carpeta del repositorio: [{ name, path }] (vacío si no existe). */
+export async function listDir(path) {
+  const data = await api(`contents/${encodePath(path)}?ref=${REPO.branch}`, { allow404: true });
+  return Array.isArray(data) ? data.filter((f) => f.type === 'file').map((f) => ({ name: f.name, path: f.path })) : [];
+}
+
 /** Lee un archivo de texto del repositorio: { content, sha } o null si no existe. */
 export async function readText(path) {
   const data = await api(`contents/${encodePath(path)}?ref=${REPO.branch}`, { allow404: true });

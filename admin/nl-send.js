@@ -62,6 +62,27 @@ function validate(f) {
 }
 
 /**
+ * Comprueba que las imágenes de la propia web que lleva el correo ya están publicadas
+ * (una recién subida tarda 1–2 minutos). Devuelve las que aún no se pueden ver.
+ */
+async function missingImages(html) {
+  const base = siteBase();
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const own = [...new Set([...doc.images].map((i) => i.getAttribute('src') || '').filter((src) => src.startsWith(base)))];
+  const results = await Promise.all(own.map(async (src) => {
+    try { return (await fetch(src, { method: 'HEAD', cache: 'no-store' })).ok ? null : src; } catch { return src; }
+  }));
+  return results.filter(Boolean);
+}
+
+async function imagesReady(html) {
+  const missing = await missingImages(html);
+  if (!missing.length) return true;
+  ctx.setStatus(`Hay ${missing.length} imagen(es) que la web todavía está publicando (tarda 1–2 minutos tras subirlas). Espera un momento y vuelve a enviar.`, 'error');
+  return false;
+}
+
+/**
  * Envía `pending` por tandas y va guardando el progreso en el registro del envío.
  * Se detiene si Gmail se queda sin cuota o si falla la conexión: lo que falte queda pendiente.
  */
@@ -138,6 +159,7 @@ function sendTest() {
   const email = ctx.getUserEmail();
   return guarded($('nlTest'), async () => {
     const html = buildEmail(f);
+    if (!(await imagesReady(html))) return;
     const test = { ...f, asunto: `[Prueba] ${f.asunto}` };
     const list = [{ e: email, i: '', n: ctx.nameFor(email) }];
     const recordId = await createRecord(test, list, html, true, f);
@@ -156,6 +178,7 @@ async function sendAll(e) {
   if (!list.length) { ctx.setStatus('No hay destinatarios activos.', 'error'); return; }
   const html = buildEmail(f);
   if (html.length > MAX_HTML) { ctx.setStatus('El correo es demasiado largo. Acorta el texto.', 'error'); return; }
+  if (!(await imagesReady(html))) return;
 
   let status;
   try { status = await quota(); } catch (error) { ctx.setStatus(`No se ha podido consultar Gmail: ${error.message}`, 'error'); return; }

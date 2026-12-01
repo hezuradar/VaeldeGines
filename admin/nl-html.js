@@ -53,6 +53,9 @@ function walk(doc, visit) {
   const walker = doc.createTreeWalker(doc.body || doc, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_COMMENT);
   const stack = [{ id: GENERAL, type: '' }];
   const images = {};
+  const found = [];
+  // Primero se recogen todos y después se visitan: así visit() puede quitar elementos (p. ej. una
+  // imagen) sin cortar el recorrido.
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     if (node.nodeType === Node.COMMENT_NODE) {
       const start = /VAEL:BLOCK:START\s+id="([^"]+)"(?:\s+type="([^"]*)")?/.exec(node.data);
@@ -62,12 +65,13 @@ function walk(doc, visit) {
       const block = stack[stack.length - 1];
       if (node.tagName === 'IMG') {
         images[block.id] = (images[block.id] || 0) + 1;
-        visit(node, block, `imagen${images[block.id]}`);
+        found.push([node, block, `imagen${images[block.id]}`]);
       } else if (node.dataset && node.dataset.field) {
-        visit(node, block, node.dataset.field);
+        found.push([node, block, node.dataset.field]);
       }
     }
   }
+  found.forEach(([node, block, name]) => visit(node, block, name));
 }
 
 /** Bloques de la plantilla, en orden: [{ id, label }] */
@@ -93,8 +97,10 @@ export function extractParams(html) {
     const key = `${block.id}.${name}`;
     if (el.tagName === 'IMG') {
       const n = name.replace('imagen', '');
-      add({ key, block: block.id, label: `Imagen ${n} · dirección`, kind: 'image', def: el.getAttribute('src') || '' });
-      add({ key: `${key}.alt`, block: block.id, label: `Imagen ${n} · texto alternativo`, kind: 'alt', def: el.getAttribute('alt') || '' });
+      const alt = (el.getAttribute('alt') || '').trim();
+      const title = alt ? `Imagen: ${alt.length > 48 ? `${alt.slice(0, 46)}…` : alt}` : `Imagen ${n}`;
+      add({ key, block: block.id, label: title, kind: 'image', def: el.getAttribute('src') || '' });
+      add({ key: `${key}.alt`, block: block.id, label: `${title} · texto alternativo`, kind: 'alt', def: alt });
     } else if (el.tagName === 'A') {
       if (isUnsubscribe(el)) return; // siempre {{baja}}
       const text = el.textContent.trim();
@@ -145,6 +151,13 @@ function removeBlocks(doc, hidden) {
   });
 }
 
+/** «Quitar imagen»: fuera la imagen y, si iba sola dentro de un enlace, también el enlace. */
+function removeImage(img) {
+  const link = img.parentElement && img.parentElement.tagName === 'A' ? img.parentElement : null;
+  img.remove();
+  if (link && !link.textContent.trim() && !link.querySelector('img')) link.remove();
+}
+
 function setText(el, value) {
   el.textContent = '';
   String(value).split('\n').forEach((line, i) => {
@@ -185,6 +198,7 @@ export function renderHtmlEmail(f, base) {
   walk(doc, (el, block, name) => {
     const key = `${block.id}.${name}`;
     if (el.tagName === 'IMG') {
+      if (has(key) && !String(valores[key]).trim()) { removeImage(el); return; }
       if (has(key)) el.setAttribute('src', safeUrl(valores[key]));
       if (has(`${key}.alt`)) el.setAttribute('alt', String(valores[`${key}.alt`]));
     } else if (el.tagName === 'A') {
