@@ -62,7 +62,7 @@ function productSchema(p) {
       '@type': 'Offer',
       url: absUrl(`producto-${p.slug}.html`),
       priceCurrency: 'EUR',
-      price: p.price,
+      ...(p.mostrarPrecio ? { price: p.price } : {}),
       ...(availability ? { availability: `https://schema.org/${availability}` } : {}),
       seller: { '@id': business['@id'] }
     }

@@ -130,6 +130,7 @@ export function openEditor(item) {
   field('disp').value = data.disponibilidad || 'encargo';
   field('publicado').checked = Boolean(data.publicado);
   field('novedad').checked = Boolean(data.novedad);
+  field('mostrarPrecio').checked = data.mostrarPrecio !== false;   // sin dato (piezas antiguas): se muestra
   field('portada').checked = data.portada !== false;   // sin dato (piezas antiguas): se muestra
   field('slug').disabled = Boolean(item);
   $('slugPreview').textContent = data.slug || '…';
@@ -175,6 +176,7 @@ function readForm() {
     label: field('label').value.trim() || CAT_LABEL[cat],
     price,
     priceLabel: field('priceLabel').value.trim() || `Desde ${formatPrice(price)}`,
+    mostrarPrecio: field('mostrarPrecio').checked,
     desc: field('desc').value.trim(),
     subtitle: field('subtitle').value.trim(),
     specs,

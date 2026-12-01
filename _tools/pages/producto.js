@@ -76,7 +76,7 @@ module.exports = function productPage(p) {
       ${isMentoria ? mentoriaOptions : `
       <div class="product__price">
         <strong>${p.priceLabel}</strong>
-        <span>IVA incluido · Por encargo</span>
+        <span>${p.mostrarPrecio ? 'IVA incluido · Por encargo' : 'Te lo detallo sin compromiso · Por encargo'}</span>
       </div>`}
       ${isMentoria ? '' : `
       <p class="product__desc">${p.desc}</p>

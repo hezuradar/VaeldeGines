@@ -229,7 +229,8 @@ function card(p) {
     el('div', { className: 'adm-tile__body' }, [
       ...(p.cat === 'guitarras' && p.lema ? [el('p', { className: 'adm-tile__lema', textContent: p.lema })] : []),
       el('h3', { textContent: p.name }),
-      el('p', { className: 'adm-tile__price', textContent: p.priceLabel || formatPrice(p.price) }),
+      el('p', { className: 'adm-tile__price', textContent: p.mostrarPrecio === false
+        ? `Precio oculto (${p.priceLabel || formatPrice(p.price)})` : (p.priceLabel || formatPrice(p.price)) }),
       el('p', { className: 'adm-muted adm-tile__meta', textContent: `${p.disponibilidad === 'inmediata' ? 'Entrega inmediata' : 'Por encargo'} · Orden ${p.orden ?? 0}` })
     ]),
     el('footer', { className: 'adm-tile__foot' }, [sw, el('span', { className: 'adm-spacer' }), remove, edit])

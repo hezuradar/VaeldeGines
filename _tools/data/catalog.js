@@ -39,6 +39,9 @@ function safeImage(src) {
 // Textos originales de la colección de autor: se usan si la pieza aún no los tiene en Firestore.
 const ORIGINAL = Object.fromEntries(require('./products').map((p) => [p.slug, p]));
 
+/** Texto que se ve en la web cuando el panel oculta el precio de una pieza. */
+const HIDDEN_PRICE = 'Precio a consultar';
+
 /** Normaliza un instrumento (de products.js o de Firestore) al formato de las plantillas. */
 function normalize(raw, index) {
   const cat = CATEGORIES[raw.cat] ? raw.cat : 'guitarras';
@@ -51,7 +54,8 @@ function normalize(raw, index) {
     cat,
     label: escapeHtml(raw.label || CATEGORIES[cat].label),
     price: Number(raw.price) || 0,
-    priceLabel: escapeHtml(raw.priceLabel),
+    mostrarPrecio: raw.mostrarPrecio !== false,   // sin dato: se muestra
+    priceLabel: raw.mostrarPrecio === false ? HIDDEN_PRICE : escapeHtml(raw.priceLabel),
     desc: escapeHtml(raw.desc),
     subtitle: escapeHtml(raw.subtitle),
     lema: escapeHtml(raw.lema || fallback.lema || CATEGORIES[cat].label),

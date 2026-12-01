@@ -248,9 +248,11 @@
     if (sort && grid) {
       sort.addEventListener('change', () => {
         const mode = sort.value;
+        // Las piezas con el precio oculto (data-price vacío) van siempre al final.
+        const priceOf = (card, empty) => (card.dataset.price === '' ? empty : Number(card.dataset.price));
         const sorted = [...cards].sort((a, b) => {
-          if (mode === 'price-asc') return Number(a.dataset.price) - Number(b.dataset.price);
-          if (mode === 'price-desc') return Number(b.dataset.price) - Number(a.dataset.price);
+          if (mode === 'price-asc') return (priceOf(a, Infinity) - priceOf(b, Infinity)) || 0;
+          if (mode === 'price-desc') return (priceOf(b, -Infinity) - priceOf(a, -Infinity)) || 0;
           return a.dataset.name.localeCompare(b.dataset.name, 'es');
         });
         sorted.forEach((card) => grid.appendChild(card));
