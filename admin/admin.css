@@ -390,6 +390,23 @@ textarea { resize: vertical; }
 .nl-gallery__grid button { aspect-ratio: 4 / 3; padding: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--paper); cursor: pointer; transition: border-color .2s, transform .2s; }
 .nl-gallery__grid button:hover, .nl-gallery__grid button:focus-visible { border-color: var(--brass); transform: translateY(-2px); outline: none; }
 .nl-gallery__grid img { width: 100%; height: 100%; object-fit: cover; background: var(--walnut); }
+/* Newsletter: enlaces de forma visual (nl-links.js) */
+.nl-link-card { display: grid; gap: 6px; }
+.nl-link-card__body { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
+.nl-link-card__page { display: grid; gap: 2px; min-width: 0; }
+.nl-link-card__page strong { font-size: 14px; font-weight: 600; color: var(--ink); }
+.nl-link-card__page small { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.nl-gallery__upload { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+.nl-links { display: grid; gap: 18px; max-height: 52vh; overflow-y: auto; margin: 4px 0 14px; }
+.nl-links h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.nl-links__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.nl-links__grid button { font: inherit; display: grid; gap: 3px; padding: 10px 12px; text-align: left; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); cursor: pointer; transition: border-color .2s, transform .2s; }
+.nl-links__grid button:hover, .nl-links__grid button:focus-visible { border-color: var(--brass); transform: translateY(-2px); outline: none; }
+.nl-links__grid button.is-current { border-color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass); }
+.nl-links__grid strong { font-size: 13px; font-weight: 600; }
+.nl-links__grid small { font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+.nl-links__row { display: flex; gap: 8px; }
+.nl-links__row input { flex: 1; min-width: 0; }
 @media (max-width: 640px) { .nl-img-card__body { grid-template-columns: 1fr; } .nl-img-card__thumb { width: 100%; } }
 .nl-param-image { display: grid; grid-template-columns: 1fr 64px; gap: 10px; align-items: end; }
 .nl-param-image img { width: 64px; height: 48px; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; background: var(--paper-2); }

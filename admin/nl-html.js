@@ -105,7 +105,7 @@ export function extractParams(html) {
       if (isUnsubscribe(el)) return; // siempre {{baja}}
       const text = el.textContent.trim();
       if (isMailto(el)) { add({ key, block: block.id, label: fieldLabel(name), kind: 'email', def: text }); return; }
-      add({ key, block: block.id, label: `${fieldLabel(name)} · dirección`, kind: 'url', def: el.getAttribute('href') || '' });
+      add({ key, block: block.id, label: `${fieldLabel(name)} · a dónde lleva`, kind: 'url', def: el.getAttribute('href') || '' });
       if (!hasElementChildren(el) && text) add({ key: `${key}.texto`, block: block.id, label: `${fieldLabel(name)} · texto`, kind: 'text', def: text });
     } else {
       const text = el.textContent.replace(/\s+/g, ' ').trim();

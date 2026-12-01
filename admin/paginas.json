@@ -1,0 +1,247 @@
+[
+ {
+  "grupo": "Páginas de la web",
+  "titulo": "Inicio",
+  "url": "index.html"
+ },
+ {
+  "grupo": "Páginas de la web",
+  "titulo": "Guitarras personalizadas",
+  "url": "guitarras.html"
+ },
+ {
+  "grupo": "Páginas de la web",
+  "titulo": "Instrumentos de folclore",
+  "url": "instrumentos.html"
+ },
+ {
+  "grupo": "Páginas de la web",
+  "titulo": "El taller y el luthier",
+  "url": "luthier.html"
+ },
+ {
+  "grupo": "Páginas de la web",
+  "titulo": "Catálogo de instrumentos y maderas",
+  "url": "tienda.html"
+ },
+ {
+  "grupo": "Páginas de la web",
+  "titulo": "Blog · Cuaderno del taller",
+  "url": "blog.html"
+ },
+ {
+  "grupo": "Páginas de la web",
+  "titulo": "Mentoría y consultoría",
+  "url": "mentoria.html"
+ },
+ {
+  "grupo": "Páginas de la web",
+  "titulo": "La cabaña del luthier · Podcast",
+  "url": "podcast.html"
+ },
+ {
+  "grupo": "Páginas de la web",
+  "titulo": "Contacto",
+  "url": "contacto.html"
+ },
+ {
+  "grupo": "Páginas de la web",
+  "titulo": "Aviso legal, privacidad y cookies",
+  "url": "legal.html"
+ },
+ {
+  "grupo": "Guitarras y productos",
+  "titulo": "Paloma · Guitarras de autor",
+  "url": "producto-paloma.html"
+ },
+ {
+  "grupo": "Guitarras y productos",
+  "titulo": "Golden Whale · Guitarras de autor",
+  "url": "producto-golden-whale.html"
+ },
+ {
+  "grupo": "Guitarras y productos",
+  "titulo": "Freya · Guitarras de autor",
+  "url": "producto-freya.html"
+ },
+ {
+  "grupo": "Guitarras y productos",
+  "titulo": "Camino · Guitarras de autor",
+  "url": "producto-camino.html"
+ },
+ {
+  "grupo": "Guitarras y productos",
+  "titulo": "Guitarro murciano · Instrumentos de folclore",
+  "url": "producto-guitarro-murciano.html"
+ },
+ {
+  "grupo": "Guitarras y productos",
+  "titulo": "Guitarro tenor · Instrumentos de folclore",
+  "url": "producto-guitarro-tenor.html"
+ },
+ {
+  "grupo": "Guitarras y productos",
+  "titulo": "Mentoría 1:1 · Mentoría",
+  "url": "producto-mentoria.html"
+ },
+ {
+  "grupo": "Guitarras y productos",
+  "titulo": "Prueba · Guitarras de autor",
+  "url": "producto-prueba.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Pau Ferro: equilibrio natural entre elegancia y versatilidad sonora",
+  "url": "blog-pau-ferro.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "CNC en la luthería: ¿herramienta o amenaza?",
+  "url": "blog-cnc-en-la-lutheria.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Diferencias entre guitarra clásica y flamenca de luthier",
+  "url": "blog-guitarra-clasica-vs-flamenca-luthier.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Bubinga: fuerza, belleza y alma africana en cada nota",
+  "url": "blog-madera-de-bubinga-guitarra.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Cocobolo en guitarras clásicas y flamencas: belleza, exclusividad y sonido incomparable",
+  "url": "blog-madera-de-cocobolo.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "¿Qué es Moon Spruce o abeto luna nueva?",
+  "url": "blog-moon-spruce.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Libros para luthiers: 5 lecturas esenciales para la construcción de guitarras",
+  "url": "blog-libros-para-luthiers.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Cuidado y mantenimiento de una guitarra de lujo",
+  "url": "blog-mantenimiento-guitarra-de-lujo.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Guitarra hecha a mano",
+  "url": "blog-guitarras-hecha-a-mano.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Abeto para la tapa de tu guitarra",
+  "url": "blog-guitarra-de-abeto-la-eleccion-perfecta-para-el-sonido-ideal.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Homo Faber y Vael de Ginés",
+  "url": "blog-homo-faber-y-vael-de-gines.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Luthier de Guitarras: El Arte y la Ciencia Detrás de un Instrumento Único",
+  "url": "blog-luthier-de-guitarras.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Historia de la guitarra",
+  "url": "blog-historia_de_la_guitarra.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Herramientas eléctricas",
+  "url": "blog-herramientas-electricas.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Herramientas de luthier",
+  "url": "blog-el-luthier-y-las-herramientas-tradicionales.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "¿Qué suena mejor pino abeto o cedro rojo?",
+  "url": "blog-abeto-vs-cedro.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Palo Santo",
+  "url": "blog-palo-santo.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Madera de arce",
+  "url": "blog-arce.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Madera de ciprés",
+  "url": "blog-cipres.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Ébano",
+  "url": "blog-ebano.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "El Ziricote: Una Joya de la Naturaleza en la Construcción de Guitarras",
+  "url": "blog-ziricote.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "El Barniz de Guitarra: Tipos y su Influencia en el Sonido",
+  "url": "blog-el-barniz.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "¿QUÉ ES UNA GUITARRA?",
+  "url": "blog-que-es-una-guitarra.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "¿Qué es un luthier?",
+  "url": "blog-que-es-un-luthier.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "¿Qué es un ukelele?",
+  "url": "blog-que-es-un-ukelele.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "Definición de violín",
+  "url": "blog-definicion-de-violin.html"
+ },
+ {
+  "grupo": "Blog",
+  "titulo": "El violín",
+  "url": "blog-partes-del-violin.html"
+ },
+ {
+  "grupo": "Redes y contacto",
+  "titulo": "Instagram",
+  "url": "https://www.instagram.com/vaeldegines/"
+ },
+ {
+  "grupo": "Redes y contacto",
+  "titulo": "YouTube",
+  "url": "https://www.youtube.com/watch?v=W8ileM09_CI"
+ },
+ {
+  "grupo": "Redes y contacto",
+  "titulo": "WhatsApp del taller",
+  "url": "https://wa.me/34609302713"
+ },
+ {
+  "grupo": "Redes y contacto",
+  "titulo": "Correo: luthier@vaeldegines.com",
+  "url": "mailto:luthier@vaeldegines.com"
+ }
+]

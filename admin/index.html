@@ -260,10 +260,7 @@
             </div>
             <div class="nl-std" id="nlStdFields">
             <div class="adm-field"><label for="nlTitulo">Título del correo</label><input id="nlTitulo" maxlength="120"></div>
-            <div class="adm-field">
-              <label for="nlImagen">Imagen de cabecera <small>Ruta de la web (assets/…) o dirección completa. Vacío = sin imagen</small></label>
-              <input id="nlImagen" maxlength="400" placeholder="assets/img/guitar-paloma.jpg">
-            </div>
+            <div class="adm-field" id="nlImagenSlot"></div>
             <div class="adm-field">
               <span class="nl-label">Mensaje *</span>
               <div class="adm-rich">
@@ -283,10 +280,8 @@
                 <textarea class="adm-rich__html" id="nlHtml" rows="14" aria-label="Mensaje en HTML" hidden></textarea>
               </div>
             </div>
-            <div class="adm-grid">
-              <div class="adm-field"><label for="nlBoton">Texto del botón <small>Vacío = sin botón</small></label><input id="nlBoton" maxlength="40"></div>
-              <div class="adm-field"><label for="nlBotonUrl">Enlace del botón</label><input id="nlBotonUrl" maxlength="400" placeholder="guitarras.html"></div>
-            </div>
+            <div class="adm-field"><label for="nlBoton">Texto del botón <small>Vacío = sin botón</small></label><input id="nlBoton" maxlength="40"></div>
+            <div class="adm-field" id="nlBotonUrlSlot"></div>
             </div>
 
             <fieldset class="nl-recipients nl-send-only">
@@ -687,7 +682,34 @@
         <div><p class="adm-eyebrow">Newsletter</p><h2 id="nlGalleryTitle">Elegir imagen</h2></div>
         <button type="button" class="adm-icon" data-nl-gallery-close aria-label="Cerrar">×</button>
       </header>
+      <div class="nl-gallery__upload">
+        <button type="button" class="adm-btn adm-btn--sm" id="nlGalleryUpload">Subir imagen nueva</button>
+        <input type="file" id="nlGalleryFile" accept="image/*" hidden>
+        <small class="adm-muted" id="nlGalleryStatus" role="status"></small>
+      </div>
       <div class="nl-gallery" id="nlGalleryList"></div>
+    </form>
+  </dialog>
+
+  <!-- Newsletter: elegir la página de un enlace -->
+  <dialog class="adm-dialog adm-dialog--wide" id="nlLinks" aria-labelledby="nlLinksTitle">
+    <form method="dialog">
+      <header class="adm-dialog__head">
+        <div><p class="adm-eyebrow">Newsletter</p><h2 id="nlLinksTitle">¿A qué página lleva?</h2></div>
+        <button type="button" class="adm-icon" data-nl-links-close aria-label="Cerrar">×</button>
+      </header>
+      <div class="adm-field">
+        <label for="nlLinkSearch">Buscar página</label>
+        <input id="nlLinkSearch" type="search" autocomplete="off" placeholder="Paloma, maderas, contacto…">
+      </div>
+      <div class="nl-links" id="nlLinkList"></div>
+      <div class="adm-field nl-links__custom">
+        <label for="nlLinkCustom">Otra dirección <small>Una web externa (https://…) o cualquier otra página</small></label>
+        <div class="nl-links__row">
+          <input id="nlLinkCustom" type="text" maxlength="400" autocomplete="off" placeholder="https://…">
+          <button type="button" class="adm-btn adm-btn--sm" id="nlLinkCustomUse">Usar esta dirección</button>
+        </div>
+      </div>
     </form>
   </dialog>
 

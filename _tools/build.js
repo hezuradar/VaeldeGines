@@ -153,6 +153,28 @@ function writeAdminFiles() {
   const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'firebase-config.json'), 'utf8'));
   write('admin/firebase-config.js', `// Generado por _tools/build.js. Configuración pública (no es secreta).\nexport const firebaseConfig = ${JSON.stringify(config, null, 2)};\n`);
   fs.rmSync(path.join(root, 'admin', 'catalogo-inicial.json'), { force: true });
+  write('admin/paginas.json', `${JSON.stringify(linkTargets(), null, 1)}
+`);
+}
+
+/**
+ * Páginas a las que puede enlazar un correo de la newsletter (selector visual del panel).
+ * [{ grupo, titulo, url }] con las rutas relativas de la web; el panel las hace absolutas.
+ */
+function linkTargets() {
+  const plain = (text) => String(text).replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+  const short = (title) => plain(title).replace(/\s*·\s*Vael de Ginés$/, '');
+  const listed = pages.filter((p) => p.sitemap !== false);
+  return [
+    ...listed.filter((p) => !p.type).map((p) => ({ grupo: 'Páginas de la web', titulo: p.file === 'index.html' ? 'Inicio' : short(p.title), url: p.file })),
+    ...products.map((p) => ({ grupo: 'Guitarras y productos', titulo: `${plain(p.name)} · ${plain(p.label)}`, url: productFile(p) })),
+    ...articles.map((a) => ({ grupo: 'Blog', titulo: plain(a.title), url: a.file })),
+    { grupo: 'Redes y contacto', titulo: 'Instagram', url: SITE.instagram },
+    { grupo: 'Redes y contacto', titulo: 'YouTube', url: SITE.youtube },
+    { grupo: 'Redes y contacto', titulo: 'WhatsApp del taller', url: `https://wa.me/${SITE.whatsapp}` },
+    { grupo: 'Redes y contacto', titulo: `Correo: ${SITE.email}`, url: `mailto:${SITE.email}` }
+  ];
 }
 
 /**

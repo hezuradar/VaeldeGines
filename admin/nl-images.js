@@ -117,8 +117,21 @@ async function galleryItems() {
   ].filter(([, items]) => items.length);
 }
 
+/**
+ * Abre la galería para elegir (o subir) una imagen.
+ * @returns {Promise<string|null>} ruta de la imagen o null si se cierra sin elegir
+ */
+export function pickImage() {
+  return new Promise((resolve) => {
+    let done = false;
+    $('nlGallery').addEventListener('close', () => { if (!done) resolve(null); }, { once: true });
+    openGallery((path) => { done = true; resolve(path); });
+  });
+}
+
 async function openGallery(target) {
   galleryTarget = target;
+  $('nlGalleryStatus').textContent = '';
   const box = $('nlGalleryList');
   box.replaceChildren(el('p', { className: 'adm-muted', textContent: 'Cargando imágenes…' }));
   $('nlGallery').showModal();
@@ -130,7 +143,7 @@ async function openGallery(target) {
       b.addEventListener('click', () => { galleryTarget(it.path); $('nlGallery').close(); });
       return b;
     }))
-  ])) : [el('p', { className: 'adm-muted', textContent: 'No hay imágenes todavía. Usa «Subir imagen».' })]));
+  ])) : [el('p', { className: 'adm-muted', textContent: 'No hay imágenes todavía. Usa «Subir imagen nueva».' })]));
 }
 
 /* ---------- Tarjeta de imagen del formulario ---------- */
@@ -140,11 +153,15 @@ async function openGallery(target) {
  * @param {{key:string, label:string, def:string}} p
  * @param {string} value valor actual ('' = sin imagen)
  * @param {(msg:string, type?:string)=>void} setStatus
+ * @param {{id?:string}} [opts] id del campo (para el formulario de las plantillas normales)
  * @returns {HTMLElement}
  */
-export function imageField(p, value, setStatus) {
+export function imageField(p, value, setStatus, opts = {}) {
   const input = el('input', { type: 'text', value, placeholder: 'assets/email/… o https://…' });
-  input.dataset.key = p.key;
+  if (opts.id) input.id = opts.id;
+  if (p.key) input.dataset.key = p.key;
+  // «Por defecto» = imagen de la plantilla; se puede cambiar después (data-def) al cargar otra.
+  input.dataset.def = p.def || '';
   const thumb = el('img', { alt: '' });
   const empty = el('span', { className: 'nl-img-card__empty', textContent: 'Sin imagen: el correo sale sin ella' });
   const status = el('small', { className: 'adm-muted' });
@@ -161,7 +178,7 @@ export function imageField(p, value, setStatus) {
     empty.hidden = Boolean(v);
     if (v) thumb.src = viewUrl(v);
     remove.disabled = !v;
-    reset.hidden = v === p.def;
+    reset.hidden = v === input.dataset.def;
   };
   const set = (v) => {
     input.value = v;
@@ -188,8 +205,9 @@ export function imageField(p, value, setStatus) {
   });
   gallery.addEventListener('click', () => openGallery((path) => { set(path); status.textContent = ''; }));
   remove.addEventListener('click', () => { set(''); status.textContent = ''; });
-  reset.addEventListener('click', () => { set(p.def); status.textContent = ''; });
+  reset.addEventListener('click', () => { set(input.dataset.def); status.textContent = ''; });
   input.addEventListener('input', refresh);
+  input.addEventListener('nl:refresh', () => { status.textContent = ''; refresh(); });
   thumb.addEventListener('error', () => { status.textContent = 'No se puede ver esta imagen: revisa la dirección.'; });
   thumb.addEventListener('load', () => { if (status.textContent.startsWith('No se puede')) status.textContent = ''; });
   refresh();
@@ -210,4 +228,22 @@ export function imageField(p, value, setStatus) {
 
 export function initImages() {
   document.querySelectorAll('[data-nl-gallery-close]').forEach((b) => b.addEventListener('click', () => $('nlGallery').close()));
+  // «Subir imagen nueva» dentro de la galería: se sube y queda elegida.
+  $('nlGalleryUpload').addEventListener('click', () => $('nlGalleryFile').click());
+  $('nlGalleryFile').addEventListener('change', async () => {
+    const f = $('nlGalleryFile').files[0];
+    $('nlGalleryFile').value = '';
+    if (!f) return;
+    $('nlGalleryUpload').disabled = true;
+    $('nlGalleryStatus').textContent = 'Subiendo…';
+    try {
+      const path = await uploadEmailImage(f);
+      if (galleryTarget) galleryTarget(path);
+      $('nlGallery').close();
+    } catch (error) {
+      $('nlGalleryStatus').textContent = `No se ha podido subir: ${error.message}`;
+    } finally {
+      $('nlGalleryUpload').disabled = false;
+    }
+  });
 }

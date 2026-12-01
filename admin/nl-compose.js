@@ -3,7 +3,8 @@
    - Envío (desde Gmail con el Apps Script del taller) e historial: nl-send.js. */
 import { buildEmail, fillPreview, sanitizeHtml, isHtmlTemplate } from './nl-email.js';
 import { extractParams, extractBlocks, sourceDefaults } from './nl-html.js';
-import { imageField, previewRecent, initImages } from './nl-images.js';
+import { imageField, previewRecent, initImages, pickImage } from './nl-images.js';
+import { linkField, pickLink, initLinks } from './nl-links.js';
 import { initSend, refreshQuota } from './nl-send.js';
 import {
   initTemplates, loadTemplates, renderTemplates, allTemplates, findTemplate, saveCurrentAs, isEditingTemplate
@@ -45,6 +46,7 @@ function hiddenBlocks() {
 
 function paramInput(p, value) {
   if (p.kind === 'image') return imageField(p, value, ctx.setStatus);
+  if (p.kind === 'url') return linkField(p, value);
   const id = `nlp-${p.key.replace(/[^\w-]/g, '_')}`;
   const input = p.kind === 'textarea'
     ? el('textarea', { id, rows: 3, value })
@@ -105,6 +107,9 @@ function readFields() {
 
 function writeFields(f = {}) {
   Object.entries(INPUTS).forEach(([key, id]) => { $(id).value = f[key] || ''; });
+  // Imagen y enlace del diseño básico: tarjetas visuales; «Por defecto» = imagen de la plantilla.
+  $('nlImagen').dataset.def = (findTemplate(currentTemplate) || {}).imagen || '';
+  ['nlImagen', 'nlBotonUrl'].forEach((id) => $(id).dispatchEvent(new Event('nl:refresh')));
   if (isHtmlTemplate(f)) {
     htmlSource = String(f.html || '');
     $('nlSource').value = htmlSource;
@@ -169,19 +174,50 @@ function syncMode(toHtml) {
   $('nlTools').querySelectorAll('button:not(#nlMode)').forEach((b) => { b.disabled = toHtml; });
 }
 
+const attr = (v) => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+/** Selección del editor antes de abrir un diálogo (al cerrarlo se recupera para insertar ahí). */
+function saveSelection() {
+  const sel = window.getSelection();
+  return sel.rangeCount && $('nlEditor').contains(sel.anchorNode) ? sel.getRangeAt(0).cloneRange() : null;
+}
+
+function restoreSelection(range) {
+  $('nlEditor').focus();
+  if (!range) return;
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+/** «Enlace»: se elige la página en el selector visual. Sin texto marcado, se inserta su nombre. */
+async function insertLink() {
+  const range = saveSelection();
+  const url = await pickLink();
+  if (!url) return;
+  restoreSelection(range);
+  if (range && !range.collapsed) document.execCommand('createLink', false, url);
+  else document.execCommand('insertHTML', false, `<a href="${attr(url)}">${attr(url.replace(/^mailto:/, ''))}</a>`);
+  onEdit();
+}
+
+/** «Imagen»: se elige en la galería o se sube en ese momento. */
+async function insertImage() {
+  const range = saveSelection();
+  const path = await pickImage();
+  if (!path) return;
+  restoreSelection(range);
+  document.execCommand('insertHTML', false, `<p><img src="${attr(path)}" alt=""></p>`);
+  onEdit();
+}
+
 function command(button) {
+  if (button.hasAttribute('data-link')) { insertLink(); return; }
+  if (button.hasAttribute('data-image')) { insertImage(); return; }
   $('nlEditor').focus();
   if (button.dataset.cmd) document.execCommand(button.dataset.cmd);
   if (button.dataset.block) document.execCommand('formatBlock', false, button.dataset.block);
   if (button.dataset.var) document.execCommand('insertText', false, button.dataset.var);
-  if (button.hasAttribute('data-link')) {
-    const url = window.prompt('Dirección del enlace (https://… o una página de la web, p. ej. guitarras.html):');
-    if (url) document.execCommand('createLink', false, url.trim());
-  }
-  if (button.hasAttribute('data-image')) {
-    const url = window.prompt('Imagen: ruta de la web (assets/img/…) o dirección completa (https://…):');
-    if (url) document.execCommand('insertHTML', false, `<p><img src="${url.trim().replace(/"/g, '&quot;')}" alt=""></p>`);
-  }
   onEdit();
 }
 
@@ -266,8 +302,12 @@ export function initCompose(context) {
   $('nlEditor').addEventListener('input', onEdit);
   $('nlHtml').addEventListener('input', onEdit);
   $('nlSource').addEventListener('input', onSourceEdit);
-  $('nlParamList').addEventListener('input', (e) => { if (e.target.closest('.nl-img-card')) onEdit(); });
+  $('nlParamList').addEventListener('input', (e) => { if (e.target.closest('.nl-img-card, .nl-link-card')) onEdit(); });
   initImages();
+  initLinks();
+  // Diseño básico: imagen de cabecera y enlace del botón como tarjetas visuales.
+  $('nlImagenSlot').append(imageField({ label: 'Imagen de cabecera', def: '' }, '', ctx.setStatus, { id: 'nlImagen' }));
+  $('nlBotonUrlSlot').append(linkField({ label: 'Enlace del botón' }, '', { id: 'nlBotonUrl', allowEmpty: true, emptyText: 'Sin enlace: el correo sale sin botón' }));
   Object.values(INPUTS).forEach((id) => $(id).addEventListener('input', onEdit));
   $('nlTemplate').addEventListener('change', () => applyTemplate($('nlTemplate').value));
   $('nlSaveTemplate').addEventListener('click', saveAsTemplate);
