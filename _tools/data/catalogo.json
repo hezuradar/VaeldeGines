@@ -6,6 +6,7 @@
   "label": "Guitarras de autor",
   "price": 0,
   "priceLabel": "Desde 0 €",
+  "mostrarPrecio": false,
   "desc": "Secuoya · Palosanto de Rio. Ámbar , oro 22k  y ópalo.",
   "subtitle": "Inspirada en el amor de un padre a su hija.",
   "specs": [
@@ -47,7 +48,7 @@
    "assets/img/catalogo/paloma-mx3uew7x-6.webp",
    "assets/img/catalogo/paloma-mx3uew7x-7.webp"
   ],
-  "actualizado": "2026-11-30T23:08:50.808Z"
+  "actualizado": "2026-12-01T11:25:33.101Z"
  },
  {
   "slug": "golden-whale",
