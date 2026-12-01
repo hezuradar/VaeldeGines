@@ -375,37 +375,82 @@
     });
   });
 
-  /* ---------- Newsletter: baja desde el enlace del correo (baja.html?id=…) ---------- */
+  /* ---------- Newsletter: baja (baja.html) ---------- */
   const bajaBox = $('[data-baja]');
   if (bajaBox) {
     const title = $('[data-baja-title]', bajaBox);
-    const text = $('[data-baja-text]', bajaBox);
+    const show = (heading) => { if (title) title.innerHTML = heading; };
+
+    // 1) Desde el enlace del correo (baja.html?id=…): un clic marca la suscripción como baja.
+    const linkBox = $('[data-baja-link]', bajaBox);
+    const linkText = $('[data-baja-text]', bajaBox);
+    const confirmButton = $('[data-baja-confirm]', bajaBox);
     const id = new URLSearchParams(location.search).get('id') || '';
-    const show = (heading, message) => {
-      if (title) title.innerHTML = heading;
-      if (text) text.textContent = message;
-    };
-    if (!/^[A-Za-z0-9]{12,40}$/.test(id)) {
-      show('Enlace de baja<br><em>no válido.</em>', 'El enlace está incompleto. Escríbeme a luthier@vaeldegines.com y te daré de baja a mano.');
-    } else {
+    if (linkBox && confirmButton && /^[A-Za-z0-9]{12,40}$/.test(id)) {
+      linkBox.hidden = false;
+      const intro = $('[data-baja-form-intro]', bajaBox);
+      if (intro) intro.textContent = '¿Prefieres hacerlo con tu correo? Escríbelo y lo borraremos de la lista de la newsletter.';
       // Se pide un clic: los antivirus de correo abren los enlaces y no deben dar de baja a nadie.
-      const confirmButton = $('[data-baja-confirm]', bajaBox);
-      if (confirmButton) confirmButton.hidden = false;
-      confirmButton?.addEventListener('click', () => {
+      confirmButton.addEventListener('click', () => {
         confirmButton.disabled = true;
-        if (text) text.textContent = 'Procesando tu baja…';
+        if (linkText) linkText.textContent = 'Procesando tu baja…';
         newsletterDb()
           .then(({ db, fs }) => fs.updateDoc(fs.doc(db, 'newsletter', id), { estado: 'baja', fechaBaja: fs.serverTimestamp() }))
-          .then(() => confirmButton.remove())
-          .then(() => show('Te has dado<br><em>de baja.</em>', 'No volverás a recibir la newsletter del taller. Si ha sido un error, puedes suscribirte de nuevo desde el pie de cualquier página.'))
+          .then(() => {
+            confirmButton.remove();
+            show('Te has dado<br><em>de baja.</em>');
+            if (linkText) linkText.textContent = 'No volverás a recibir la newsletter del taller. Si ha sido un error, puedes suscribirte de nuevo desde el pie de cualquier página.';
+          })
           .catch((error) => {
             const code = String((error && error.code) || '');
             console.error('Error al dar de baja:', code || error);
-            show('No hemos podido<br><em>darte de baja.</em>', code.includes('not-found') || code.includes('permission')
-              ? 'Este enlace ya no es válido o ya estabas dado de baja. Si sigues recibiendo correos, escríbeme a luthier@vaeldegines.com.'
-              : 'Ha fallado la conexión. Vuelve a intentarlo en unos minutos o escríbeme a luthier@vaeldegines.com.');
+            if (linkText) {
+              linkText.textContent = code.includes('not-found') || code.includes('permission')
+                ? 'Este enlace ya no es válido o ya estabas dado de baja. Puedes usar tu correo aquí debajo.'
+                : 'Ha fallado la conexión. Vuelve a intentarlo en unos minutos o usa tu correo aquí debajo.';
+            }
             confirmButton.disabled = false;
           });
+      });
+    }
+
+    // 2) Con el correo: el Apps Script de la newsletter borra esa dirección de la lista.
+    const form = $('[data-baja-form]', bajaBox);
+    if (form) {
+      const msg = $('[data-baja-msg]', form);
+      const say = (text, isError) => {
+        if (!msg) return;
+        msg.textContent = text;
+        msg.classList.toggle('is-error', Boolean(isError));
+      };
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = $('input[type="email"]', form);
+        const button = $('button[type="submit"]', form);
+        const trap = $('input[name="web"]', form);
+        const endpoint = form.dataset.endpoint || '';
+        if (!input || !input.checkValidity() || !input.value.trim()) { say('Escribe un correo electrónico válido.', true); input?.focus(); return; }
+        if (!endpoint) { say('Ahora mismo no se puede tramitar. Escríbeme a luthier@vaeldegines.com y te daré de baja.', true); return; }
+        if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+        say('Procesando…');
+        try {
+          // text/plain: petición simple, sin preflight CORS (Apps Script no lo responde).
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'bajaEmail', email: input.value.trim(), web: trap ? trap.value : '' })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!data.ok) throw new Error(data.error || 'No se ha podido completar la baja.');
+          form.reset();
+          show('Baja<br><em>completada.</em>');
+          say('Si ese correo estaba en la lista de la newsletter, ya lo hemos borrado y no volverás a recibirla.');
+        } catch (error) {
+          console.error('Error en la baja por correo:', error);
+          say(`${error && error.message ? error.message : 'Ha fallado la conexión.'} Si el problema sigue, escríbeme a luthier@vaeldegines.com.`, true);
+        } finally {
+          if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
+        }
       });
     }
   }

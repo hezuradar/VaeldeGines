@@ -12,6 +12,12 @@
  * día: el script lo comprueba con MailApp.getRemainingDailyQuota() y devuelve los que no
  * ha podido enviar para que el panel los deje como pendientes.
  *
+ * Baja por correo (action "bajaEmail", sin sesión): la página baja.html manda el correo que
+ * escribe el visitante y el script borra de Firestore todas las suscripciones con esa
+ * dirección. Lee y borra con la cuenta del taller (dueña del proyecto Firebase), así que la
+ * lista nunca se expone a la web. Responde siempre lo mismo, esté o no el correo en la lista,
+ * para que nadie pueda averiguar quién está suscrito, y tiene topes diarios contra abusos.
+ *
  * Instalación: CLAUDE.md, sección «Newsletter», o el aviso de la sección Newsletter del panel.
  */
 
@@ -23,11 +29,16 @@ const MAX_PER_CALL = 25; // el panel manda la lista por tandas: cada llamada ter
 const MAX_HTML = 100000;
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 const ID_RE = /^[A-Za-z0-9]{1,40}$/;
+const FIREBASE_PROJECT_ID = "vael-de-gines";
+// Topes diarios de bajas por correo (sin sesión): en total y por dirección.
+const DAILY_LIMITS = { baja: 60, bajaPorCorreo: 3 };
 
 function doPost(e) {
   try {
     const body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
-    // Primero la sesión: sin un administrador válido no se hace nada más.
+    // Lo único que se puede hacer sin sesión: darse de baja con el propio correo.
+    if (body.action === "bajaEmail") return json_({ ok: true, ...bajaEmail_(body) });
+    // Todo lo demás exige un administrador válido.
     verifyAdmin_(String(body.idToken || ""));
     if (body.action === "estado") return json_({ ok: true, ...estado_() });
     if (body.action === "enviar") {
@@ -98,6 +109,70 @@ function enviar_(body) {
     }
   });
   return { enviados, fallidos, pendientes, cuota: MailApp.getRemainingDailyQuota() };
+}
+
+/* ---------- Baja por correo (página baja.html) ---------- */
+
+function bajaEmail_(body) {
+  // Campo trampa: solo lo rellenan los robots. Se responde igual sin hacer nada.
+  if (String(body.web || "").trim()) return {};
+  const email = String(body.email || "").trim().toLowerCase();
+  if (!EMAIL_RE.test(email) || email.length > 120) throw publicErr_("Escribe un correo electrónico válido.");
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    takeDailyQuota_("baja", DAILY_LIMITS.baja);
+    takeDailyQuota_("baja_" + Utilities.base64EncodeWebSafe(email).slice(0, 60), DAILY_LIMITS.bajaPorCorreo);
+    const docs = findSubscriptions_(email);
+    docs.forEach((name) => firestore_("https://firestore.googleapis.com/v1/" + name, "delete"));
+    console.log("Baja por correo: " + docs.length + " suscripción(es) borrada(s).");
+  } finally {
+    lock.releaseLock();
+  }
+  return {};
+}
+
+/** Nombres completos de los documentos de «newsletter» con ese correo. */
+function findSubscriptions_(email) {
+  const url = "https://firestore.googleapis.com/v1/projects/" + FIREBASE_PROJECT_ID + "/databases/(default)/documents:runQuery";
+  const rows = firestore_(url, "post", {
+    structuredQuery: {
+      from: [{ collectionId: "newsletter" }],
+      where: { fieldFilter: { field: { fieldPath: "email" }, op: "EQUAL", value: { stringValue: email } } },
+      limit: 50
+    }
+  });
+  return (rows || []).map((r) => r.document && r.document.name).filter(Boolean);
+}
+
+/** Llamada a la API REST de Firestore con la cuenta del script (dueña del proyecto). */
+function firestore_(url, method, payload) {
+  const res = UrlFetchApp.fetch(url, {
+    method: method,
+    contentType: "application/json",
+    payload: payload ? JSON.stringify(payload) : undefined,
+    headers: { Authorization: "Bearer " + ScriptApp.getOAuthToken() },
+    muteHttpExceptions: true
+  });
+  const code = res.getResponseCode();
+  if (code >= 300 && !(method === "delete" && code === 404)) {
+    throw new Error("Firestore " + code + ": " + res.getContentText().slice(0, 300));
+  }
+  const text = res.getContentText();
+  return text ? JSON.parse(text) : null;
+}
+
+// Contador por día (hora de Madrid) en las propiedades del script; se llama con el bloqueo cogido.
+function takeDailyQuota_(kind, max) {
+  const props = PropertiesService.getScriptProperties();
+  const day = Utilities.formatDate(new Date(), "Europe/Madrid", "yyyy-MM-dd");
+  const key = "quota_" + kind + "_" + day;
+  const used = Number(props.getProperty(key) || 0);
+  if (used >= max) throw publicErr_("Hoy no se pueden procesar más bajas. Escribe a luthier@vaeldegines.com y te daré de baja a mano.");
+  props.setProperty(key, String(used + 1));
+  props.getKeys().forEach((k) => {
+    if (k.indexOf("quota_") === 0 && k.slice(-10) < day) props.deleteProperty(k);
+  });
 }
 
 function rellenar_(texto, d, baja, escapar) {
