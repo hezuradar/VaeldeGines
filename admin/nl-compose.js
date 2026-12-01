@@ -1,7 +1,8 @@
 /* Newsletter · redacción del correo.
    - Plantillas (crear, modificar, duplicar, borrar): nl-templates.js.
    - Envío (desde Gmail con el Apps Script del taller) e historial: nl-send.js. */
-import { buildEmail, fillPreview, sanitizeHtml } from './nl-email.js';
+import { buildEmail, fillPreview, sanitizeHtml, isHtmlTemplate, absolute } from './nl-email.js';
+import { extractParams, extractBlocks, sourceDefaults } from './nl-html.js';
 import { initSend, refreshQuota } from './nl-send.js';
 import {
   initTemplates, loadTemplates, renderTemplates, allTemplates, findTemplate, saveCurrentAs, isEditingTemplate
@@ -17,6 +18,7 @@ let currentTemplate = 'base-novedades';
 let htmlMode = false;
 let dirty = false;
 let loaded = false;
+let htmlSource = null; // código de la plantilla HTML en uso (null = diseño básico)
 
 /* ---------- Campos del formulario ---------- */
 
@@ -26,7 +28,78 @@ function bodyHtml() {
   return htmlMode ? $('nlHtml').value : $('nlEditor').innerHTML;
 }
 
+/* ---------- Plantillas de código HTML: formulario de campos ---------- */
+
+const GENERAL_BLOCK = { id: 'general', label: 'General' };
+
+function paramValues() {
+  const valores = {};
+  $('nlParamList').querySelectorAll('[data-key]').forEach((input) => { valores[input.dataset.key] = input.value; });
+  return valores;
+}
+
+function hiddenBlocks() {
+  return [...$('nlParamList').querySelectorAll('[data-block-toggle]')].filter((c) => !c.checked).map((c) => c.dataset.blockToggle);
+}
+
+function paramInput(p, value) {
+  const id = `nlp-${p.key.replace(/[^\w-]/g, '_')}`;
+  const input = p.kind === 'textarea'
+    ? el('textarea', { id, rows: 3, value })
+    : el('input', { id, type: p.kind === 'email' ? 'email' : 'text', value });
+  input.dataset.key = p.key;
+  input.addEventListener('input', onEdit);
+  const label = el('label', { htmlFor: id, textContent: p.label });
+  if (p.kind !== 'image') return el('div', { className: 'adm-field' }, [label, input]);
+  const thumb = el('img', { alt: '', src: absolute(value) });
+  input.addEventListener('input', () => { thumb.src = absolute(input.value.trim()); });
+  return el('div', { className: 'adm-field' }, [label, el('div', { className: 'nl-param-image' }, [input, thumb])]);
+}
+
+/** Pinta un bloque de campos por cada bloque de la plantilla, con su interruptor. */
+function renderParams(html, valores = {}, ocultos = []) {
+  const params = extractParams(html);
+  const blocks = [...(params.some((p) => p.block === 'general') ? [GENERAL_BLOCK] : []), ...extractBlocks(html)];
+  const has = (k) => Object.prototype.hasOwnProperty.call(valores, k);
+  const sets = blocks.map((b) => {
+    const fields = params.filter((p) => p.block === b.id).map((p) => paramInput(p, has(p.key) ? String(valores[p.key]) : p.def));
+    const off = ocultos.includes(b.id);
+    const legendChildren = [el('span', { textContent: b.label })];
+    if (b.id !== 'general') {
+      const toggle = el('input', { type: 'checkbox', checked: !off });
+      toggle.dataset.blockToggle = b.id;
+      const sw = el('label', { className: 'adm-switch adm-switch--sm' }, [toggle, el('span', { className: 'adm-switch__track' }), el('span', { textContent: 'Incluir' })]);
+      legendChildren.push(sw);
+      toggle.addEventListener('change', () => { toggle.closest('fieldset').classList.toggle('is-off', !toggle.checked); onEdit(); });
+    }
+    const fieldset = el('fieldset', { className: `nl-param-block${off ? ' is-off' : ''}` }, [el('legend', {}, legendChildren), ...fields]);
+    return fields.length || b.id !== 'general' ? fieldset : null;
+  }).filter(Boolean);
+  $('nlParamList').replaceChildren(...(sets.length ? sets : [el('p', { className: 'adm-muted', textContent: html.trim() ? 'Este código no tiene campos marcados con data-field ni imágenes.' : 'Pega el código HTML de la plantilla para ver aquí sus campos.' })]));
+}
+
+/** Cambio en el código de la plantilla: se vuelven a sacar los campos conservando lo ya escrito. */
+const onSourceEdit = debounce(() => {
+  const valores = paramValues();
+  const ocultos = hiddenBlocks();
+  htmlSource = $('nlSource').value;
+  const defaults = sourceDefaults(htmlSource);
+  if (!$('nlAsunto').value.trim() && defaults.asunto) $('nlAsunto').value = defaults.asunto;
+  if (!$('nlPreheader').value.trim() && defaults.preheader) $('nlPreheader').value = defaults.preheader;
+  renderParams(htmlSource, valores, ocultos);
+  onEdit();
+}, 500);
+
+function showHtmlMode(on) {
+  $('nlParams').hidden = !on;
+  $('nlStdFields').hidden = on;
+}
+
 function readFields() {
+  const base = { asunto: $('nlAsunto').value.trim(), preheader: $('nlPreheader').value.trim() };
+  if (htmlSource !== null) {
+    return { tipo: 'html', ...base, html: htmlSource, valores: paramValues(), ocultos: hiddenBlocks() };
+  }
   const f = { cuerpo: bodyHtml().trim() };
   Object.entries(INPUTS).forEach(([key, id]) => { f[key] = $(id).value.trim(); });
   return f;
@@ -34,9 +107,19 @@ function readFields() {
 
 function writeFields(f = {}) {
   Object.entries(INPUTS).forEach(([key, id]) => { $(id).value = f[key] || ''; });
-  const cuerpo = sanitizeHtml(f.cuerpo || '');
-  $('nlEditor').innerHTML = cuerpo;
-  $('nlHtml').value = cuerpo;
+  if (isHtmlTemplate(f)) {
+    htmlSource = String(f.html || '');
+    $('nlSource').value = htmlSource;
+    $('nlSourceBox').open = !htmlSource.trim();
+    renderParams(htmlSource, f.valores || {}, f.ocultos || []);
+    showHtmlMode(true);
+  } else {
+    htmlSource = null;
+    const cuerpo = sanitizeHtml(f.cuerpo || '');
+    $('nlEditor').innerHTML = cuerpo;
+    $('nlHtml').value = cuerpo;
+    showHtmlMode(false);
+  }
   dirty = false;
   updatePreview();
 }
@@ -48,6 +131,8 @@ function loadFields(f) {
 }
 
 const textOf = (htmlText) => htmlText.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').trim();
+/** ¿Hay algo escrito que se perdería al cambiar de plantilla? */
+const hasWork = () => dirty && (htmlSource !== null || Boolean(textOf(bodyHtml())));
 
 /* ---------- Vista previa y borrador ---------- */
 
@@ -125,7 +210,7 @@ function refreshTemplatesUi() {
 async function applyTemplate(id) {
   const t = findTemplate(id);
   if (!t) return false;
-  if (dirty && textOf(bodyHtml())) {
+  if (hasWork()) {
     const ok = await ask({ title: 'Cambiar de plantilla', text: 'Se sustituirá lo que has escrito por el contenido de la plantilla.', ok: 'Cambiar' });
     if (!ok) { renderTemplateSelect(); return false; }
   }
@@ -162,7 +247,7 @@ export async function refreshCompose() {
     renderTemplateSelect();
     writeFields(draft || findTemplate(currentTemplate) || {});
     // Un borrador recuperado cuenta como trabajo sin guardar: no se pisa sin preguntar.
-    if (draft && textOf(String(draft.cuerpo || ''))) dirty = true;
+    if (draft && (isHtmlTemplate(draft) || textOf(String(draft.cuerpo || '')))) dirty = true;
   }
   refreshTemplatesUi();
   refreshQuota();
@@ -170,7 +255,7 @@ export async function refreshCompose() {
 
 async function reuse(campos) {
   if (isEditingTemplate()) { ctx.setStatus('Guarda o cancela la plantilla que estás editando antes de reutilizar un envío.', 'error'); return; }
-  if (dirty && textOf(bodyHtml()) && !(await ask({ title: 'Reutilizar envío', text: 'Se sustituirá lo que estás redactando.', ok: 'Reutilizar' }))) return;
+  if (hasWork() && !(await ask({ title: 'Reutilizar envío', text: 'Se sustituirá lo que estás redactando.', ok: 'Reutilizar' }))) return;
   loadFields(campos);
   ctx.showTab('compose');
 }
@@ -182,6 +267,7 @@ export function initCompose(context) {
   $('nlMode').addEventListener('click', () => { syncMode(!htmlMode); onEdit(); });
   $('nlEditor').addEventListener('input', onEdit);
   $('nlHtml').addEventListener('input', onEdit);
+  $('nlSource').addEventListener('input', onSourceEdit);
   Object.values(INPUTS).forEach((id) => $(id).addEventListener('input', onEdit));
   $('nlTemplate').addEventListener('change', () => applyTemplate($('nlTemplate').value));
   $('nlSaveTemplate').addEventListener('click', saveAsTemplate);

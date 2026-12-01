@@ -249,6 +249,16 @@
             </div>
             <div class="adm-field"><label for="nlAsunto">Asunto *</label><input id="nlAsunto" maxlength="140" required></div>
             <div class="adm-field"><label for="nlPreheader">Texto de vista previa <small>Lo que se ve junto al asunto en la bandeja de entrada</small></label><input id="nlPreheader" maxlength="140"></div>
+            <div class="nl-params" id="nlParams" hidden>
+              <details class="nl-source nl-template-only" id="nlSourceBox">
+                <summary>Código HTML de la plantilla</summary>
+                <p class="adm-muted">Pega aquí el correo completo. Cada elemento con <code>data-field="…"</code> y cada imagen se convierten en un campo editable, y cada bloque entre <code>&lt;!-- VAEL:BLOCK:START id="…" type="…" --&gt;</code> y <code>&lt;!-- VAEL:BLOCK:END id="…" --&gt;</code> se puede incluir o quitar. El enlace con <code>data-field="unsubscribeUrl"</code> o <code>href="#unsubscribe"</code> será siempre el de baja.</p>
+                <textarea id="nlSource" rows="14" spellcheck="false" aria-label="Código HTML de la plantilla"></textarea>
+              </details>
+              <p class="adm-muted nl-params__help">Cambia los textos, enlaces e imágenes del correo. Desmarca un bloque para quitarlo de este envío. Puedes usar <code>{{nombre}}</code> en cualquier texto.</p>
+              <div id="nlParamList"></div>
+            </div>
+            <div class="nl-std" id="nlStdFields">
             <div class="adm-field"><label for="nlTitulo">Título del correo</label><input id="nlTitulo" maxlength="120"></div>
             <div class="adm-field">
               <label for="nlImagen">Imagen de cabecera <small>Ruta de la web (assets/…) o dirección completa. Vacío = sin imagen</small></label>
@@ -276,6 +286,7 @@
             <div class="adm-grid">
               <div class="adm-field"><label for="nlBoton">Texto del botón <small>Vacío = sin botón</small></label><input id="nlBoton" maxlength="40"></div>
               <div class="adm-field"><label for="nlBotonUrl">Enlace del botón</label><input id="nlBotonUrl" maxlength="400" placeholder="guitarras.html"></div>
+            </div>
             </div>
 
             <fieldset class="nl-recipients nl-send-only">
@@ -313,6 +324,7 @@
           <p class="adm-muted">Crea, modifica, duplica o borra plantillas. Las del taller también se pueden cambiar; si las modificas puedes volver a su versión original.</p>
           <div class="adm-toolbar__actions">
             <button type="button" class="adm-link" id="nlTplRestore" hidden>Recuperar plantillas del taller</button>
+            <button type="button" class="adm-btn adm-btn--ghost" id="nlTplNewHtml">+ Desde código HTML</button>
             <button type="button" class="adm-btn" id="nlTplNew">+ Nueva plantilla</button>
           </div>
         </div>

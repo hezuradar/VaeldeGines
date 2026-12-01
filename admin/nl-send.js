@@ -6,7 +6,7 @@
 import {
   collection, getDocs, addDoc, updateDoc, doc, query, orderBy, limit, serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-import { buildEmail, fillPreview, siteBase } from './nl-email.js';
+import { buildEmail, fillPreview, siteBase, isHtmlTemplate } from './nl-email.js';
 import { mailerReady, mailerStatus, mailerSend, PER_CALL } from './nl-mailer.js';
 import { db, $, el, fecha, ask } from './nl-ui.js';
 
@@ -54,8 +54,8 @@ export async function refreshQuota() {
 function validate(f) {
   if (ctx.isEditingTemplate && ctx.isEditingTemplate()) return 'Estás editando una plantilla: guárdala o cancela antes de enviar.';
   if (!f.asunto) return 'Escribe el asunto.';
-  if (!textOf(f.cuerpo)) return 'Escribe el mensaje.';
-  if (/data:image\//i.test(f.cuerpo)) return 'Hay imágenes pegadas dentro del texto. Usa imágenes de la web (assets/img/…) o direcciones https://.';
+  if (isHtmlTemplate(f) ? !String(f.html || '').trim() : !textOf(f.cuerpo)) return 'Escribe el mensaje.';
+  if (/data:image\//i.test(isHtmlTemplate(f) ? JSON.stringify(f.valores || {}) : f.cuerpo)) return 'Hay imágenes pegadas dentro del texto. Usa imágenes de la web (assets/img/…) o direcciones https://.';
   if (f.boton && !f.botonUrl) return 'Falta el enlace del botón.';
   if (!mailerReady()) return 'El envío de correo aún no está conectado (ver el aviso sobre los botones).';
   return '';

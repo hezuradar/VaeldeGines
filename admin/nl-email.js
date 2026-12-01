@@ -2,16 +2,39 @@
    El panel genera aquí el HTML final (lo que se previsualiza es exactamente lo que se envía).
    El workflow solo sustituye {{nombre}}, {{email}} y {{baja}} para cada destinatario. */
 
+import { renderHtmlEmail, sourceDefaults } from './nl-html.js';
+import { PODCAST_HTML } from './nl-tpl-podcast.js';
+
 export const VARIABLES = [
   ['{{nombre}}', 'Nombre del suscriptor (o «amigo/a del taller» si no lo tiene)'],
   ['{{email}}', 'Correo del suscriptor'],
   ['{{baja}}', 'Enlace de baja (ya va en el pie del correo)']
 ];
 
-/** Campos que guarda una plantilla. */
+/** Campos que guarda una plantilla del diseño básico. */
 export const FIELDS = ['asunto', 'preheader', 'titulo', 'imagen', 'cuerpo', 'boton', 'botonUrl'];
 
-/** Plantillas incluidas en el panel (no se pueden borrar; sí duplicar y guardar con otro nombre). */
+/** Campos de una plantilla de código HTML (ver nl-html.js). */
+export const HTML_FIELDS = ['tipo', 'asunto', 'preheader', 'html', 'valores', 'ocultos'];
+
+export const isHtmlTemplate = (f) => Boolean(f && f.tipo === 'html');
+
+/** Copia limpia de los campos de un correo o plantilla, sea del diseño básico o de código HTML. */
+export function pickFields(f) {
+  if (isHtmlTemplate(f)) {
+    return {
+      tipo: 'html',
+      asunto: String(f.asunto || ''),
+      preheader: String(f.preheader || ''),
+      html: String(f.html || ''),
+      valores: { ...(f.valores || {}) },
+      ocultos: Array.isArray(f.ocultos) ? [...f.ocultos] : []
+    };
+  }
+  return Object.fromEntries(FIELDS.map((k) => [k, String((f && f[k]) || '')]));
+}
+
+/** Plantillas del taller. Se pueden modificar y borrar desde el panel (ver nl-templates.js). */
 export const BUILTIN_TEMPLATES = [
   {
     id: 'base-novedades',
@@ -60,6 +83,16 @@ export const BUILTIN_TEMPLATES = [
     cuerpo: '<p>Hola, {{nombre}}:</p><p>Escribe aquí el aviso.</p><p>Ginés</p>',
     boton: '',
     botonUrl: ''
+  },
+  {
+    id: 'base-podcast',
+    nombre: 'Nuevo episodio del podcast',
+    descripcion: 'Diseño HTML de «La cabaña del luthier»: todos los textos, enlaces, imágenes y bloques son editables.',
+    tipo: 'html',
+    ...sourceDefaults(PODCAST_HTML),
+    html: PODCAST_HTML,
+    valores: {},
+    ocultos: []
   }
 ];
 
@@ -133,6 +166,7 @@ const SANS = "'Jost', 'Helvetica Neue', Arial, sans-serif";
  * @returns {string}
  */
 export function buildEmail(f, base = siteBase()) {
+  if (isHtmlTemplate(f)) return renderHtmlEmail(f, base);
   const logo = absolute('assets/email/logo.png', base);
   const imagen = absolute(f.imagen, base);
   const botonUrl = absolute(f.botonUrl, base);

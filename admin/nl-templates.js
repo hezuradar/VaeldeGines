@@ -8,12 +8,13 @@
 import {
   collection, getDocs, addDoc, setDoc, deleteDoc, doc, serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-import { BUILTIN_TEMPLATES, FIELDS } from './nl-email.js';
+import { BUILTIN_TEMPLATES, pickFields, isHtmlTemplate } from './nl-email.js';
 import { db, $, el, fecha, ask } from './nl-ui.js';
 
 const COLLECTION = 'newsletterPlantillas';
 const BUILTIN_IDS = new Set(BUILTIN_TEMPLATES.map((t) => t.id));
 const BLANK = { asunto: '', preheader: '', titulo: '', imagen: '', cuerpo: '<p>Hola, {{nombre}}:</p><p></p>', boton: '', botonUrl: '' };
+const BLANK_HTML = { tipo: 'html', asunto: '', preheader: '', html: '', valores: {}, ocultos: [] };
 
 let docs = [];
 let ui = null;
@@ -24,7 +25,6 @@ export const isBuiltin = (id) => BUILTIN_IDS.has(id);
 export const isEditingTemplate = () => editing !== null;
 
 const byName = (a, b) => String(a.nombre).localeCompare(String(b.nombre), 'es');
-const pickFields = (f) => Object.fromEntries(FIELDS.map((k) => [k, String((f && f[k]) || '')]));
 
 /** Todas las plantillas visibles: las del taller (con sus cambios) y las propias. */
 export function allTemplates() {
@@ -94,17 +94,19 @@ function setMode(on, title = '') {
 const editorSnapshot = () => JSON.stringify({ f: pickFields(ui.readFields()), n: $('nlTplName').value.trim(), d: $('nlTplDesc').value.trim() });
 
 /**
- * Abre una plantilla en el redactor (o una en blanco si `t` es null).
+ * Abre una plantilla en el redactor. Sin `t`, una nueva: del diseño básico o, con
+ * `blank = 'html'`, una de código HTML para pegar.
  * @param {object|null} t
+ * @param {'basic'|'html'} [blank]
  */
-export async function editTemplate(t = null) {
+export async function editTemplate(t = null, blank = 'basic') {
   if (editing && !(await leaveEditing())) return;
   snapshot = ui.getState();
   editing = { id: t ? t.id : null, original: '' };
   $('nlTplName').value = t ? t.nombre : '';
   $('nlTplDesc').value = t ? (t.descripcion || '') : '';
-  ui.loadFields(t ? pickFields(t) : BLANK);
-  setMode(true, t ? `Editando «${t.nombre}»` : 'Nueva plantilla');
+  ui.loadFields(t ? pickFields(t) : (blank === 'html' ? BLANK_HTML : BLANK));
+  setMode(true, t ? `Editando «${t.nombre}»` : (blank === 'html' ? 'Nueva plantilla desde código HTML' : 'Nueva plantilla'));
   editing.original = editorSnapshot();
   ui.showTab('compose');
   $('nlTplName').focus();
@@ -137,7 +139,9 @@ async function saveEditing() {
     return;
   }
   error.textContent = '';
-  const data = { ...pickFields(ui.readFields()), nombre, descripcion, actualizada: serverTimestamp() };
+  const fields = pickFields(ui.readFields());
+  if (isHtmlTemplate(fields) && !fields.html.trim()) { error.textContent = 'Pega el código HTML de la plantilla.'; return; }
+  const data = { ...fields, nombre, descripcion, actualizada: serverTimestamp() };
   const target = editing.id;
   try {
     if (target) await setDoc(doc(db, COLLECTION, target), data);
@@ -198,7 +202,11 @@ function card(t) {
   const frame = el('iframe', { title: `Vista previa de ${t.nombre}`, loading: 'lazy', tabIndex: -1 });
   frame.setAttribute('sandbox', '');
   frame.srcdoc = ui.previewHtml(t);
-  const label = t.origen === 'taller' ? (t.modificada ? 'Del taller · modificada' : 'Del taller') : 'Mi plantilla';
+  const label = [
+    t.origen === 'taller' ? 'Del taller' : 'Mi plantilla',
+    t.modificada ? 'modificada' : '',
+    isHtmlTemplate(t) ? 'HTML' : ''
+  ].filter(Boolean).join(' · ');
   const meta = t.actualizada ? `Guardada el ${fecha(t.actualizada)}` : '';
   return el('article', { className: 'nl-template' }, [
     el('div', { className: 'nl-template__thumb' }, [frame]),
@@ -233,6 +241,7 @@ export function renderTemplates() {
 export function initTemplates(api) {
   ui = api;
   $('nlTplNew').addEventListener('click', () => editTemplate(null));
+  $('nlTplNewHtml').addEventListener('click', () => editTemplate(null, 'html'));
   $('nlTplRestore').addEventListener('click', restoreDeleted);
   $('nlTplSave').addEventListener('click', saveEditing);
   $('nlTplCancel').addEventListener('click', leaveEditing);
