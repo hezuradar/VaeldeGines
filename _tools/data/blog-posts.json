@@ -1,5 +1,66 @@
 [
  {
+  "id": "blog-hueso-y-cuernos-para-cejilla-y-selleta",
+  "slug": "hueso-y-cuernos-para-cejilla-y-selleta",
+  "title": "Hueso y cuernos para cejilla y selleta",
+  "excerpt": "Diferentes materiales orgaincos para hacer cejuelas y selletas",
+  "resumen": "analizaremos los diferentes materiales con los que podemos hacer cejuelas y selletas",
+  "date": "2 dic 2026",
+  "iso": "2026-12-02T00:00:00",
+  "label": "Huesos",
+  "filter": "lutheria",
+  "categories": [
+   "Huesos"
+  ],
+  "image": "assets/img/blog/hueso-y-cuernos-para-cejilla-y-selleta-mx5pnppl-1.webp",
+  "link": "",
+  "content": "<h2 id=\"sec-1\">Hueso y cuerno la clave para una buena cejuela</h2>\n\n<p>el hueso y el cuerno son los mejores materiales para realizar tus cejuelas&nbsp;</p>\n<ul><li>hueso de buey</li><li>hueso de vaca</li><li>cuerno de bufalo&nbsp;</li></ul>\n\n<figure class=\"post-figure post-figure--completa\"><img src=\"assets/img/blog-hero.jpg\" alt=\"\" loading=\"lazy\"></figure>\n\n<aside class=\"post-links\"><p class=\"post-links__title\">Te puede interesar</p><ul><li><a href=\"www.hezuradar.com\">www.hezuradar.com</a></li></ul></aside>\n\n<p>un bueno hueso o cuerno tiene que estar estabilizado para que rinda correctamente</p>\n\n<blockquote><p>el hueso de kobe a sido todo un descubrimiento</p><cite>iker otegi</cite></blockquote>",
+  "bloques": [
+   {
+    "id": "bmx5pfrdg1",
+    "tipo": "titulo",
+    "texto": "Hueso y cuerno la clave para una buena cejuela",
+    "nivel": 2
+   },
+   {
+    "id": "bmx5pgl6n2",
+    "tipo": "texto",
+    "html": "el hueso y el cuerno son los mejores materiales para realizar tus cejuelas&nbsp;<p><ul><li>hueso de buey</li><li>hueso de vaca</li><li>cuerno de bufalo&nbsp;</li></ul><br></p>"
+   },
+   {
+    "id": "bmx5phq6g3",
+    "tipo": "imagen",
+    "src": "assets/img/blog-hero.jpg",
+    "alt": "",
+    "pie": "",
+    "ancho": "completa"
+   },
+   {
+    "id": "bmx5pj4jr4",
+    "tipo": "enlaces",
+    "titulo": "Te puede interesar",
+    "items": [
+     {
+      "texto": "www.hezuradar.com",
+      "url": "www.hezuradar.com"
+     }
+    ]
+   },
+   {
+    "id": "bmx5pkfhz5",
+    "tipo": "texto",
+    "html": "un bueno hueso o cuerno tiene que estar estabilizado para que rinda correctamente"
+   },
+   {
+    "id": "bmx5pmnfb6",
+    "tipo": "cita",
+    "texto": "el hueso de kobe a sido todo un descubrimiento",
+    "autor": "iker otegi"
+   }
+  ],
+  "publicado": true
+ },
+ {
   "id": 3354,
   "slug": "pau-ferro",
   "file": "blog-pau-ferro.html",
