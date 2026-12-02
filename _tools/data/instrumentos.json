@@ -14,11 +14,26 @@
    "Acabados y ajustes a medida"
   ],
   "specs": [
-   { "nombre": "Tipo", "valor": "Guitarro murciano" },
-   { "nombre": "Construcción", "valor": "Artesanal, pieza a pieza" },
-   { "nombre": "Maderas", "valor": "Selección según el proyecto" },
-   { "nombre": "Acabados", "valor": "A medida" },
-   { "nombre": "Plazo", "valor": "Según planificación del taller" }
+   {
+    "nombre": "Tipo",
+    "valor": "Guitarro murciano"
+   },
+   {
+    "nombre": "Construcción",
+    "valor": "Artesanal, pieza a pieza"
+   },
+   {
+    "nombre": "Maderas",
+    "valor": "Selección según el proyecto"
+   },
+   {
+    "nombre": "Acabados",
+    "valor": "A medida"
+   },
+   {
+    "nombre": "Plazo",
+    "valor": "Según planificación del taller"
+   }
   ],
   "image": "assets/img/folk-guitarro.jpg",
   "gallery": [
@@ -47,11 +62,26 @@
    "Ajuste final y puesta a punto"
   ],
   "specs": [
-   { "nombre": "Tipo", "valor": "Guitarro de ocho cuerdas" },
-   { "nombre": "Configuración", "valor": "Ocho cuerdas" },
-   { "nombre": "Construcción", "valor": "Artesanal" },
-   { "nombre": "Maderas", "valor": "Según proyecto" },
-   { "nombre": "Plazo", "valor": "A consultar" }
+   {
+    "nombre": "Tipo",
+    "valor": "Guitarro de ocho cuerdas"
+   },
+   {
+    "nombre": "Configuración",
+    "valor": "Ocho cuerdas"
+   },
+   {
+    "nombre": "Construcción",
+    "valor": "Artesanal"
+   },
+   {
+    "nombre": "Maderas",
+    "valor": "Según proyecto"
+   },
+   {
+    "nombre": "Plazo",
+    "valor": "A consultar"
+   }
   ],
   "image": "assets/img/craft-hands.jpg",
   "gallery": [
@@ -79,22 +109,42 @@
    "Acabados y ajustes personalizados"
   ],
   "specs": [
-   { "nombre": "Tipo", "valor": "Guitarro valenciano" },
-   { "nombre": "Construcción", "valor": "Artesanal" },
-   { "nombre": "Maderas", "valor": "Según proyecto" },
-   { "nombre": "Acabados", "valor": "A medida" },
-   { "nombre": "Plazo", "valor": "A consultar" }
+   {
+    "nombre": "Tipo",
+    "valor": "Guitarro valenciano"
+   },
+   {
+    "nombre": "Construcción",
+    "valor": "Artesanal"
+   },
+   {
+    "nombre": "Maderas",
+    "valor": "Según proyecto"
+   },
+   {
+    "nombre": "Acabados",
+    "valor": "A medida"
+   },
+   {
+    "nombre": "Plazo",
+    "valor": "A consultar"
+   }
   ],
-  "image": "assets/img/craft-plane.jpg",
+  "image": "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-1.webp",
   "gallery": [
-   "assets/img/craft-plane.jpg",
-   "assets/img/workshop-2.jpg",
-   "assets/img/folk-player.jpg"
+   "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-1.webp",
+   "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-2.webp",
+   "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-3.webp",
+   "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-4.webp",
+   "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-5.webp",
+   "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-6.webp",
+   "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-7.webp"
   ],
-  "video": "",
+  "video": "https://www.youtube.com/watch?v=DziW4U9MsMk",
   "videoTitle": "",
   "order": 2,
-  "published": true
+  "published": true,
+  "updated": "2026-12-02T10:30:55.661Z"
  },
  {
   "slug": "guitarro-tenor",
@@ -111,11 +161,26 @@
    "Revisión y ajuste antes de la entrega"
   ],
   "specs": [
-   { "nombre": "Tipo", "valor": "Guitarro tenor" },
-   { "nombre": "Uso", "valor": "Conjuntos de música popular" },
-   { "nombre": "Construcción", "valor": "Artesanal" },
-   { "nombre": "Acabados", "valor": "A medida" },
-   { "nombre": "Plazo", "valor": "A consultar" }
+   {
+    "nombre": "Tipo",
+    "valor": "Guitarro tenor"
+   },
+   {
+    "nombre": "Uso",
+    "valor": "Conjuntos de música popular"
+   },
+   {
+    "nombre": "Construcción",
+    "valor": "Artesanal"
+   },
+   {
+    "nombre": "Acabados",
+    "valor": "A medida"
+   },
+   {
+    "nombre": "Plazo",
+    "valor": "A consultar"
+   }
   ],
   "image": "assets/img/productos/guitarro-tenor-1.jpg",
   "gallery": [
@@ -143,11 +208,26 @@
    "Acabados a medida"
   ],
   "specs": [
-   { "nombre": "Tipo", "valor": "Laúd" },
-   { "nombre": "Construcción", "valor": "Artesanal" },
-   { "nombre": "Maderas", "valor": "Selección según el proyecto" },
-   { "nombre": "Acabados", "valor": "A medida" },
-   { "nombre": "Plazo", "valor": "A consultar" }
+   {
+    "nombre": "Tipo",
+    "valor": "Laúd"
+   },
+   {
+    "nombre": "Construcción",
+    "valor": "Artesanal"
+   },
+   {
+    "nombre": "Maderas",
+    "valor": "Selección según el proyecto"
+   },
+   {
+    "nombre": "Acabados",
+    "valor": "A medida"
+   },
+   {
+    "nombre": "Plazo",
+    "valor": "A consultar"
+   }
   ],
   "image": "assets/img/workshop-2.jpg",
   "gallery": [
@@ -175,11 +255,26 @@
    "Acabado y ajuste final"
   ],
   "specs": [
-   { "nombre": "Tipo", "valor": "Bandurria" },
-   { "nombre": "Construcción", "valor": "Artesanal" },
-   { "nombre": "Maderas", "valor": "Según proyecto" },
-   { "nombre": "Acabados", "valor": "A medida" },
-   { "nombre": "Plazo", "valor": "A consultar" }
+   {
+    "nombre": "Tipo",
+    "valor": "Bandurria"
+   },
+   {
+    "nombre": "Construcción",
+    "valor": "Artesanal"
+   },
+   {
+    "nombre": "Maderas",
+    "valor": "Según proyecto"
+   },
+   {
+    "nombre": "Acabados",
+    "valor": "A medida"
+   },
+   {
+    "nombre": "Plazo",
+    "valor": "A consultar"
+   }
   ],
   "image": "assets/img/workshop-1.jpg",
   "gallery": [
@@ -207,11 +302,26 @@
    "Acabados personalizados"
   ],
   "specs": [
-   { "nombre": "Tipo", "valor": "Guitarra mayor" },
-   { "nombre": "Construcción", "valor": "Artesanal" },
-   { "nombre": "Maderas", "valor": "Según proyecto" },
-   { "nombre": "Acabados", "valor": "A medida" },
-   { "nombre": "Plazo", "valor": "A consultar" }
+   {
+    "nombre": "Tipo",
+    "valor": "Guitarra mayor"
+   },
+   {
+    "nombre": "Construcción",
+    "valor": "Artesanal"
+   },
+   {
+    "nombre": "Maderas",
+    "valor": "Según proyecto"
+   },
+   {
+    "nombre": "Acabados",
+    "valor": "A medida"
+   },
+   {
+    "nombre": "Plazo",
+    "valor": "A consultar"
+   }
   ],
   "image": "assets/img/workshop-3.jpg",
   "gallery": [
