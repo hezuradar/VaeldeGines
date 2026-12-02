@@ -47,9 +47,10 @@ function load() {
       image: /^assets\/img\/[\w\-/]+\.(?:jpe?g|png|webp)$/i.test(a.image || '') ? a.image : 'assets/img/workshop-1.jpg',
       link: a.link || '',
       content,
-      order: Number(a.order) || 0
+      order: Number(a.order) || 0,
+      publicado: a.publicado !== false   // «Visible en la web» del panel
     };
-  }).filter((a) => a.publicado !== false);
+  }).filter((a) => a.publicado);
 }
 
 module.exports = load();

@@ -516,7 +516,7 @@
   </dialog>
 
   <!-- Editor del blog -->
-  <dialog class="adm-dialog adm-dialog--wide" id="blogEditor" aria-labelledby="blogEditorTitle">
+  <dialog class="adm-dialog adm-dialog--wide adm-dialog--full" id="blogEditor" aria-labelledby="blogEditorTitle">
     <form id="blogForm" novalidate>
       <header class="adm-dialog__head">
         <div>
@@ -526,7 +526,12 @@
         <button type="button" class="adm-icon" data-close aria-label="Cerrar">×</button>
       </header>
 
-      <div class="adm-editor">
+      <div class="bm-tabs" role="tablist" aria-label="Partes del artículo">
+        <button type="button" class="bm-tab" data-blog-tab="data" role="tab"><span>1</span> Datos del artículo</button>
+        <button type="button" class="bm-tab" data-blog-tab="content" role="tab"><span>2</span> Contenido por módulos</button>
+      </div>
+
+      <div class="adm-editor" id="blogPaneData">
         <section class="adm-fields">
           <div class="adm-grid">
             <div class="adm-field adm-field--wide">
@@ -554,7 +559,7 @@
               <textarea id="blog-resumen" rows="3" maxlength="500" placeholder="Texto que aparece en la ficha del artículo bajo el título «Este artículo»…"></textarea>
             </div>
             <div class="adm-field adm-field--wide">
-              <label>Imagen principal</label>
+              <label>Imagen principal <small>Foto de fondo del título del artículo</small></label>
               <div class="adm-cover" id="blogCover">
                 <img id="blogPreview" alt="Vista previa de la imagen principal" hidden>
                 <span class="adm-cover__empty" id="blogCoverEmpty">Sin imagen principal</span>
@@ -565,41 +570,26 @@
               </div>
               <input id="blog-image" class="adm-cover__url" placeholder="O pega una ruta/URL de imagen…">
             </div>
-            <div class="adm-field adm-field--wide">
-              <label for="blogContent">Contenido del artículo *</label>
-              <div class="adm-rich">
-                <div class="adm-rich__tools" role="toolbar" aria-label="Formato del texto">
-                  <button type="button" data-cmd="bold" title="Negrita"><strong>B</strong></button>
-                  <button type="button" data-cmd="italic" title="Cursiva"><em>I</em></button>
-                  <button type="button" data-cmd="h2" title="Encabezado H2">H2</button>
-                  <button type="button" data-cmd="h3" title="Encabezado H3">H3</button>
-                  <button type="button" data-cmd="ul" title="Lista">• Lista</button>
-                  <button type="button" data-cmd="ol" title="Lista numerada">1. Lista</button>
-                  <button type="button" data-cmd="blockquote" title="Cita">❝ Cita</button>
-                  <button type="button" data-cmd="link" title="Insertar enlace">🔗 Enlace</button>
-                  <button type="button" data-cmd="image" title="Insertar imagen">🖼 Imagen</button>
-                  <button type="button" class="adm-rich__mode" data-mode>Ver HTML</button>
-                </div>
-                <div class="adm-img-tools" id="blogImgTools" hidden>
-                  <strong>Imagen seleccionada</strong>
-                  <label>Ancho <input type="number" id="imgWidth" min="80" max="1600" placeholder="px"></label>
-                  <label>Alto <input type="number" id="imgHeight" min="40" max="1600" placeholder="px"></label>
-                  <button type="button" id="imgApply">Aplicar tamaño</button>
-                  <button type="button" id="imgAlignLeft">Izquierda</button>
-                  <button type="button" id="imgAlignCenter">Centro</button>
-                  <button type="button" id="imgAlignRight">Derecha</button>
-                  <button type="button" id="imgRemove">Quitar imagen</button>
-                  <button type="button" class="adm-icon" id="imgClose" aria-label="Cerrar">×</button>
-                </div>
-                <div id="blogContent" class="adm-rich__editor" contenteditable="true" role="textbox" aria-multiline="true"></div>
-                <textarea id="blogHtml" class="adm-rich__html" spellcheck="false" hidden></textarea>
-              </div>
-              <small>Selecciona texto y pulsa un botón para darle formato. En «Ver HTML» puedes pegar o ajustar el código directamente.</small>
-              <div class="adm-media" id="blogMedia" aria-label="Imágenes del artículo"></div>
-              <button type="button" class="adm-link" id="blogAddMedia">+ Insertar imagen del artículo</button>
-            </div>
           </div>
+          <p class="bm-next"><button type="button" class="adm-btn" data-blog-tab="content">Seguir con el contenido →</button></p>
         </section>
+      </div>
+
+      <div class="bm-layout" id="blogPaneContent" hidden>
+        <section class="bm-canvas" aria-label="Módulos del artículo">
+          <p class="adm-muted bm-help">Construye el artículo con módulos: pulsa <strong>+</strong> para añadir uno, arrástralos por <strong>⠿</strong> para cambiar el orden y mira el resultado a la derecha.</p>
+          <div id="blogBlocks" class="bm-blocks"></div>
+        </section>
+        <aside class="bm-live" aria-label="Vista previa en directo">
+          <div class="bm-live__head">
+            <span class="adm-eyebrow">Vista previa en directo</span>
+            <span class="nl-preview__modes">
+              <button type="button" class="adm-chip is-active" data-blog-device="desktop">Ordenador</button>
+              <button type="button" class="adm-chip" data-blog-device="mobile">Móvil</button>
+            </span>
+          </div>
+          <div class="bm-live__frame" id="blogLiveWrap"><iframe id="blogLive" title="Vista previa del artículo"></iframe></div>
+        </aside>
       </div>
 
       <p class="adm-error" id="blogError" role="alert"></p>
