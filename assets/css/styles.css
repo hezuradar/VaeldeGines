@@ -510,6 +510,50 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   color: var(--muted);
 }
 
+/* Instrumentos: la foto del instrumento tras el texto, difuminada (cabecera tipo portada). */
+.page-hero--photo {
+  display: flex;
+  align-items: center;
+}
+.page-hero--photo .container { position: relative; z-index: 1; }
+.page-hero--photo .page-hero__body { max-width: 780px; }
+.page-hero--photo .page-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--walnut-deep);
+}
+.page-hero--photo .page-hero__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: 70% 35%;
+  filter: blur(3px) saturate(.92);
+  transform: scale(1.05);
+}
+.page-hero--photo .page-hero__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(36, 26, 19, .55) 0%, rgba(36, 26, 19, .32) 55%, rgba(36, 26, 19, .6) 100%);
+  pointer-events: none;
+}
+.page-hero--photo .eyebrow { color: var(--cream); }
+.page-hero--photo .page-hero__title { color: var(--cream); }
+.page-hero--photo .page-hero__title em { font-style: italic; color: var(--brass); }
+.page-hero--photo .page-hero__text { color: var(--cream); }
+.page-hero--photo .page-hero__text .lead { color: var(--cream); }
+.page-hero--photo .instrument-hero__subtitle { color: var(--cream); font-size: clamp(1.25rem, 1.8vw, 1.55rem); font-style: italic; font-family: var(--serif); }
+
+@media (max-width: 1024px) {
+  .page-hero--photo .page-hero__media img { filter: blur(2px) saturate(.92); }
+}
+
 .breadcrumbs {
   display: flex;
   flex-wrap: wrap;

@@ -14,9 +14,8 @@ module.exports = function instrumentPage(instrument) {
   const photos = instrument.gallery.filter((src) => src !== instrument.image);
   const related = relatedOf(instrument);
   const consult = contactUrl('Instrumento de folclore', instrument.name.replace(/&amp;/g, '&'));
-  const heroAlt = instrument.imageCaption || `${instrument.name} construido por Vael de Ginés`;
   const heroMedia = instrument.image
-    ? `<img src="${instrument.image}" alt="${heroAlt}" width="720" height="900" fetchpriority="high">`
+    ? `<img src="${instrument.image}" alt="" width="720" height="900" fetchpriority="high">`
     : `<div class="instrument-ghost" role="img" aria-label="Ilustración de ${instrument.name}">${iconOf(instrument)}<span>${instrument.name}</span></div>`;
 
   return `
@@ -28,8 +27,27 @@ module.exports = function instrumentPage(instrument) {
   </nav>
 </div>
 
-<section class="page-hero">
-  <div class="container page-hero__grid">
+<section class="page-hero${instrument.image ? ' page-hero--photo' : ''}">
+  ${instrument.image
+    ? `<div class="container">
+    <div class="page-hero__body">
+      <p class="eyebrow">Instrumentos de folclore</p>
+      <h1 class="page-hero__title">${instrument.name}</h1>
+      <p class="instrument-hero__subtitle">${instrument.subtitle}</p>
+      <div class="page-hero__text">
+        <p class="lead">${instrument.intro}</p>
+      </div>
+      <div class="page-hero__actions">
+        <a class="btn" href="${consult}">Consultar este instrumento ${icons.arrow}</a>
+        <a class="link-arrow" href="instrumentos.html">Ver todos los instrumentos ${icons.arrow}</a>
+      </div>
+    </div>
+  </div>
+  <div class="page-hero__media">
+    ${heroMedia}
+    ${instrument.imageCaption ? `<span class="page-hero__caption">${instrument.imageCaption}</span>` : ''}
+  </div>`
+    : `<div class="container page-hero__grid">
     <div>
       <p class="eyebrow">Instrumentos de folclore</p>
       <h1 class="page-hero__title">${instrument.name}</h1>
@@ -46,7 +64,7 @@ module.exports = function instrumentPage(instrument) {
       ${heroMedia}
       ${instrument.imageCaption ? `<span class="page-hero__caption">${instrument.imageCaption}</span>` : ''}
     </div>
-  </div>
+  </div>`}
 </section>
 
 <section class="section">

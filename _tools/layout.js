@@ -254,12 +254,24 @@ ${tabbar(active)}
 
 /* ---------- Componentes reutilizables ---------- */
 
-function pageHero({ eyebrow, title, text, actions = '', image, alt, caption = '', portrait = false, breadcrumbs = '', className = '' }) {
-  return `
-  ${breadcrumbs ? `<div class="container">${breadcrumbs}</div>` : ''}
-  <section class="page-hero">
+function pageHero({ eyebrow, title, text, actions = '', image, alt, caption = '', portrait = false, breadcrumbs = '', className = '', photo = false }) {
+  const inner = photo
+    ? `
+    <div class="container">
+      <div class="page-hero__body">
+        <p class="eyebrow">${eyebrow}</p>
+        <h1 class="page-hero__title">${title}</h1>
+        <div class="page-hero__text">${text}</div>
+        ${actions ? `<div class="page-hero__actions">${actions}</div>` : ''}
+      </div>
+    </div>
+    <div class="page-hero__media">
+      <img src="${image}" alt="" width="720" height="540" fetchpriority="high">
+      ${caption ? `<span class="page-hero__caption">${caption}</span>` : ''}
+    </div>`
+    : `
     <div class="container page-hero__grid${className ? ` ${className}` : ''}">
-      <div>
+      <div class="page-hero__body">
         <p class="eyebrow">${eyebrow}</p>
         <h1 class="page-hero__title">${title}</h1>
         <div class="page-hero__text">${text}</div>
@@ -269,7 +281,11 @@ function pageHero({ eyebrow, title, text, actions = '', image, alt, caption = ''
         <img src="${image}" alt="${alt}" width="720" height="540" fetchpriority="high">
         ${caption ? `<span class="page-hero__caption">${caption}</span>` : ''}
       </div>
-    </div>
+    </div>`;
+  return `
+  ${breadcrumbs ? `<div class="container">${breadcrumbs}</div>` : ''}
+  <section class="page-hero${photo ? ' page-hero--photo' : ''}">
+    ${inner}
   </section>`;
 }
 
