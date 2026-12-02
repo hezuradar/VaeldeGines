@@ -514,6 +514,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .page-hero--photo {
   display: flex;
   align-items: center;
+  isolation: isolate;
 }
 .page-hero--photo .container { position: relative; z-index: 1; }
 .page-hero--photo .page-hero__body { max-width: 780px; }
