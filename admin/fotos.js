@@ -11,6 +11,7 @@ const PENDING = /^pending:(\d+)$/;
 const EXT = { 'image/webp': 'webp', 'image/jpeg': 'jpg' };
 
 const pending = new Map();
+const uploaded = new Map();   // pending:<id> → ruta ya subida (por si el guardado falla a medias y se reintenta)
 let nextId = 1;
 
 export const isPhotoRef = (ref, dir = PHOTO_DIR) => SITE_IMAGE.test(ref) || PENDING.test(ref);
@@ -67,6 +68,7 @@ export async function addPendingPhoto(file) {
 
 /** URL que se puede mostrar en un <img> para cualquier referencia de foto. */
 export function photoUrl(ref) {
+  if (uploaded.has(ref)) return rawUrl(uploaded.get(ref));
   if (pending.has(ref)) {
     const { mime, data } = pending.get(ref);
     return `data:${mime};base64,${data}`;
@@ -80,10 +82,16 @@ export async function commitPhotos(slug, gallery, dir = PHOTO_DIR) {
   const stamp = Date.now().toString(36);
   const result = [];
   for (const [i, ref] of gallery.entries()) {
-    if (!pending.has(ref)) { result.push(ref); continue; }
+    if (uploaded.has(ref)) { result.push(uploaded.get(ref)); continue; }
+    if (!pending.has(ref)) {
+      if (PENDING.test(ref)) throw new Error('Una de las fotos nuevas ya no está disponible. Quítala y vuelve a añadirla.');
+      result.push(ref);
+      continue;
+    }
     const { data, mime } = pending.get(ref);
     const path = `${dir}/${slug}-${stamp}-${i + 1}.${EXT[mime] || 'webp'}`;
     await putFile(path, data, `Panel: foto de ${slug}`);
+    uploaded.set(ref, path);
     pending.delete(ref);
     result.push(path);
   }

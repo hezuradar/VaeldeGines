@@ -61,6 +61,16 @@ function open(item) {
   $('op-texto').focus();
 }
 
+/** Aplica un cambio sobre la versión más reciente de testimonios.json (no sobre la lista cargada al
+    abrir la sección) para no pisar lo que se haya guardado desde otra pestaña u otro ordenador. */
+async function updateTestimonios(change, message) {
+  const file = await readText(TESTIMONIOS_PATH);
+  const latest = file ? JSON.parse(file.content) : [];
+  const next = change(latest);
+  await putFile(TESTIMONIOS_PATH, toBase64(`${JSON.stringify(next, null, 1)}\n`), message, file ? file.sha : null);
+  items = next;
+}
+
 async function save(e) {
   e.preventDefault();
   const texto = $('op-texto').value.trim();
@@ -73,16 +83,13 @@ async function save(e) {
     cargo: $('op-cargo').value.trim().slice(0, 100),
     activo: $('op-activo').checked
   };
-  const next = items.filter((t) => t.id !== data.id);
-  const index = currentId ? items.findIndex((t) => t.id === currentId) : -1;
-  next.splice(index >= 0 ? index : next.length, 0, data);
   try {
-    const file = await readText(TESTIMONIOS_PATH);
-    await putFile(TESTIMONIOS_PATH,
-      toBase64(`${JSON.stringify(next, null, 1)}\n`),
-      `Panel: ${currentId ? 'edita' : 'añade'} opinión de ${data.autor}`,
-      file ? file.sha : null);
-    items = next;
+    await updateTestimonios((latest) => {
+      const rest = latest.filter((t) => t.id !== data.id);
+      const index = currentId ? latest.findIndex((t) => t.id === currentId) : -1;
+      const at = index >= 0 ? index : rest.length;
+      return [...rest.slice(0, at), data, ...rest.slice(at)];
+    }, `Panel: ${currentId ? 'edita' : 'añade'} opinión de ${data.autor}`);
     $('opinionEditor').close();
     ctx.onSaved(`«${data.autor}» guardada. La web se actualizará en 2 o 3 minutos.`);
     render();
@@ -94,13 +101,7 @@ async function save(e) {
 async function del(item, index) {
   if (!window.confirm(`¿Borrar la opinión de ${item.autor}?`)) return;
   try {
-    const file = await readText(TESTIMONIOS_PATH);
-    const next = items.filter((t) => t.id !== item.id);
-    await putFile(TESTIMONIOS_PATH,
-      toBase64(`${JSON.stringify(next, null, 1)}\n`),
-      `Panel: borra opinión de ${item.autor}`,
-      file ? file.sha : null);
-    items = next;
+    await updateTestimonios((latest) => latest.filter((t) => t.id !== item.id), `Panel: borra opinión de ${item.autor}`);
     ctx.onSaved(`Opinión de «${item.autor}» borrada. La web se actualizará en 2 o 3 minutos.`);
     render();
   } catch (error) {

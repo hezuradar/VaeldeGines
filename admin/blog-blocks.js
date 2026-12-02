@@ -4,6 +4,8 @@
    (bloques) para poder seguir editándolos. Los artículos antiguos, que solo tienen HTML, se
    convierten en módulos con htmlToBlocks(). Aquí no hay nada de la interfaz: ver blog-builder.js. */
 
+import { isSafeUrl } from './url-safe.js';
+
 /** Catálogo de módulos: orden de la paleta, icono, nombre, descripción y valores iniciales. */
 export const TYPES = {
   titulo: { icon: 'H', name: 'Título', desc: 'Encabezado de sección (aparece en el índice)', init: () => ({ texto: '', nivel: 2 }) },
@@ -39,10 +41,9 @@ export function cloneBlock(block) {
 /* ---------- Utilidades ---------- */
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const SAFE_URL = /^(https?:|mailto:|tel:|#|[\w./-])/i;
 export const safeUrl = (url) => {
   const v = String(url || '').trim();
-  return v && SAFE_URL.test(v) && !/^(javascript|vbscript|data):/i.test(v) ? v : '';
+  return isSafeUrl(v) ? v : '';
 };
 
 /** Id del vídeo de YouTube a partir de cualquier forma de enlace (watch, youtu.be, embed, shorts). */

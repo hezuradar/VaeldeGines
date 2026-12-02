@@ -10,8 +10,9 @@
    - data-field="unsubscribeUrl" (o href="#unsubscribe") siempre apunta al enlace de baja {{baja}}.
    El HTML se trata siempre con DOMParser (no ejecuta nada) y se limpian scripts y atributos on*. */
 
+import { isSafeUrl } from './url-safe.js';
+
 const GENERAL = 'general';
-const SAFE_URL = /^(https?:|mailto:|tel:|#|\{\{|[\w./-])/i;
 
 const FIELD_LABELS = {
   eyebrow: 'Antetítulo', brandName: 'Nombre / marca', tagline: 'Lema', edition: 'Edición',
@@ -130,7 +131,7 @@ function clean(doc) {
     [...n.attributes].forEach((a) => {
       const name = a.name.toLowerCase();
       if (name.startsWith('on')) n.removeAttribute(a.name);
-      else if ((name === 'href' || name === 'src') && /^\s*(javascript|vbscript|data:text)/i.test(a.value)) n.removeAttribute(a.name);
+      else if ((name === 'href' || name === 'src') && !isSafeUrl(a.value, { allowDataImage: name === 'src' })) n.removeAttribute(a.name);
     });
   });
 }
@@ -168,7 +169,7 @@ function setText(el, value) {
 
 const safeUrl = (url) => {
   const v = String(url || '').trim();
-  return v && SAFE_URL.test(v) && !/^(javascript|vbscript|data):/i.test(v) ? v : '#';
+  return isSafeUrl(v) ? v : '#';
 };
 
 function absolutize(doc, base) {

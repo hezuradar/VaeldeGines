@@ -5,6 +5,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { sanitizeHtml } = require('../sanitize-html');
 
 const SOURCE = path.join(__dirname, 'blog-posts.json');
 const FALLBACK = path.join(__dirname, 'blog-original.json');
@@ -28,8 +29,9 @@ function load() {
   }
   if (!Array.isArray(raw)) raw = [];
   return raw.filter((a) => a && a.slug && /^[a-z0-9_-]{1,80}$/.test(a.slug)).map((a) => {
-    const iso = /^\d{4}-\d{2}-\d{2}/.test(a.iso || '') ? a.iso : `${a.iso || '2026-01-01'}T00:00:00`;
-    const content = String(a.content || '');
+    const day = /^\d{4}-\d{2}-\d{2}$/.test(String(a.iso || '').slice(0, 10)) ? String(a.iso).slice(0, 10) : '2026-01-01';
+    const iso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(a.iso || '') ? a.iso : `${day}T00:00:00`;
+    const content = sanitizeHtml(a.content || '');   // segunda barrera: el panel ya limpia
     const excerpt = escapeText(a.excerpt || content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 180));
     return {
       id: a.id || a.slug,
@@ -39,13 +41,13 @@ function load() {
       wpTitle: escapeText(a.title || a.slug),
       excerpt,
       resumen: escapeText(a.resumen || a.excerpt || content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 240)),
-      date: a.date || iso.slice(0, 10),
+      date: escapeText(a.date || day),
       iso,
-      filter: a.filter || 'lutheria',
+      filter: /^[a-z0-9_-]{1,40}$/.test(a.filter || '') ? a.filter : 'lutheria',
       label: escapeText(a.label || 'Artículo'),
       categories: (a.categories || [a.label || 'Blog']).map(escapeText),
       image: /^assets\/img\/[\w\-/]+\.(?:jpe?g|png|webp)$/i.test(a.image || '') ? a.image : 'assets/img/workshop-1.jpg',
-      link: a.link || '',
+      link: /^https?:\/\/[^\s"'<>]+$/i.test(a.link || '') ? a.link : '',
       content,
       order: Number(a.order) || 0,
       publicado: a.publicado !== false   // «Visible en la web» del panel

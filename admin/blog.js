@@ -242,14 +242,12 @@ async function save(e) {
       link: previous.link || '',
       content, bloques, publicado: $('blog-publicado').checked
     };
-    const index = currentId ? items.findIndex((a) => a.id === currentId) : -1;
-    const at = Math.max(index, 0);
-    const rest = items.filter((a) => a.id !== data.id);
-    const next = [...rest.slice(0, at), data, ...rest.slice(at)];
-    const file = await readText(BLOG_PATH);
-    await putFile(BLOG_PATH, toBase64(`${JSON.stringify(next, null, 1)}\n`),
-      `Panel: ${currentId ? 'edita' : 'añade'} artículo ${title}`, file ? file.sha : null);
-    items = next;
+    await updateBlog((latest) => {
+      const index = currentId ? latest.findIndex((a) => a.id === currentId) : -1;
+      const at = Math.max(index, 0);
+      const rest = latest.filter((a) => a.id !== data.id);
+      return [...rest.slice(0, at), data, ...rest.slice(at)];
+    }, `Panel: ${currentId ? 'edita' : 'añade'} artículo ${title}`);
     $('blogEditor').close();
     ctx.onSaved(`«${title}» guardado. La web generará su página en 2 o 3 minutos.`);
     render($('blogSearch').value);
@@ -261,19 +259,39 @@ async function save(e) {
   }
 }
 
+/** Aplica un cambio sobre la versión más reciente de blog-posts.json (no sobre la lista cargada al
+    abrir la sección) para no pisar lo que se haya guardado desde otra pestaña u otro ordenador. */
+async function updateBlog(change, message) {
+  const file = await readText(BLOG_PATH);
+  const latest = file ? JSON.parse(file.content) : [];
+  const next = change(latest);
+  await putFile(BLOG_PATH, toBase64(`${JSON.stringify(next, null, 1)}\n`), message, file ? file.sha : null);
+  items = next;
+}
+
+/** Fotos propias del blog (assets/img/blog/…) que usa un artículo: portada y cuerpo. */
+function blogImages(article) {
+  const found = [...String(article.content || '').matchAll(/src="(assets\/img\/blog\/[\w\-/]+\.(?:jpe?g|png|webp))"/g)].map((m) => m[1]);
+  if (article.image && article.image.startsWith(`${BLOG_PHOTO_DIR}/`)) found.push(article.image);
+  return found;
+}
+
 async function del(item) {
   if (!window.confirm(`¿Borrar el artículo «${item.title}»?`)) return;
   try {
-    const images = [...(item.content || '').matchAll(/src="(assets\/img\/blog\/[\w\-/]+\.(?:jpe?g|png|webp))"/g)].map((m) => m[1]);
-    if (item.image && item.image.startsWith(BLOG_PHOTO_DIR)) images.push(item.image);
-    const next = items.filter((a) => a.id !== item.id);
-    const file = await readText(BLOG_PATH);
-    await putFile(BLOG_PATH, toBase64(`${JSON.stringify(next, null, 1)}\n`),
-      `Panel: borra artículo ${item.title}`, file ? file.sha : null);
-    await deleteCatalogPhotos(images, item.slug, BLOG_PHOTO_DIR).catch(() => {});
-    items = next;
+    const images = blogImages(item);
+    await updateBlog((latest) => latest.filter((a) => a.id !== item.id), `Panel: borra artículo ${item.title}`);
+    // Solo se borran las fotos que no usa ningún otro artículo (las de la galería pueden estar compartidas).
+    const inUse = new Set(items.flatMap(blogImages));
+    const orphans = images.filter((src) => !inUse.has(src));
+    let warning = '';
+    try {
+      await deleteCatalogPhotos([...new Set(orphans)], item.slug, BLOG_PHOTO_DIR);
+    } catch (error) {
+      warning = ` Ojo: no se han podido borrar sus fotos (${ctx.friendlyError(error)}).`;
+    }
     if ($('blogEditor').open) $('blogEditor').close();
-    ctx.onSaved(`Artículo «${item.title}» borrado. La web se actualizará en 2 o 3 minutos.`);
+    ctx.onSaved(`Artículo «${item.title}» borrado. La web se actualizará en 2 o 3 minutos.${warning}`);
     render($('blogSearch').value);
   } catch (error) {
     ctx.setStatus(ctx.friendlyError(error), 'error');

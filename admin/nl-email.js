@@ -3,6 +3,7 @@
    El workflow solo sustituye {{nombre}}, {{email}} y {{baja}} para cada destinatario. */
 
 import { renderHtmlEmail, sourceDefaults } from './nl-html.js';
+import { isSafeUrl } from './url-safe.js';
 import { PODCAST_HTML } from './nl-tpl-podcast.js';
 
 export const VARIABLES = [
@@ -117,7 +118,6 @@ const ALLOWED = {
   P: [], BR: [], STRONG: [], B: [], EM: [], I: [], U: [], H2: [], H3: [], UL: [], OL: [], LI: [],
   BLOCKQUOTE: [], SPAN: [], DIV: [], HR: [], A: ['href', 'title'], IMG: ['src', 'alt', 'width', 'height']
 };
-const SAFE_URL = /^(https?:|mailto:|tel:|#|\{\{|[\w./-])/i;
 
 /**
  * Limpia el HTML del mensaje con una lista blanca de etiquetas y atributos.
@@ -140,7 +140,7 @@ export function sanitizeHtml(htmlText) {
         const name = attr.name.toLowerCase();
         const value = attr.value.trim();
         const isUrl = name === 'href' || name === 'src';
-        if (!allowed.includes(name) || (isUrl && (!SAFE_URL.test(value) || /^\s*(javascript|data|vbscript):/i.test(value)))) {
+        if (!allowed.includes(name) || (isUrl && !isSafeUrl(value))) {
           child.removeAttribute(attr.name);
         }
       });
