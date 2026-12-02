@@ -1169,6 +1169,53 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .instrument-row__link svg { width: 14px; height: 14px; }
 .instrument-row:hover .instrument-row__link { background: var(--ink); border-color: var(--ink); color: var(--cream); }
 
+/* Instrument sheet */
+.instrument-hero__subtitle {
+  margin-top: 18px;
+  font-family: var(--serif);
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-style: italic;
+  color: var(--walnut);
+}
+.instrument-detail {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: start;
+  gap: clamp(40px, 7vw, 100px);
+}
+.instrument-detail__body > p:not(.eyebrow) { margin-top: 16px; color: var(--ink-2); }
+.instrument-detail__subtitle { margin-top: 36px; font-size: 1.4rem; }
+.instrument-features { display: grid; gap: 12px; margin-top: 18px; padding: 0; list-style: none; }
+.instrument-features li { display: flex; align-items: flex-start; gap: 12px; color: var(--ink-2); }
+.instrument-features li svg { width: 15px; height: 15px; margin-top: 4px; color: var(--brass); flex: none; }
+.instrument-facts {
+  position: sticky;
+  top: 110px;
+  padding: clamp(24px, 3vw, 36px);
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+.instrument-facts h2 { margin-top: 8px; font-size: 1.8rem; }
+.instrument-facts .btn { margin-top: 26px; }
+.instrument-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.instrument-gallery figure { margin: 0; overflow: hidden; background: var(--paper-2); }
+.instrument-gallery figure:first-child { grid-column: span 2; grid-row: span 2; }
+.instrument-gallery img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.instrument-gallery figure:first-child img { aspect-ratio: auto; min-height: 100%; }
+.instrument-ghost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  aspect-ratio: 4 / 3;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  color: var(--walnut);
+}
+.instrument-ghost svg { width: 86px; height: 120px; }
+.instrument-ghost span { font-family: var(--serif); font-style: italic; font-size: 1.35rem; }
+
 /* Tiers */
 .tier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .tier {
@@ -1970,6 +2017,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .article-sidebar { position: static; display: grid; grid-template-columns: 1fr 1fr; }
   .product { grid-template-columns: 1fr; }
   .product__info { position: static; }
+  .instrument-detail { grid-template-columns: 1fr; gap: 44px; }
+  .instrument-facts { position: static; }
   .contact-grid { grid-template-columns: 1fr; }
   .podcast-hero__grid { grid-template-columns: 1fr; }
   .podcast-cover { max-width: 420px; }
@@ -2024,6 +2073,9 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .instrument-row__icon { width: 60px; height: 60px; }
   .instrument-row__icon svg { width: 32px; height: 46px; }
   .instrument-row p { font-size: 12.5px; }
+  .instrument-gallery { grid-template-columns: 1fr 1fr; }
+  .instrument-gallery figure:first-child { grid-column: 1 / -1; grid-row: auto; }
+  .instrument-gallery figure:first-child img { aspect-ratio: 16 / 9; }
 
   .tier-grid { grid-template-columns: 1fr; }
   .price-grid { grid-template-columns: 1fr; }

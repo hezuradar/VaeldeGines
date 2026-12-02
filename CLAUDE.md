@@ -27,10 +27,12 @@ Este documento describe **cómo está construida la web ahora**. Cualquier cambi
 - Estado actual del repositorio: `catalogo.json` tiene 12 entradas (incluye una pieza de prueba `prueba` creada desde el panel y `libro-guitarra-lutheria` despublicada); el build publica 10 y la colección de portada cuenta 6 guitarras.
 - Las opiniones de la portada viven en `_tools/data/testimonios.json` (también editables desde `/admin`, sección «Opiniones»): `{id, texto, autor, cargo, activo}`. `_tools/data/testimonios.js` las normaliza y escapa; la portada muestra las activas en un carrusel.
 - Los datos del bosque de Tree Nation de la sección «Compromiso» viven en `_tools/data/impacto.json` (`arboles`, `co2`, `actualizado`). `.github/workflows/impacto.yml` consulta cada 10 minutos la API pública `https://api.tree-nation.com/profiles/vael-de-gines` (cabecera `X-API-VERSION: 1`) mediante `_tools/update-impact.js` y hace commit solo si los valores cambian; ese push dispara `publicar.yml`. La API no envía cabeceras CORS, por eso no se llama desde el navegador.
+- Las **fichas de instrumentos de folclore** viven en `_tools/data/instrumentos.json` (sección «Instrumentos» del panel): `slug`, `name`, `subtitle`, `intro`, `body`, `features`, `specs`, `image`, `gallery`, `video` (YouTube), `order` y `published`. Cada ficha publicada genera `instrumento-<slug>.html` desde `_tools/pages/instrumento.js`; las fotos subidas desde el panel van a `assets/img/instrumentos/`. `instrumentos.html` lista las fichas publicadas y enlaza a cada una.
 
 ## 3. Panel de administración y publicación
 
 - `/admin` son módulos ES: `admin.js`, `editor.js`, `github.js`, `fotos.js`, `publicar.js`, `admin.css`, `firebase-config.js` (generado).
+- Sección «Instrumentos» (`admin/instrumentos.js`): alta, edición, fotos, vídeo, orden, visibilidad, borrado y vista previa de las fichas de folclore, con el mismo flujo de commits que el catálogo.
 - Login con Firebase Authentication (CDN 10.12.2). Solo entran los UID permitidos en `firestore.rules` (`isAdmin()`).
 - El token de GitHub se lee/escribe en Firestore; **nunca se guarda en el código ni en el repositorio**.
 - `github.js`: repo `hezuradar/VaeldeGines`, rama `main`, catálogo `_tools/data/catalogo.json`, fotos `assets/img/catalogo/`. Cada guardado es un commit.

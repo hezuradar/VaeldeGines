@@ -90,6 +90,41 @@
   "url": "producto-prueba.html"
  },
  {
+  "grupo": "Instrumentos de folclore",
+  "titulo": "Guitarro murciano",
+  "url": "instrumento-guitarro-murciano.html"
+ },
+ {
+  "grupo": "Instrumentos de folclore",
+  "titulo": "Guitarro de ocho cuerdas",
+  "url": "instrumento-guitarro-de-ocho-cuerdas.html"
+ },
+ {
+  "grupo": "Instrumentos de folclore",
+  "titulo": "Guitarro valenciano",
+  "url": "instrumento-guitarro-valenciano.html"
+ },
+ {
+  "grupo": "Instrumentos de folclore",
+  "titulo": "Guitarro tenor",
+  "url": "instrumento-guitarro-tenor.html"
+ },
+ {
+  "grupo": "Instrumentos de folclore",
+  "titulo": "Laúd",
+  "url": "instrumento-laud.html"
+ },
+ {
+  "grupo": "Instrumentos de folclore",
+  "titulo": "Bandurria",
+  "url": "instrumento-bandurria.html"
+ },
+ {
+  "grupo": "Instrumentos de folclore",
+  "titulo": "Guitarra mayor",
+  "url": "instrumento-guitarra-mayor.html"
+ },
+ {
   "grupo": "Blog",
   "titulo": "Pau Ferro: equilibrio natural entre elegancia y versatilidad sonora",
   "url": "blog-pau-ferro.html"

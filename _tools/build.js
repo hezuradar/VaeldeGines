@@ -7,8 +7,11 @@ const path = require('path');
 const { page, SITE, absUrl } = require('./layout');
 const articlePage = require('./pages/article');
 const productPage = require('./pages/producto');
+const instrumentPage = require('./pages/instrumento');
 const articles = require('./data/blog');
 const products = require('./data/catalog');
+const instruments = require('./data/instruments');
+const { fileOf: instrumentFile } = instruments;
 const { CATEGORIES } = products;
 const { optimizeImages } = require('./images');
 const { buildHtaccess, buildRedirectStubs } = require('./redirects');
@@ -96,6 +99,24 @@ function articleSchema(a) {
   };
 }
 
+function instrumentSchema(instrument) {
+  return {
+    '@type': 'Product',
+    name: instrument.name,
+    description: instrument.intro,
+    image: instrument.gallery.map((src) => `${SITE.url}/${src}`),
+    brand: { '@type': 'Brand', name: SITE.name },
+    category: 'Instrumento de folclore',
+    offers: {
+      '@type': 'Offer',
+      url: absUrl(instrumentFile(instrument)),
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/MadeToOrder',
+      seller: { '@id': business['@id'] }
+    }
+  };
+}
+
 /* ---------- Textos SEO ---------- */
 
 /** Recorta un extracto de WordPress a una meta description limpia. */
@@ -118,6 +139,19 @@ const pages = [
   { file: 'index.html', active: '', title: 'Vael de Ginés · Guitarras artesanales e instrumentos de folclore', description: 'Luthería artesanal en Los Alcázares (Murcia). Guitarras personalizadas, instrumentos de folclore y mentoría con Ginés Martínez.', body: require('./pages/home'), jsonLd: [business, website], priority: '1.0' },
   { file: 'guitarras.html', active: 'guitarras', title: 'Guitarras personalizadas · Vael de Ginés', description: 'Guitarras de autor construidas a mano y diseñadas junto a cada músico. Colección Paloma, Golden Whale, Freya, Camino, Jaguar y Venus.', body: require('./pages/guitarras'), priority: '0.9' },
   { file: 'instrumentos.html', active: 'instrumentos', title: 'Instrumentos de folclore · Vael de Ginés', description: 'Guitarro murciano, laúd, bandurria y guitarra mayor. Instrumentos tradicionales construidos artesanalmente en Murcia.', body: require('./pages/instrumentos'), priority: '0.9' },
+
+  ...instruments.map((instrument) => ({
+    file: instrumentFile(instrument),
+    active: 'instrumentos',
+    title: titleFor(instrument.name),
+    description: describe(`${instrument.name}: ${instrument.intro}`),
+    body: instrumentPage(instrument),
+    image: instrument.image,
+    type: 'product',
+    priority: '0.8',
+    lastmod: instrument.updated ? instrument.updated.slice(0, 10) : undefined,
+    jsonLd: [instrumentSchema(instrument), breadcrumb([['Inicio', 'index.html'], ['Instrumentos de folclore', 'instrumentos.html'], [instrument.name, instrumentFile(instrument)]])]
+  })),
   { file: 'luthier.html', active: 'taller', title: 'El taller y el luthier · Vael de Ginés', description: 'Conoce a Ginés Martínez, luthier artesanal en Los Alcázares (Murcia), su proceso de trabajo y sus reconocimientos.', body: require('./pages/luthier'), jsonLd: [business], priority: '0.8' },
   { file: 'tienda.html', active: 'tienda', title: 'Catálogo de instrumentos y maderas · Vael de Ginés', description: 'Catálogo del taller: guitarras de autor, instrumentos de folclore, maderas seleccionadas, libros y mentoría.', body: require('./pages/tienda'), priority: '0.8' },
   { file: 'blog.html', active: 'blog', title: 'Blog · Cuaderno del taller · Vael de Ginés', description: 'Artículos sobre maderas, luthería, guitarras artesanales y cuidados del instrumento, escritos desde el taller de Vael de Ginés.', body: require('./pages/blog'), priority: '0.7' },
@@ -169,6 +203,7 @@ function linkTargets() {
   return [
     ...listed.filter((p) => !p.type).map((p) => ({ grupo: 'Páginas de la web', titulo: p.file === 'index.html' ? 'Inicio' : short(p.title), url: p.file })),
     ...products.map((p) => ({ grupo: 'Guitarras y productos', titulo: `${plain(p.name)} · ${plain(p.label)}`, url: productFile(p) })),
+    ...instruments.map((i) => ({ grupo: 'Instrumentos de folclore', titulo: plain(i.name), url: instrumentFile(i) })),
     ...articles.map((a) => ({ grupo: 'Blog', titulo: plain(a.title), url: a.file })),
     { grupo: 'Redes y contacto', titulo: 'Instagram', url: SITE.instagram },
     { grupo: 'Redes y contacto', titulo: 'YouTube', url: SITE.youtube },
@@ -239,6 +274,12 @@ const productFiles = new Set(products.map(productFile));
 fs.readdirSync(root)
   .filter((f) => /^producto-[a-z0-9-]+\.html$/.test(f) && !productFiles.has(f))
   .forEach((f) => { fs.rmSync(path.join(root, f)); console.log(`Ficha retirada: ${f}`); });
+
+// Instrumentos borrados o despublicados desde el panel: se retira su ficha.
+const instrumentFiles = new Set(instruments.map(instrumentFile));
+fs.readdirSync(root)
+  .filter((f) => /^instrumento-[a-z0-9-]+\.html$/.test(f) && !instrumentFiles.has(f))
+  .forEach((f) => { fs.rmSync(path.join(root, f)); console.log(`Instrumento retirado: ${f}`); });
 
 // Artículos borrados desde el panel: se retira su página para no dejar huérfanos.
 const blogFiles = new Set(articles.map((a) => a.file));

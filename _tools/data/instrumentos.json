@@ -1,0 +1,227 @@
+[
+ {
+  "slug": "guitarro-murciano",
+  "name": "Guitarro murciano",
+  "subtitle": "Una seña de identidad de la música tradicional de Murcia.",
+  "intro": "Un instrumento de cuerda pulsada con una personalidad sonora inconfundible, ligado a la música tradicional de Murcia. Lo construyo artesanalmente, atendiendo a su tipología y a las necesidades de cada músico.",
+  "body": "Su construcción requiere conocer la tipología, elegir maderas adecuadas y trabajar con paciencia cada una de sus partes. El resultado es un instrumento con carácter, cómodo de tocar y fiel a la tradición para la que fue creado.\n\nCada guitarro se plantea como un proyecto conjunto: conversamos sobre el repertorio, la configuración y el uso que le vas a dar antes de seleccionar materiales y definir acabados. Así, la pieza mantiene su identidad tradicional sin renunciar a los ajustes que necesita quien la va a tocar.",
+  "imageCaption": "Guitarro murciano tenor · Construcción artesanal",
+  "icon": "instrument",
+  "features": [
+   "Construcción artesanal pieza a pieza",
+   "Selección de maderas según el proyecto",
+   "Asesoramiento sobre configuración y uso",
+   "Acabados y ajustes a medida"
+  ],
+  "specs": [
+   { "nombre": "Tipo", "valor": "Guitarro murciano" },
+   { "nombre": "Construcción", "valor": "Artesanal, pieza a pieza" },
+   { "nombre": "Maderas", "valor": "Selección según el proyecto" },
+   { "nombre": "Acabados", "valor": "A medida" },
+   { "nombre": "Plazo", "valor": "Según planificación del taller" }
+  ],
+  "image": "assets/img/folk-guitarro.jpg",
+  "gallery": [
+   "assets/img/folk-guitarro.jpg",
+   "assets/img/guitarro-detail.jpg",
+   "assets/img/productos/guitarro-murciano-1.jpg",
+   "assets/img/productos/guitarro-murciano-2.jpg"
+  ],
+  "video": "",
+  "videoTitle": "",
+  "order": 0,
+  "published": true
+ },
+ {
+  "slug": "guitarro-de-ocho-cuerdas",
+  "name": "Guitarro de ocho cuerdas",
+  "subtitle": "La familia del guitarro, con una configuración de ocho cuerdas.",
+  "intro": "Una variante del guitarro murciano pensada para músicos que buscan las posibilidades de una configuración de ocho cuerdas, manteniendo el carácter artesanal de la familia.",
+  "body": "La configuración de ocho cuerdas abre otras posibilidades de afinación, volumen y reparto de voces dentro del conjunto. El punto de partida sigue siendo el guitarro y su tradición, pero el instrumento se ajusta al uso real de quien lo va a tocar.\n\nAntes de construir, revisamos contigo la configuración, la tensión de las cuerdas y el repertorio con el que vas a trabajar. Esa conversación permite definir un instrumento coherente, cómodo y preparado para responder en escena.",
+  "imageCaption": "Construcción artesanal en el taller de Los Alcázares",
+  "icon": "instrument",
+  "features": [
+   "Configuración de ocho cuerdas",
+   "Construcción artesanal a medida",
+   "Maderas seleccionadas para cada proyecto",
+   "Ajuste final y puesta a punto"
+  ],
+  "specs": [
+   { "nombre": "Tipo", "valor": "Guitarro de ocho cuerdas" },
+   { "nombre": "Configuración", "valor": "Ocho cuerdas" },
+   { "nombre": "Construcción", "valor": "Artesanal" },
+   { "nombre": "Maderas", "valor": "Según proyecto" },
+   { "nombre": "Plazo", "valor": "A consultar" }
+  ],
+  "image": "assets/img/craft-hands.jpg",
+  "gallery": [
+   "assets/img/craft-hands.jpg",
+   "assets/img/craft-plane.jpg",
+   "assets/img/workshop-1.jpg"
+  ],
+  "video": "",
+  "videoTitle": "",
+  "order": 1,
+  "published": true
+ },
+ {
+  "slug": "guitarro-valenciano",
+  "name": "Guitarro valenciano",
+  "subtitle": "La voz valenciana de la familia del guitarro.",
+  "intro": "Instrumento tradicional de cuerda pulsada cuya construcción atiende a las características propias de su tipología y a la tradición musical valenciana.",
+  "body": "Cada tipología tiene sus proporciones, su timbre y su forma de estar en el conjunto. En el guitarro valenciano trabajo desde esas particularidades, sin trasladarle soluciones que pertenecen a otros instrumentos.\n\nLa elección de maderas, el tiro y los acabados se concretan contigo según el repertorio y la comodidad que busques. El objetivo es que el instrumento conserve su carácter y, al mismo tiempo, sea una herramienta cómoda y fiable para el músico.",
+  "imageCaption": "El trabajo de la madera, pieza a pieza",
+  "icon": "lute",
+  "features": [
+   "Respeto a la tipología valenciana",
+   "Construcción artesanal",
+   "Maderas elegidas según el proyecto",
+   "Acabados y ajustes personalizados"
+  ],
+  "specs": [
+   { "nombre": "Tipo", "valor": "Guitarro valenciano" },
+   { "nombre": "Construcción", "valor": "Artesanal" },
+   { "nombre": "Maderas", "valor": "Según proyecto" },
+   { "nombre": "Acabados", "valor": "A medida" },
+   { "nombre": "Plazo", "valor": "A consultar" }
+  ],
+  "image": "assets/img/craft-plane.jpg",
+  "gallery": [
+   "assets/img/craft-plane.jpg",
+   "assets/img/workshop-2.jpg",
+   "assets/img/folk-player.jpg"
+  ],
+  "video": "",
+  "videoTitle": "",
+  "order": 2,
+  "published": true
+ },
+ {
+  "slug": "guitarro-tenor",
+  "name": "Guitarro tenor",
+  "subtitle": "Una voz propia dentro de la familia de los guitarros.",
+  "intro": "Pensado para formar parte de conjuntos y repertorios de música popular, con una identidad propia dentro de la familia y una construcción cuidada hasta el último detalle.",
+  "body": "El guitarro tenor ocupa un lugar propio dentro de la familia. Su presencia en conjuntos y rondas exige un instrumento que se escuche con claridad, que responda con comodidad y que no pierda el color de la tradición.\n\nLa configuración, las maderas y los acabados se definen a partir del uso que vayas a darle. Revisamos juntos el repertorio, la afinación y la forma de tocar para que el resultado sea un instrumento equilibrado y cómodo desde el primer día.",
+  "imageCaption": "Guitarro tenor · Construcción artesanal",
+  "icon": "lute",
+  "features": [
+   "Pensado para conjuntos y música popular",
+   "Construcción artesanal pieza a pieza",
+   "Configuración y acabados a medida",
+   "Revisión y ajuste antes de la entrega"
+  ],
+  "specs": [
+   { "nombre": "Tipo", "valor": "Guitarro tenor" },
+   { "nombre": "Uso", "valor": "Conjuntos de música popular" },
+   { "nombre": "Construcción", "valor": "Artesanal" },
+   { "nombre": "Acabados", "valor": "A medida" },
+   { "nombre": "Plazo", "valor": "A consultar" }
+  ],
+  "image": "assets/img/productos/guitarro-tenor-1.jpg",
+  "gallery": [
+   "assets/img/productos/guitarro-tenor-1.jpg",
+   "assets/img/productos/guitarro-tenor-2.jpg",
+   "assets/img/guitarro-detail.jpg"
+  ],
+  "video": "",
+  "videoTitle": "",
+  "order": 3,
+  "published": true
+ },
+ {
+  "slug": "laud",
+  "name": "Laúd",
+  "subtitle": "El pulso de la música tradicional.",
+  "intro": "Un instrumento fundamental en numerosas formaciones de música tradicional, construido de forma artesanal y con un cuidado especial por el sonido y el acabado.",
+  "body": "El laúd aporta pulso, melodía y color a muchas formaciones tradicionales. Su construcción exige atender a la vez a la respuesta del instrumento y a la comodidad de quien lo toca durante horas.\n\nTrabajo cada pieza desde la selección de maderas hasta el ajuste final, revisando contigo el tiro, la afinación y las características que necesita el repertorio. El resultado busca ser un instrumento con presencia, sensible al toque y fiel a su carácter tradicional.",
+  "imageCaption": "El taller, donde nace cada instrumento",
+  "icon": "lute",
+  "features": [
+   "Construcción artesanal",
+   "Selección de maderas estables",
+   "Ajuste pensado para el repertorio tradicional",
+   "Acabados a medida"
+  ],
+  "specs": [
+   { "nombre": "Tipo", "valor": "Laúd" },
+   { "nombre": "Construcción", "valor": "Artesanal" },
+   { "nombre": "Maderas", "valor": "Selección según el proyecto" },
+   { "nombre": "Acabados", "valor": "A medida" },
+   { "nombre": "Plazo", "valor": "A consultar" }
+  ],
+  "image": "assets/img/workshop-2.jpg",
+  "gallery": [
+   "assets/img/workshop-2.jpg",
+   "assets/img/workshop-1.jpg",
+   "assets/img/craft-hands.jpg"
+  ],
+  "video": "",
+  "videoTitle": "",
+  "order": 4,
+  "published": true
+ },
+ {
+  "slug": "bandurria",
+  "name": "Bandurria",
+  "subtitle": "Una voz brillante en la música de tradición.",
+  "intro": "Un instrumento emblemático de la música tradicional, construido con dedicación artesanal y cuidado por los detalles que definen su timbre y su presencia.",
+  "body": "La bandurria destaca por su timbre brillante y por el papel que desempeña en numerosas agrupaciones. Construirla requiere prestar atención a la caja, la tapa y el conjunto de cuerdas para conseguir una respuesta equilibrada.\n\nComo en el resto de instrumentos del taller, cada pieza se adapta al músico. Hablamos del uso, del repertorio y de las preferencias de tacto o acabado antes de iniciar el trabajo, para que el instrumento responda exactamente a lo que necesitas.",
+  "imageCaption": "Detalle del trabajo artesanal en el taller",
+  "icon": "bandurria",
+  "features": [
+   "Construcción artesanal",
+   "Tapa y caja ajustadas al proyecto",
+   "Maderas seleccionadas",
+   "Acabado y ajuste final"
+  ],
+  "specs": [
+   { "nombre": "Tipo", "valor": "Bandurria" },
+   { "nombre": "Construcción", "valor": "Artesanal" },
+   { "nombre": "Maderas", "valor": "Según proyecto" },
+   { "nombre": "Acabados", "valor": "A medida" },
+   { "nombre": "Plazo", "valor": "A consultar" }
+  ],
+  "image": "assets/img/workshop-1.jpg",
+  "gallery": [
+   "assets/img/workshop-1.jpg",
+   "assets/img/workshop-3.jpg",
+   "assets/img/craft-plane.jpg"
+  ],
+  "video": "",
+  "videoTitle": "",
+  "order": 5,
+  "published": true
+ },
+ {
+  "slug": "guitarra-mayor",
+  "name": "Guitarra mayor",
+  "subtitle": "La tradición también tiene una voz grave.",
+  "intro": "Un instrumento tradicional que forma parte de la diversidad de nuestra cultura musical, construido respetando el carácter del modelo y las necesidades del músico.",
+  "body": "La guitarra mayor ocupa un lugar propio en la música tradicional. Su tamaño y su registro piden una construcción cuidada, con especial atención a la respuesta de la tapa y al equilibrio de todo el conjunto.\n\nEl proyecto se define contigo: repertorio, afinación, comodidad y estética. A partir de ahí selecciono las maderas y planteo la construcción, manteniendo el carácter del modelo y buscando un instrumento que funcione bien en el uso real al que está destinado.",
+  "imageCaption": "Oficio y tradición en el taller",
+  "icon": "instrument",
+  "features": [
+   "Construcción artesanal",
+   "Atención al equilibrio y la respuesta",
+   "Maderas seleccionadas para cada pieza",
+   "Acabados personalizados"
+  ],
+  "specs": [
+   { "nombre": "Tipo", "valor": "Guitarra mayor" },
+   { "nombre": "Construcción", "valor": "Artesanal" },
+   { "nombre": "Maderas", "valor": "Según proyecto" },
+   { "nombre": "Acabados", "valor": "A medida" },
+   { "nombre": "Plazo", "valor": "A consultar" }
+  ],
+  "image": "assets/img/workshop-3.jpg",
+  "gallery": [
+   "assets/img/workshop-3.jpg",
+   "assets/img/folk-player.jpg",
+   "assets/img/workshop-2.jpg"
+  ],
+  "video": "",
+  "videoTitle": "",
+  "order": 6,
+  "published": true
+ }
+]

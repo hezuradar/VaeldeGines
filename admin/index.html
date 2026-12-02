@@ -19,6 +19,7 @@
     </div>
     <nav class="adm-nav" id="admNav" hidden aria-label="Secciones del panel">
       <button type="button" class="adm-btn adm-btn--ghost-light is-active" data-section="catalog">Catálogo</button>
+      <button type="button" class="adm-btn adm-btn--ghost-light" data-section="instrumentos">Instrumentos</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="opiniones">Opiniones</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="blog">Blog</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="newsletter">Newsletter</button>
@@ -110,6 +111,25 @@
       </div>
 
       <div class="adm-grid-cards" id="grid"></div>
+    </section>
+
+    <!-- Instrumentos de folclore -->
+    <section id="instrumentos" hidden>
+      <div class="adm-toolbar">
+        <div>
+          <p class="adm-eyebrow">Folclore</p>
+          <h1>Instrumentos <em>de folclore</em></h1>
+          <p class="adm-muted"><span id="instCount">0</span> fichas · <span id="instCountPublished">0</span> visibles en la web</p>
+        </div>
+        <div class="adm-toolbar__actions">
+          <input type="search" id="instSearch" placeholder="Buscar instrumento…" aria-label="Buscar instrumento">
+          <button type="button" class="adm-btn" id="instNew">+ Nuevo instrumento</button>
+        </div>
+      </div>
+      <div class="adm-empty adm-card" id="instEmpty" hidden>
+        <p>No hay fichas de instrumentos. Pulsa «Nuevo instrumento» para crear la primera.</p>
+      </div>
+      <div class="adm-grid-cards" id="instGrid"></div>
     </section>
 
     <!-- Opiniones de la portada -->
@@ -619,6 +639,119 @@
       <button type="button" class="adm-icon" data-close-preview aria-label="Cerrar">×</button>
     </header>
     <iframe id="blogPreviewFrame" title="Vista previa del artículo" sandbox="allow-same-origin"></iframe>
+  </dialog>
+
+  <!-- Editor de instrumentos -->
+  <dialog class="adm-dialog adm-dialog--wide" id="instrumentEditor" aria-labelledby="instEditorTitle">
+    <form id="instrumentForm" novalidate>
+      <header class="adm-dialog__head">
+        <div>
+          <p class="adm-eyebrow" id="instEyebrow">Nuevo instrumento</p>
+          <h2 id="instEditorTitle">Instrumento</h2>
+        </div>
+        <button type="button" class="adm-icon" data-inst-close aria-label="Cerrar">×</button>
+      </header>
+
+      <div class="adm-editor">
+        <section class="adm-photos" aria-labelledby="instPhotosTitle">
+          <h3 id="instPhotosTitle">Fotos <small>La primera es la principal</small></h3>
+          <label class="adm-drop" id="instDrop">
+            <input type="file" id="instFileInput" accept="image/*" multiple>
+            <span class="adm-drop__icon" aria-hidden="true">＋</span>
+            <strong>Arrastra fotos aquí</strong>
+            <span>o pulsa para elegirlas · se optimizan automáticamente</span>
+          </label>
+          <ul class="adm-photo-list" id="instPhotoList" aria-label="Fotos del instrumento"></ul>
+        </section>
+
+        <section class="adm-fields">
+          <div class="adm-grid">
+            <div class="adm-field adm-field--wide">
+              <label for="inst-name">Nombre *</label>
+              <input id="inst-name" maxlength="80" required>
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="inst-subtitle">Subtítulo</label>
+              <input id="inst-subtitle" maxlength="140" placeholder="Una seña de identidad de la música tradicional de Murcia.">
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="inst-intro">Entradilla <small>Aparece en el hero y en el catálogo</small></label>
+              <textarea id="inst-intro" rows="3" maxlength="600"></textarea>
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="inst-body">Descripción <small>Separa los párrafos con una línea en blanco</small></label>
+              <textarea id="inst-body" rows="7" maxlength="3000"></textarea>
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="inst-caption">Pie de la foto principal</label>
+              <input id="inst-caption" maxlength="120" placeholder="Guitarro murciano tenor · Construcción artesanal">
+            </div>
+            <div class="adm-field">
+              <label for="inst-icon">Ilustración</label>
+              <select id="inst-icon">
+                <option value="instrument">Guitarro</option>
+                <option value="lute">Laúd</option>
+                <option value="bandurria">Bandurria</option>
+              </select>
+            </div>
+            <div class="adm-field">
+              <label for="inst-order">Orden en el catálogo</label>
+              <input id="inst-order" type="number" step="1">
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="inst-features">Lo que cuidamos en cada pieza <small>Una ventaja por línea</small></label>
+              <textarea id="inst-features" rows="4" placeholder="Construcción artesanal pieza a pieza&#10;Selección de maderas según el proyecto"></textarea>
+            </div>
+            <fieldset class="adm-field adm-field--wide adm-specs">
+              <legend>Especificaciones</legend>
+              <div id="instSpecs"></div>
+              <button type="button" class="adm-link" id="instAddSpec">+ Añadir especificación</button>
+            </fieldset>
+            <div class="adm-field">
+              <label for="inst-video">Vídeo de YouTube</label>
+              <input id="inst-video" maxlength="300" placeholder="https://www.youtube.com/watch?v=…">
+              <small>Opcional. Se inserta en la ficha.</small>
+            </div>
+            <div class="adm-field">
+              <label for="inst-video-title">Título del vídeo</label>
+              <input id="inst-video-title" maxlength="140" placeholder="Así suena el guitarro murciano">
+            </div>
+            <div class="adm-field adm-field--wide adm-advanced">
+              <label for="inst-slug">Dirección web</label>
+              <input id="inst-slug" maxlength="60" pattern="[a-z0-9-]+" required>
+              <small>Página: instrumento-<b id="instSlugPreview">…</b>.html</small>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <p class="adm-error" id="instError" role="alert"></p>
+
+      <footer class="adm-dialog__foot">
+        <button type="button" class="adm-btn adm-btn--danger-ghost" id="instDelete" hidden>Borrar ficha</button>
+        <span class="adm-spacer"></span>
+        <button type="button" class="adm-btn adm-btn--ghost" id="instPreviewBtn">Previsualizar</button>
+        <label class="adm-switch">
+          <input type="checkbox" id="inst-published" checked>
+          <span class="adm-switch__track" aria-hidden="true"></span>
+          Visible en la web
+        </label>
+        <button type="button" class="adm-btn adm-btn--ghost" data-inst-close>Cancelar</button>
+        <button type="submit" class="adm-btn" id="instSave">Guardar ficha</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Previsualización del instrumento -->
+  <dialog class="adm-dialog adm-dialog--wide adm-preview" id="instPreviewDialog" aria-labelledby="instPreviewTitle">
+    <header class="adm-dialog__head">
+      <div>
+        <p class="adm-eyebrow">Así se verá en la web</p>
+        <h2 id="instPreviewTitle">Vista previa</h2>
+      </div>
+      <button type="button" class="adm-icon" data-inst-preview-close aria-label="Cerrar">×</button>
+    </header>
+    <iframe id="instPreviewFrame" title="Vista previa del instrumento" sandbox="allow-same-origin"></iframe>
   </dialog>
 
   <!-- Confirmación de borrado -->

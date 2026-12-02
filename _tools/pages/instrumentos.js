@@ -1,15 +1,9 @@
 'use strict';
 const { contactUrl, icons, pageHero, ctaBand } = require('../layout');
+const instruments = require('../data/instruments');
 
-const instruments = [
-  { name: 'Guitarro murciano', desc: 'Un instrumento ligado a la tradición musical murciana, construido artesanalmente y con atención a sus características propias.', icon: icons.instrument },
-  { name: 'Guitarro de ocho cuerdas', desc: 'Una variante del guitarro murciano pensada para músicos que buscan las posibilidades de una configuración de ocho cuerdas.', icon: icons.instrument },
-  { name: 'Guitarro valenciano', desc: 'Instrumento tradicional de cuerda pulsada cuya construcción atiende a las características propias de su tipología.', icon: icons.lute },
-  { name: 'Guitarro tenor', desc: 'Pensado para formar parte de conjuntos y repertorios de música popular, con una identidad propia dentro de la familia.', icon: icons.lute },
-  { name: 'Laúd', desc: 'Un instrumento fundamental en numerosas formaciones de música tradicional. Construcción artesanal y cuidado del acabado.', icon: icons.lute },
-  { name: 'Bandurria', desc: 'Un instrumento emblemático de la música tradicional, construido con dedicación artesanal y cuidado por los detalles.', icon: icons.bandurria },
-  { name: 'Guitarra mayor', desc: 'Un instrumento tradicional que forma parte de la diversidad de nuestra cultura musical, respetando el carácter del modelo.', icon: icons.instrument }
-];
+const { fileOf } = instruments;
+const iconOf = (instrument) => icons[instrument.icon] || icons.instrument;
 
 module.exports = `
 ${pageHero({
@@ -54,38 +48,14 @@ ${pageHero({
     </div>
     <div class="instrument-grid" id="guitarro">
       ${instruments.map((it) => `
-      <a class="instrument-row reveal" href="contacto.html">
-        <span class="instrument-row__icon">${it.icon}</span>
+      <a class="instrument-row reveal" href="${fileOf(it)}">
+        <span class="instrument-row__icon">${iconOf(it)}</span>
         <div>
           <h3>${it.name}</h3>
-          <p>${it.desc}</p>
+          <p>${it.intro}</p>
         </div>
         <span class="instrument-row__link" aria-hidden="true">${icons.arrow}</span>
       </a>`).join('')}
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container split split--media-right">
-    <div class="split__body reveal">
-      <p class="eyebrow">Instrumento destacado</p>
-      <h2 class="h2">El guitarro murciano,<br><em>una seña de identidad.</em></h2>
-      <p class="lead">Un instrumento de cuerda pulsada con una personalidad sonora inconfundible, ligado a la música tradicional de Murcia.</p>
-      <p class="text-muted">Su construcción requiere conocer la tipología, elegir maderas adecuadas y trabajar con paciencia cada una de sus partes. El resultado es un instrumento con carácter, cómodo de tocar y fiel a la tradición para la que fue creado.</p>
-      <ul style="margin-top:22px;display:flex;flex-direction:column;gap:10px">
-        <li style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--brass);width:16px;flex:none">${icons.check}</span><span class="text-muted">Construcción artesanal pieza a pieza</span></li>
-        <li style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--brass);width:16px;flex:none">${icons.check}</span><span class="text-muted">Selección de maderas según el proyecto</span></li>
-        <li style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--brass);width:16px;flex:none">${icons.check}</span><span class="text-muted">Asesoramiento sobre configuración y uso</span></li>
-        <li style="display:flex;gap:10px;align-items:flex-start"><span style="color:var(--brass);width:16px;flex:none">${icons.check}</span><span class="text-muted">Acabados y ajustes a medida</span></li>
-      </ul>
-      <p style="margin-top:30px"><a class="btn" href="${contactUrl('Instrumento de folclore', 'Guitarro murciano')}">Consultar el guitarro ${icons.arrow}</a></p>
-    </div>
-    <div class="split__media reveal" data-delay="1">
-      <div class="split__frame">
-        <img src="assets/img/folk-guitarro.jpg" alt="Guitarro murciano tenor construido por Vael de Ginés" loading="lazy">
-      </div>
-      <p class="split__caption">Guitarro murciano tenor · Construcción artesanal</p>
     </div>
   </div>
 </section>
