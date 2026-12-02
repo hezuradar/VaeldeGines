@@ -35,7 +35,7 @@ module.exports = `
     </dl>
   </div>
   <div class="hero__media">
-    <img src="assets/img/hero-guitar.jpg" alt="Dos guitarras clásicas artesanales construidas por Vael de Ginés" width="848" height="1131" fetchpriority="high">
+    <img src="assets/img/instrumentos-hero.png" alt="Instrumento de folclore artesanal construido por Vael de Ginés" width="848" height="1131" fetchpriority="high">
   </div>
 </section>
 

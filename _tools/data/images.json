@@ -473,6 +473,41 @@
   "h": 846,
   "lg": "assets/img/blog-libro-lg.webp"
  },
+ "assets/img/catalogo/paloma-mx3uew7x-3.webp": {
+  "w": 1600,
+  "h": 1067,
+  "lg": "assets/img/catalogo/paloma-mx3uew7x-3-lg.webp",
+  "sm": "assets/img/catalogo/paloma-mx3uew7x-3-sm.webp",
+  "smw": 800
+ },
+ "assets/img/catalogo/paloma-mx3uew7x-4.webp": {
+  "w": 1600,
+  "h": 1380,
+  "lg": "assets/img/catalogo/paloma-mx3uew7x-4-lg.webp",
+  "sm": "assets/img/catalogo/paloma-mx3uew7x-4-sm.webp",
+  "smw": 800
+ },
+ "assets/img/catalogo/paloma-mx3uew7x-5.webp": {
+  "w": 1600,
+  "h": 1274,
+  "lg": "assets/img/catalogo/paloma-mx3uew7x-5-lg.webp",
+  "sm": "assets/img/catalogo/paloma-mx3uew7x-5-sm.webp",
+  "smw": 800
+ },
+ "assets/img/catalogo/paloma-mx3uew7x-6.webp": {
+  "w": 1600,
+  "h": 1067,
+  "lg": "assets/img/catalogo/paloma-mx3uew7x-6-lg.webp",
+  "sm": "assets/img/catalogo/paloma-mx3uew7x-6-sm.webp",
+  "smw": 800
+ },
+ "assets/img/catalogo/paloma-mx3uew7x-7.webp": {
+  "w": 1600,
+  "h": 1140,
+  "lg": "assets/img/catalogo/paloma-mx3uew7x-7-lg.webp",
+  "sm": "assets/img/catalogo/paloma-mx3uew7x-7-sm.webp",
+  "smw": 800
+ },
  "assets/img/catalogo/prueba-mx095kel-1.webp": {
   "w": 1276,
   "h": 1600,
@@ -586,6 +621,50 @@
   "w": 248,
   "h": 248,
   "lg": "assets/img/homofaber-lg.webp"
+ },
+ "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-1.webp": {
+  "w": 900,
+  "h": 675,
+  "lg": "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-1-lg.webp"
+ },
+ "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-2.webp": {
+  "w": 720,
+  "h": 540,
+  "lg": "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-2-lg.webp"
+ },
+ "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-3.webp": {
+  "w": 345,
+  "h": 444,
+  "lg": "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-3-lg.webp"
+ },
+ "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-4.webp": {
+  "w": 720,
+  "h": 540,
+  "lg": "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-4-lg.webp"
+ },
+ "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-5.webp": {
+  "w": 720,
+  "h": 540,
+  "lg": "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-5-lg.webp"
+ },
+ "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-6.webp": {
+  "w": 317,
+  "h": 113,
+  "lg": "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-6-lg.webp"
+ },
+ "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-7.webp": {
+  "w": 1552,
+  "h": 963,
+  "lg": "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-7-lg.webp",
+  "sm": "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-7-sm.webp",
+  "smw": 800
+ },
+ "assets/img/instrumentos-hero.png": {
+  "w": 976,
+  "h": 1075,
+  "lg": "assets/img/instrumentos-hero-lg.webp",
+  "sm": "assets/img/instrumentos-hero-sm.webp",
+  "smw": 800
  },
  "assets/img/logo.png": {
   "w": 1600,
