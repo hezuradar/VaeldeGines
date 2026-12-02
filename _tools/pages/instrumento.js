@@ -11,7 +11,7 @@ const paragraphs = (list) => list.map((text) => `<p>${text}</p>`).join('\n');
 const relatedOf = (instrument) => instruments.filter((x) => x.slug !== instrument.slug).slice(0, 4);
 
 module.exports = function instrumentPage(instrument) {
-  const photos = instrument.gallery.filter((src) => src !== instrument.image);
+  const photos = instrument.gallery;
   const related = relatedOf(instrument);
   const consult = contactUrl('Instrumento de folclore', instrument.name.replace(/&amp;/g, '&'));
   const heroMedia = instrument.image
