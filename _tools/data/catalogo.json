@@ -468,28 +468,5 @@
   "disponibilidad": "encargo",
   "orden": 10,
   "publicado": true
- },
- {
-  "slug": "prueba",
-  "name": "Prueba",
-  "cat": "guitarras",
-  "label": "Guitarras de autor",
-  "price": 5000,
-  "priceLabel": "Desde 5000 €",
-  "desc": "",
-  "subtitle": "",
-  "specs": [],
-  "disponibilidad": "encargo",
-  "orden": 11,
-  "publicado": true,
-  "novedad": false,
-  "lema": "",
-  "resumen": "",
-  "portada": false,
-  "image": "assets/img/catalogo/prueba-mx095kel-1.webp",
-  "gallery": [
-   "assets/img/catalogo/prueba-mx095kel-1.webp"
-  ],
-  "actualizado": "2026-11-30T14:24:04.914Z"
  }
 ]
