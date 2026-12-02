@@ -99,9 +99,9 @@
   "name": "Guitarro valenciano",
   "subtitle": "La voz valenciana de la familia del guitarro.",
   "intro": "Instrumento tradicional de cuerda pulsada cuya construcción atiende a las características propias de su tipología y a la tradición musical valenciana.",
-  "body": "Cada tipología tiene sus proporciones, su timbre y su forma de estar en el conjunto. En el guitarro valenciano trabajo desde esas particularidades, sin trasladarle soluciones que pertenecen a otros instrumentos.\n\nLa elección de maderas, el tiro y los acabados se concretan contigo según el repertorio y la comodidad que busques. El objetivo es que el instrumento conserve su carácter y, al mismo tiempo, sea una herramienta cómoda y fiable para el músico.",
+  "body": "Cada tipología tiene sus proporciones, su timbre y su forma de estar en el conjunto. En el guitarro valenciano trabajo desde esas particularidades.\n\nLa elección de maderas, el tiro y los acabados se concretan contigo según el repertorio y la comodidad que busques. El objetivo es que el instrumento conserve su carácter y, al mismo tiempo, sea una herramienta cómoda y fiable para el músico.",
   "imageCaption": "El trabajo de la madera, pieza a pieza",
-  "icon": "lute",
+  "icon": "instrument",
   "features": [
    "Respeto a la tipología valenciana",
    "Construcción artesanal",
@@ -111,7 +111,7 @@
   "specs": [
    {
     "nombre": "Tipo",
-    "valor": "Guitarro valenciano"
+    "valor": "Guitarro valenciano campo de Requena"
    },
    {
     "nombre": "Construcción",
@@ -130,21 +130,19 @@
     "valor": "A consultar"
    }
   ],
-  "image": "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-1.webp",
+  "image": "assets/img/instrumentos/guitarro-valenciano-mx6kow1l-1.webp",
   "gallery": [
-   "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-1.webp",
-   "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-2.webp",
-   "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-3.webp",
-   "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-4.webp",
-   "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-5.webp",
-   "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-6.webp",
-   "assets/img/instrumentos/guitarro-valenciano-mx5zjbai-7.webp"
+   "assets/img/instrumentos/guitarro-valenciano-mx6kow1l-1.webp",
+   "assets/img/instrumentos/guitarro-valenciano-mx6kow1l-2.webp",
+   "assets/img/instrumentos/guitarro-valenciano-mx6kow1l-3.webp",
+   "assets/img/instrumentos/guitarro-valenciano-mx6kow1l-4.webp",
+   "assets/img/instrumentos/guitarro-valenciano-mx6kow1l-5.webp"
   ],
   "video": "https://www.youtube.com/watch?v=DziW4U9MsMk",
   "videoTitle": "",
   "order": 2,
   "published": true,
-  "updated": "2026-12-02T10:30:55.661Z"
+  "updated": "2026-12-02T20:23:06.699Z"
  },
  {
   "slug": "guitarro-tenor",
