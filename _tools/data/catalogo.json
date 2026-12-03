@@ -38,6 +38,8 @@
   "lema": "Pieza única",
   "resumen": "Inspirada en el amor de un padre a su hija. Tono cristalino y respuesta inmediata, con tapa de secuoya y palosanto de Rio.",
   "portada": true,
+  "video": "https://youtu.be/L4LLxJKbAz4?si=ltp54hhrSSfmX7b9",
+  "videoTitle": "Así suena Paloma",
   "image": "assets/img/guitar-paloma.jpg",
   "gallery": [
    "assets/img/guitar-paloma.jpg",
@@ -48,7 +50,7 @@
    "assets/img/catalogo/paloma-mx3uew7x-6.webp",
    "assets/img/catalogo/paloma-mx3uew7x-7.webp"
   ],
-  "actualizado": "2026-12-01T11:25:33.101Z"
+  "actualizado": "2026-12-03T19:05:36.964Z"
  },
  {
   "slug": "golden-whale",
