@@ -1243,10 +1243,43 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .instrument-facts h2 { margin-top: 8px; font-size: 1.8rem; }
 .instrument-facts .btn { margin-top: 26px; }
 .instrument-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.instrument-gallery figure { margin: 0; overflow: hidden; background: var(--paper-2); }
+.instrument-gallery figure { margin: 0; overflow: hidden; background: var(--paper-2); cursor: zoom-in; }
 .instrument-gallery figure:first-child { grid-column: span 2; grid-row: span 2; }
 .instrument-gallery img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .instrument-gallery figure:first-child img { aspect-ratio: auto; min-height: 100%; }
+/* Modal de ampliación de fotos del instrumento */
+.instrument-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30, 26, 22, .94);
+}
+.instrument-lightbox img {
+  max-width: min(1100px, 92vw);
+  max-height: 84vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: var(--paper-2);
+}
+.instrument-lightbox__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 253, 248, .4);
+  background: transparent;
+  color: var(--cream);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.instrument-lightbox__close:hover { background: var(--brass); border-color: var(--brass); color: var(--ink); }
 .instrument-ghost {
   display: flex;
   flex-direction: column;

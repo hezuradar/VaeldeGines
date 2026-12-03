@@ -219,6 +219,49 @@
     });
   }
 
+  /* ---------- Galerías de instrumentos: foto ampliable en modal ---------- */
+  $$('.instrument-gallery').forEach((gallery) => {
+    $$('figure', gallery).forEach((figure) => {
+      const openLightbox = () => {
+        const img = $('img', figure);
+        if (!img) return;
+        let overlay = document.querySelector('.instrument-lightbox');
+        const render = () => {
+          const lightImg = overlay ? overlay.querySelector('img') : null;
+          if (!lightImg) return;
+          lightImg.src = img.src;
+          lightImg.alt = img.alt;
+        };
+        if (!overlay) {
+          overlay = document.createElement('div');
+          overlay.className = 'instrument-lightbox';
+          overlay.setAttribute('role', 'dialog');
+          overlay.setAttribute('aria-modal', 'true');
+          overlay.setAttribute('aria-label', 'Foto ampliada del instrumento');
+          const lightImg = document.createElement('img');
+          lightImg.alt = img.alt;
+          overlay.appendChild(lightImg);
+          const close = document.createElement('button');
+          close.type = 'button';
+          close.className = 'instrument-lightbox__close';
+          close.setAttribute('aria-label', 'Cerrar la foto ampliada');
+          close.textContent = '×';
+          const closeLight = () => { document.removeEventListener('keydown', onKey); overlay.remove(); };
+          close.addEventListener('click', closeLight);
+          overlay.addEventListener('click', (e) => { if (e.target === overlay) closeLight(); });
+          document.body.appendChild(overlay);
+          const onKey = (e) => { if (e.key === 'Escape') closeLight(); };
+          document.addEventListener('keydown', onKey);
+        }
+        render();
+      };
+      figure.addEventListener('click', openLightbox);
+      figure.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(); } });
+      figure.setAttribute('tabindex', '0');
+      figure.setAttribute('aria-label', `Ampliar foto: ${$('img', figure)?.alt || 'instrumento'}`);
+    });
+  });
+
   /* ---------- Tienda: filtros y orden ---------- */
   const shop = $('[data-shop]');
   if (shop) {
