@@ -7,6 +7,7 @@ import {
 
 const SLUG = /^[a-z0-9-]{1,60}$/;
 const MAX_PHOTOS = 12;
+const VIDEO = /^(?:https?:\/\/)?(?:www\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)[\w-]{11}(?:[?&#].*)?$/i;
 const CAT_LABEL = { guitarras: 'Guitarras de autor', folclore: 'Instrumentos de folclore', maderas: 'Maderas', formacion: 'Libros y formación', accesorios: 'Accesorios', arte: 'Arte' };
 
 const $ = (id) => document.getElementById(id);
@@ -134,6 +135,8 @@ export function openEditor(item) {
   field('portada').checked = data.portada !== false;   // sin dato (piezas antiguas): se muestra
   field('slug').disabled = Boolean(item);
   $('slugPreview').textContent = data.slug || '…';
+  field('video').value = data.video || '';
+  field('video-title').value = data.videoTitle || '';
   $('specs').replaceChildren(...(data.specs || []).map((s) => specRow(s.nombre, s.valor)));
   toggleAutor();
   $('delete').hidden = !item;
@@ -158,6 +161,8 @@ function readForm() {
   const slug = field('slug').value.trim();
   const cat = field('cat').value;
   const price = Number(field('price').value);
+  const guitarra = cat === 'guitarras';
+  const video = guitarra ? field('video').value.trim() : '';
   const specs = [...$('specs').querySelectorAll('.adm-spec')]
     .map((r) => { const [k, v] = r.querySelectorAll('input'); return { nombre: k.value.trim(), valor: v.value.trim() }; })
     .filter((s) => s.nombre && s.valor);
@@ -169,6 +174,7 @@ function readForm() {
   if (!gallery.length) errors.push('Añade al menos una foto.');
   if (gallery.some((g) => !isPhotoRef(g))) errors.push('Hay una foto no válida.');
   if (preparing) errors.push('Espera a que terminen de prepararse las fotos.');
+  if (video && !VIDEO.test(video)) errors.push('El vídeo debe ser un enlace de YouTube.');
   if (!current && ctx.getItems().some((p) => p.slug === slug)) errors.push('Ya existe una pieza con esa dirección web.');
 
   const data = {
@@ -184,10 +190,12 @@ function readForm() {
     orden: Number(field('orden').value) || 0,
     publicado: field('publicado').checked,
     novedad: field('novedad').checked,
-    ...(cat === 'guitarras' ? {
+    ...(guitarra ? {
       lema: field('lema').value.trim(),
       resumen: field('resumen').value.trim(),
-      portada: field('portada').checked
+      portada: field('portada').checked,
+      video,
+      videoTitle: field('video-title').value.trim()
     } : {})
   };
   return { data, errors };

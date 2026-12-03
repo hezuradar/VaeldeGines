@@ -25,6 +25,12 @@ const escapeHtml = (value) => String(value ?? '')
 const UPLOADED = /^foto:([A-Za-z0-9]{20})$/;
 const UPLOAD_DIR = path.join(__dirname, '..', '..', 'assets', 'img', 'catalogo');
 
+/** Id de YouTube a partir de las formas habituales de enlace. */
+function youtubeId(value) {
+  const match = String(value || '').match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
+  return match ? match[1] : '';
+}
+
 /** Ruta pública de una foto: las del panel (foto:<id>) se descargan a assets/img/catalogo/. */
 function safeImage(src) {
   const value = String(src || '');
@@ -48,6 +54,7 @@ function normalize(raw, index) {
   const fallback = ORIGINAL[raw.slug] || {};
   const specs = (raw.specs || []).map((s) => (Array.isArray(s) ? s : [s.nombre, s.valor]));
   const gallery = (raw.gallery && raw.gallery.length ? raw.gallery : [raw.image]).map(safeImage);
+  const videoId = cat === 'guitarras' ? youtubeId(raw.video) : '';
   return {
     slug: String(raw.slug),
     name: escapeHtml(raw.name),
@@ -63,6 +70,9 @@ function normalize(raw, index) {
     image: safeImage(raw.image || gallery[0]),
     specs: specs.filter(([k, v]) => k && v).map(([k, v]) => [escapeHtml(k), escapeHtml(v)]),
     gallery,
+    video: videoId ? String(raw.video) : '',
+    videoId,
+    videoTitle: escapeHtml(raw.videoTitle),
     disponibilidad: raw.disponibilidad === 'inmediata' ? 'inmediata' : (raw.disponibilidad || CATEGORIES[cat].disponibilidad),
     orden: Number.isFinite(Number(raw.orden)) ? Number(raw.orden) : index,
     publicado: raw.publicado !== false,

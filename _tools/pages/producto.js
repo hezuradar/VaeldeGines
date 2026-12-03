@@ -164,7 +164,24 @@ module.exports = function productPage(p) {
       </div>`}
     </div>
   </div>
-</section>
+</section>${p.videoId ? `
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--center">
+      <div class="section-head__body">
+        <p class="eyebrow eyebrow--center">La guitarra en movimiento</p>
+        <h2 class="h2">Su sonido, <em>en primera persona.</em></h2>
+        <p class="text-muted mx-auto measure">${p.videoTitle || 'Así suena esta guitarra construida en el taller.'}</p>
+      </div>
+    </div>
+    <figure class="post-video">
+      <div class="post-video__frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/${p.videoId}" title="${p.videoTitle || `Vídeo de ${p.name}`}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      ${p.videoTitle ? `<figcaption>${p.videoTitle}</figcaption>` : ''}
+    </figure>
+  </div>
+</section>` : ''}
 
 <section class="section section--cream">
   <div class="container">

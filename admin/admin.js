@@ -235,7 +235,7 @@ function card(p) {
       el('h3', { textContent: p.name }),
       el('p', { className: 'adm-tile__price', textContent: p.mostrarPrecio === false
         ? `Precio oculto (${p.priceLabel || formatPrice(p.price)})` : (p.priceLabel || formatPrice(p.price)) }),
-      el('p', { className: 'adm-muted adm-tile__meta', textContent: `${p.disponibilidad === 'inmediata' ? 'Entrega inmediata' : 'Por encargo'} · Orden ${p.orden ?? 0}` })
+      el('p', { className: 'adm-muted adm-tile__meta', textContent: `${p.disponibilidad === 'inmediata' ? 'Entrega inmediata' : 'Por encargo'} · Orden ${p.orden ?? 0}${p.video ? ' · Con vídeo' : ''}` })
     ]),
     el('footer', { className: 'adm-tile__foot' }, [sw, el('span', { className: 'adm-spacer' }), remove, edit])
   ]);
