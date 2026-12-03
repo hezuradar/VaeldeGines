@@ -15,6 +15,7 @@ let ctx = null;
 let items = [];
 let currentSlug = null;
 let gallery = [];
+let heroRef = '';
 let original = [];
 let preparing = 0;
 let saved = false;
@@ -221,6 +222,7 @@ function open(instrument) {
   slugTouched = false;
   original = [...((instrument && instrument.gallery) || [])];
   gallery = [...original];
+  heroRef = instrument ? (instrument.image || gallery[0] || '') : '';
 
   $('instEyebrow').textContent = instrument ? 'Editar instrumento' : 'Nuevo instrumento';
   $('instEditorTitle').textContent = instrument ? instrument.name : 'Instrumento';
@@ -238,6 +240,14 @@ function open(instrument) {
   $('inst-video-title').value = instrument ? (instrument.videoTitle || '') : '';
   $('inst-order').value = instrument ? (instrument.order ?? 0) : items.length;
   $('inst-published').checked = instrument ? instrument.published !== false : true;
+  const heroSelect = $('inst-hero');
+  if (heroSelect) {
+    heroSelect.innerHTML = '';
+    heroSelect.append(new Option('Sin foto de cabecera', ''));
+    gallery.forEach((ref) => heroSelect.append(new Option(ref, ref)));
+    heroSelect.value = heroRef;
+  }
+  $('inst-hero').addEventListener('change', () => { heroRef = $('inst-hero').value; });
   $('instSpecs').replaceChildren(...((instrument && instrument.specs) || []).map((s) => specRow(s.nombre, s.valor)));
   $('instDelete').hidden = !instrument;
   $('instError').textContent = '';
@@ -290,7 +300,7 @@ function readForm() {
     icon: $('inst-icon').value,
     features: $('inst-features').value.split('\n').map((f) => f.trim()).filter(Boolean),
     specs,
-    image: gallery[0] || '',
+    image: heroRef || gallery[0] || '',
     gallery: [...gallery],
     video,
     videoTitle: $('inst-video-title').value.trim(),
@@ -308,7 +318,9 @@ $('instrumentForm').addEventListener('submit', async (e) => {
   $('instSave').textContent = 'Guardando…';
   try {
     gallery = await commitPhotos(data.slug, gallery, INSTRUMENT_PHOTO_DIR);
-    const instrument = { ...data, image: gallery[0], gallery: [...gallery], updated: new Date().toISOString() };
+    const heroIndex = gallery.indexOf(heroRef || gallery[0] || '');
+    const imageRef = heroIndex >= 0 ? gallery[heroIndex] : (gallery[0] || '');
+    const instrument = { ...data, image: imageRef, gallery: [...gallery], updated: new Date().toISOString() };
     await updateInstruments((latest) => (latest.some((i) => i.slug === data.slug)
       ? latest.map((i) => (i.slug === data.slug ? instrument : i))
       : [...latest, instrument]), `Panel: ${currentSlug ? 'edita' : 'añade'} ${data.name}`);
@@ -372,8 +384,11 @@ function previewDoc() {
       ? `<div class="product__spec"><dt>${esc(k.value.trim())}</dt><dd>${esc(v.value.trim())}</dd></div>` : '';
   }).join('');
   const photos = gallery.map((ref) => photoUrl(ref)).filter(Boolean);
+  const heroRefPicked = heroRef || gallery[0] || '';
+  const heroIdx = gallery.indexOf(heroRefPicked);
+  const heroPhoto = heroIdx >= 0 ? photos[heroIdx] : (photos[0] || '');
   const hero = photos.length
-    ? `<img src="${esc(photos[0])}" alt="${name}" style="width:100%;aspect-ratio:4/3;object-fit:cover">`
+    ? `<img src="${esc(heroPhoto)}" alt="${name}" style="width:100%;aspect-ratio:4/3;object-fit:cover">`
     : '<div class="instrument-ghost" style="aspect-ratio:4/3"><span>Sin foto principal</span></div>';
   const galleryHtml = photos.slice(1).map((src, index) => `<figure><img src="${esc(src)}" alt="Detalle ${index + 1}"></figure>`).join('');
   const videoId = youtubeId($('inst-video').value.trim());
