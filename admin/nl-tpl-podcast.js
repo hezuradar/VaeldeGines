@@ -41,7 +41,7 @@ export const PODCAST_HTML = `<!DOCTYPE html>
   <tr>
     <td align="center" style="padding:36px 32px 28px 32px;">
       <img src="assets/email/emblema.png" width="42" height="42" alt="Emblema Vael de Ginés" style="display:block;margin:0 auto;width:42px;height:42px;" />
-      <p data-field="eyebrow" style="margin:14px 0 6px 0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:10px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:#a8814b;">Podcast · Vael de Ginés</p>
+      <p data-field="eyebrow" style="margin:14px 0 6px 0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:10px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:#7a5a28;">Podcast · Vael de Ginés</p>
       <h1 data-field="brandName" style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:500;letter-spacing:0.02em;line-height:1.1;color:#1e1a16;">Vael de Ginés</h1>
       <p data-field="tagline" style="margin:8px 0 0 0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;color:#6f655a;">Luthería artesanal · Los Alcázares, Murcia</p>
       <p data-field="edition" style="margin:14px 0 0 0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:#6f655a;">La cabaña del luthier · Ep. 14</p>
@@ -57,7 +57,7 @@ export const PODCAST_HTML = `<!DOCTYPE html>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
           <td style="padding-bottom:16px;">
-            <span data-field="eyebrow" style="font-family:'Jost',Helvetica,Arial,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:#a8814b;">Nuevo episodio publicado</span>
+            <span data-field="eyebrow" style="font-family:'Jost',Helvetica,Arial,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:#7a5a28;">Nuevo episodio publicado</span>
             <span style="color:#6f655a;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:12px;"> &nbsp;·&nbsp; </span>
             <span data-field="episodeNumber" style="font-family:'Jost',Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:500;color:#6f655a;">Episodio 14</span>
           </td>
@@ -116,24 +116,24 @@ export const PODCAST_HTML = `<!DOCTYPE html>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="email-surface" style="background-color:#fffdf8;border-top:1px solid #ded3c3;">
   <tr>
     <td style="padding:32px;">
-      <p data-field="eyebrow" style="margin:0 0 18px 0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:10.5px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:#a8814b;">En este episodio tratamos</p>
+      <p data-field="eyebrow" style="margin:0 0 18px 0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:10.5px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:#7a5a28;">En este episodio tratamos</p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
         <tr>
-          <td width="38" valign="top" style="padding:10px 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;color:#a8814b;border-bottom:1px solid #ded3c3;">01</td>
+          <td width="38" valign="top" style="padding:10px 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;color:#7a5a28;border-bottom:1px solid #ded3c3;">01</td>
           <td valign="top" style="padding:10px 0 14px 10px;border-bottom:1px solid #ded3c3;">
             <p data-field="step1Title" style="margin:0 0 3px 0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;color:#1e1a16;">Escuchar la tapa antes de barnizar</p>
             <p data-field="step1Desc" style="margin:0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:13.5px;line-height:1.6;color:#6f655a;">Por qué el grosor final de la pícea cambia la respuesta de los armónicos.</p>
           </td>
         </tr>
         <tr>
-          <td width="38" valign="top" style="padding:14px 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;color:#a8814b;border-bottom:1px solid #ded3c3;">02</td>
+          <td width="38" valign="top" style="padding:14px 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;color:#7a5a28;border-bottom:1px solid #ded3c3;">02</td>
           <td valign="top" style="padding:14px 0;border-bottom:1px solid #ded3c3;">
             <p data-field="step2Title" style="margin:0 0 3px 0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;color:#1e1a16;">Preparación de la goma laca</p>
             <p data-field="step2Desc" style="margin:0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:13.5px;line-height:1.6;color:#6f655a;">Proporciones tradicionales con alcohol puro y piedra pómez para tapar el poro.</p>
           </td>
         </tr>
         <tr>
-          <td width="38" valign="top" style="padding:14px 0 4px 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;color:#a8814b;">03</td>
+          <td width="38" valign="top" style="padding:14px 0 4px 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;color:#7a5a28;">03</td>
           <td valign="top" style="padding:14px 0 4px 10px;">
             <p data-field="step3Title" style="margin:0 0 3px 0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:14.5px;font-weight:600;color:#1e1a16;">Cuidados del instrumento</p>
             <p data-field="step3Desc" style="margin:0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:13.5px;line-height:1.6;color:#6f655a;">Humedad ideal y mantenimiento diario de un barniz orgánico vivo.</p>
@@ -149,7 +149,7 @@ export const PODCAST_HTML = `<!DOCTYPE html>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="email-warm" style="background-color:#f1e9db;border-top:1px solid #ded3c3;">
   <tr>
     <td style="padding:30px 32px;">
-      <p data-field="eyebrow" style="margin:0 0 8px 0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:10px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:#a8814b;">Comunidad del taller</p>
+      <p data-field="eyebrow" style="margin:0 0 8px 0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:10px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:#7a5a28;">Comunidad del taller</p>
       <h3 data-field="title" style="margin:0 0 10px 0;font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;font-weight:500;line-height:1.15;color:#1e1a16;">Apoya el proyecto en Ko-fi</h3>
       <p data-field="body" style="margin:0 0 20px 0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:14.5px;line-height:1.65;color:#1e1a16;">Si disfrutas de estas charlas sobre luthería, artesanía y música, puedes ayudarme a seguir grabando nuevos episodios desde el taller.</p>
       <a data-field="link" href="https://ko-fi.com/lacabanadelluthier" target="_blank" rel="noopener" style="display:inline-block;padding:11px 22px;border:1px solid #1e1a16;color:#1e1a16;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;border-radius:2px;">

@@ -198,7 +198,7 @@ export function buildEmail(f, base = siteBase()) {
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:${C.cream};border:1px solid ${C.line};">
       <tr><td align="center" style="background:${C.walnut};padding:26px 20px;">
         <a href="${esc(base)}" style="text-decoration:none;"><img src="${esc(logo)}" width="120" alt="Vael de Ginés" style="display:block;width:120px;height:auto;border:0;"></a>
-        <p style="margin:12px 0 0;font-family:${SANS};font-size:10px;letter-spacing:3px;text-transform:uppercase;color:${C.brass};">Newsletter del taller</p>
+        <p style="margin:12px 0 0;font-family:${SANS};font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#c9a978;">Newsletter del taller</p>
       </td></tr>
       ${imagen ? `<tr><td><img src="${esc(imagen)}" width="600" alt="" style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>` : ''}
       <tr><td class="nl-pad" style="padding:40px 48px 8px;">

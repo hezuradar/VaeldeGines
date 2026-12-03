@@ -22,10 +22,10 @@ ${pageHero({
       <p class="text-muted">Todas las sesiones podrán ser grabadas y, si lo deseas, se te enviará una copia del vídeo para que puedas verlo tantas veces como quieras.</p>
       <p class="text-muted">Hablamos de lo que tú necesites: técnicas de construcción, elección de maderas, herramientas, acabados, organización del taller, precios, clientes o cómo enfocar tu proyecto profesional.</p>
       <ul style="margin-top:26px;display:flex;flex-direction:column;gap:12px">
-        <li style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--brass);width:16px;flex:none">${icons.check}</span><span class="text-muted">Sesión individual de 1 hora por videoconferencia</span></li>
-        <li style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--brass);width:16px;flex:none">${icons.check}</span><span class="text-muted">Grabación de la sesión, si la solicitas</span></li>
-        <li style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--brass);width:16px;flex:none">${icons.check}</span><span class="text-muted">Pack de 10 sesiones con plan de negocio</span></li>
-        <li style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--brass);width:16px;flex:none">${icons.check}</span><span class="text-muted">Atención directa, sin intermediarios</span></li>
+        <li style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--brass-ink);width:16px;flex:none">${icons.check}</span><span class="text-muted">Sesión individual de 1 hora por videoconferencia</span></li>
+        <li style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--brass-ink);width:16px;flex:none">${icons.check}</span><span class="text-muted">Grabación de la sesión, si la solicitas</span></li>
+        <li style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--brass-ink);width:16px;flex:none">${icons.check}</span><span class="text-muted">Pack de 10 sesiones con plan de negocio</span></li>
+        <li style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--brass-ink);width:16px;flex:none">${icons.check}</span><span class="text-muted">Atención directa, sin intermediarios</span></li>
       </ul>
     </div>
     <div class="split__media reveal" data-delay="1">

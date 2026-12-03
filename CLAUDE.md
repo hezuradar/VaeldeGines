@@ -64,6 +64,7 @@ Este documento describe **cómo está construida la web ahora**. Cualquier cambi
 
 - Estilo **editorial de atelier**: papel crema, nogal oscuro, latón dorado, serif (`Cormorant Garamond`) para titulares y sans (`Jost`) para texto.
 - Usar siempre los tokens de `:root` (`--paper`, `--ink`, `--brass`, `--serif`, `--sans`, `--container`, `--section`, `--ease`, …). Evitar colores/valores sueltos si existe token.
+- **Contraste**: `--brass` (#a8814b) es solo para decoración (bordes, trazos, puntos, gráficas). Para texto sobre papel/crema usar `--brass-ink` (#7a5a28); sobre fondos oscuros (nogal), `--brass-light` (#c9a978). Los fondos latón con texto llevan `--brass-ink` + crema. Mantener texto normal ≥4.5:1 y grande ≥3:1.
 - Reutilizar componentes y clases existentes: `.container`, `.section` (+ `--tight`, `--cream`, `--warm`, `--dark`, `--line`), `.eyebrow`, `.h2`, `.lead`, `.btn`, `.link-arrow`, `.reveal`, `.section-head`, `.card`s.
 - Nuevas secciones: ponerlas en `_tools/pages/*.js`, con `reveal` en los bloques y `data-delay` para escalonar.
 - La portada usa `.hero.hero--overlay`: foto de guitarras desenfocada de fondo, texto encima y degradado crema. **No hay etiqueta «Nº 01 Paloma» en el hero**.
