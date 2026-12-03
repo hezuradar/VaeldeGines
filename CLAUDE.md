@@ -52,6 +52,11 @@ Este documento describe **cómo está construida la web ahora**. Cualquier cambi
   - Instalación del script (una vez): script.google.com con la cuenta del taller → nuevo proyecto → pegar `Code.gs` y `appsscript.json` (mostrar el manifiesto en Configuración) → Implementar → Aplicación web, «Ejecutar como: yo», «Acceso: cualquier usuario» → autorizar → copiar la URL `/exec` en `MAILER_URL` de `admin/nl-mailer.js` y publicar. Si se cambia `Code.gs`: Gestionar implementaciones → Editar → Versión nueva (conserva la URL).
   - Ya NO se usa GitHub Actions ni Resend para la newsletter (el workflow `newsletter.yml` se retiró el 30/11/2026).
   - Imágenes del correo en `assets/email/` (PNG/JPG, fuera del optimizador: Outlook no lee WebP). Las rutas relativas del correo se convierten en absolutas con la dirección desde la que se abre el panel.
+- **Estadísticas de tráfico** (sección «Estadísticas» del panel, 03/12/2026):
+  - Medición propia, agregada y sin cookies: `assets/js/analytics.js` (inyectado por `layout.js` en todas las páginas) suma 1 en Firestore con la API REST (`documents:commit` + `increment`) al contador del día y la página. Usa la dirección canónica para que la misma página cuente igual desde el dominio propio o desde `hezuradar.github.io/VaeldeGines`. No se ejecuta en `admin`, `localhost`, `127.0.0.1` ni con `Do Not Track`.
+  - Documento `analyticsVisitas/{AAAA-MM-DD}__{pagina}` con un único campo `visitas`. Las reglas permiten a cualquiera **crear con 1** y **sumar exactamente 1**, y solo a los administradores leer o borrar. Los datos empiezan a acumularse el día en que se publica la versión; no hay histórico anterior.
+  - Panel: `admin/estadisticas.js` lee la colección (solo administradores), cruza las claves con `admin/paginas.json` para poner títulos y agrupa por periodo (7/30/90 días), tipo (página, ficha, blog) y búsqueda. Muestra KPIs, gráfica diaria en SVG, páginas y fichas más vistas y una tabla de detalle. Estilos en `admin/admin.css` (`.st-*`).
+  - La configuración pública la genera el build en `assets/js/analytics-config.js` (`projectId` y `apiKey`, que no son secretos). Privacidad y cookies actualizadas en `_tools/pages/legal.js`.
 - En la publicación se añaden `?v=<hash>` a los módulos del panel para evitar mezclas de caché.
 - No cambiar las reglas de Firestore sin publicarlas también en la consola de Firebase.
 
@@ -89,6 +94,7 @@ Este documento describe **cómo está construida la web ahora**. Cualquier cambi
 ## 8. JavaScript
 
 - Un único `assets/js/main.js` (IIFE, `'use strict'`), helpers `$`/`$$`, `prefersReduced`, `IntersectionObserver`, listeners `passive`. Sin frameworks.
+- `assets/js/analytics.js` es independiente de `main.js`: IIFE mínima que solo cuenta la visita (sin cookies ni datos personales) y nunca debe bloquear ni alterar la página. Su configuración pública se genera en `assets/js/analytics-config.js`.
 - Funciones existentes: menú móvil, barra de progreso, `reveal`, gráficas circulares de impacto, testimonios, tabs, galería, filtros de tienda/blog, ordenación, formularios, limpieza de `vdg-view`, prellenado de contacto, año, subnav activo, newsletter.
 - Mantener degradación graceful: contenido visible sin JS (`noscript` para `.reveal`), valores finales en las gráficas si no hay JS, y comprobación de features.
 

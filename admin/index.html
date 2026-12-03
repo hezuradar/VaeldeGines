@@ -23,6 +23,7 @@
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="opiniones">Opiniones</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="blog">Blog</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="newsletter">Newsletter</button>
+      <button type="button" class="adm-btn adm-btn--ghost-light" data-section="estadisticas">Estadísticas</button>
     </nav>
     <div class="adm-session" id="session" hidden>
       <span id="sessionEmail"></span>
@@ -355,6 +356,75 @@
         </div>
         <div class="adm-empty adm-card" id="nlHistoryEmpty" hidden><p>Todavía no se ha enviado ninguna newsletter.</p></div>
         <div class="nl-history" id="nlHistory"></div>
+      </div>
+    </section>
+
+    <!-- Estadísticas de tráfico -->
+    <section id="estadisticas" hidden>
+      <div class="adm-toolbar">
+        <div>
+          <p class="adm-eyebrow">Tráfico de la web</p>
+          <h1>Estadísticas <em>del taller</em></h1>
+          <p class="adm-muted">Visitas reales a cada página y ficha, medidas desde la propia web.</p>
+        </div>
+        <div class="adm-toolbar__actions">
+          <div class="adm-chips st-days" role="group" aria-label="Periodo de las estadísticas">
+            <button type="button" class="adm-chip" data-st-days="7">7 días</button>
+            <button type="button" class="adm-chip is-active" data-st-days="30">30 días</button>
+            <button type="button" class="adm-chip" data-st-days="90">90 días</button>
+          </div>
+          <button type="button" class="adm-btn adm-btn--ghost" id="stRefresh">Actualizar</button>
+        </div>
+      </div>
+
+      <p class="st-note">Medición propia, agregada y sin cookies: solo se guarda el número de visitas por página y día. No se guardan direcciones IP ni datos personales. <strong>Los datos empiezan el día en que se publica esta versión.</strong></p>
+
+      <p class="adm-status" id="stStatus" role="status" aria-live="polite"></p>
+
+      <dl class="st-kpis" id="stKpis" aria-label="Resumen de visitas"></dl>
+
+      <div class="adm-card st-chart-card">
+        <div class="st-chart-head">
+          <div>
+            <h2>Visitas por día</h2>
+            <p class="adm-muted" id="stChartBest"></p>
+          </div>
+          <span class="st-chart-total" id="stChartTotal"></span>
+        </div>
+        <div class="st-chart" id="stChart"></div>
+      </div>
+
+      <div class="st-two">
+        <section class="adm-card st-top">
+          <h2>Páginas más vistas</h2>
+          <p class="adm-muted">Inicio, tienda, contacto, blog…</p>
+          <div id="stTopPages"></div>
+        </section>
+        <section class="adm-card st-top">
+          <h2>Fichas más vistas</h2>
+          <p class="adm-muted">Guitarras, instrumentos y productos del catálogo.</p>
+          <div id="stTopFichas"></div>
+        </section>
+      </div>
+
+      <div class="adm-card st-table-card">
+        <div class="st-table-head">
+          <div>
+            <h2>Detalle por página</h2>
+            <p class="adm-muted"><span id="stTableCount">0 páginas</span> en el periodo seleccionado</p>
+          </div>
+          <div class="adm-toolbar__actions">
+            <input type="search" id="stSearch" placeholder="Buscar página…" aria-label="Buscar página">
+          </div>
+        </div>
+        <div class="adm-chips" role="group" aria-label="Filtrar por tipo de página">
+          <button type="button" class="adm-chip is-active" data-st-filter="all">Todo</button>
+          <button type="button" class="adm-chip" data-st-filter="pagina">Páginas</button>
+          <button type="button" class="adm-chip" data-st-filter="ficha">Fichas</button>
+          <button type="button" class="adm-chip" data-st-filter="blog">Blog</button>
+        </div>
+        <div class="st-table-wrap" id="stTableWrap"></div>
+        <p class="st-empty" id="stEmpty" hidden></p>
       </div>
     </section>
   </main>

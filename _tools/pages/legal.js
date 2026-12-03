@@ -48,6 +48,8 @@ module.exports = `
         <p>Ginés Martínez · Vael de Ginés, con domicilio profesional en Los Alcázares (Murcia) y correo de contacto ${SITE.email}.</p>
         <h3>Datos que se recogen</h3>
         <p>A través del formulario de contacto se pueden recoger los siguientes datos: nombre, correo electrónico, teléfono (opcional), motivo de la consulta y el contenido del mensaje. No se solicitan datos especialmente protegidos.</p>
+        <h3>Medición de visitas</h3>
+        <p>Para saber qué páginas resultan útiles, la web cuenta de forma agregada las visitas de cada página y día. Este recuento no usa cookies ni identificadores personales, no guarda direcciones IP ni permite identificar a quien navega: solo suma un número anónimo por página.</p>
         <h3>Finalidad y base jurídica</h3>
         <p>Los datos se utilizan exclusivamente para responder a la consulta, preparar un presupuesto o gestionar la relación derivada del encargo. La base jurídica es el consentimiento del interesado y, en su caso, la ejecución de un contrato.</p>
         <h3>Conservación</h3>
@@ -62,7 +64,7 @@ module.exports = `
 
       <section class="legal-section" id="cookies">
         <h2>Política de cookies</h2>
-        <p>Este sitio utiliza únicamente cookies y almacenamiento técnico necesario para su funcionamiento. No se utilizan cookies publicitarias ni de perfilado sin consentimiento.</p>
+        <p>Este sitio utiliza únicamente cookies y almacenamiento técnico necesario para su funcionamiento. No se utilizan cookies publicitarias ni de perfilado sin consentimiento. El recuento de visitas es anónimo y agregado, sin cookies (ver «Medición de visitas» en la política de privacidad).</p>
         <h3>Qué son las cookies</h3>
         <p>Son pequeños archivos que se almacenan en tu dispositivo al visitar una web y que permiten recordar información sobre la navegación.</p>
         <h3>Cookies utilizadas</h3>

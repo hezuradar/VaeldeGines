@@ -186,6 +186,7 @@ const write = (file, content) => fs.writeFileSync(path.join(root, file), content
 function writeAdminFiles() {
   const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'firebase-config.json'), 'utf8'));
   write('admin/firebase-config.js', `// Generado por _tools/build.js. Configuración pública (no es secreta).\nexport const firebaseConfig = ${JSON.stringify(config, null, 2)};\n`);
+  write('assets/js/analytics-config.js', `// Generado por _tools/build.js. Configuración pública para medir las visitas (no es secreta).\nwindow.VAEL_ANALYTICS = ${JSON.stringify({ projectId: config.projectId, apiKey: config.apiKey }, null, 2)};\n`);
   fs.rmSync(path.join(root, 'admin', 'catalogo-inicial.json'), { force: true });
   write('admin/paginas.json', `${JSON.stringify(linkTargets(), null, 1)}
 `);
