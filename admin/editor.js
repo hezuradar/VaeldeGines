@@ -103,12 +103,14 @@ function specRow(nombre = '', valor = '') {
 }
 $('addSpec').addEventListener('click', () => $('specs').append(specRow()));
 
-/* ---------- Colección de autor (solo guitarras) ---------- */
+/* ---------- Campos propios de guitarra: colección de autor y vídeo de la ficha ---------- */
 
-function toggleAutor() {
-  $('autorFields').hidden = field('cat').value !== 'guitarras';
+function toggleGuitarFields() {
+  const guitarra = field('cat').value === 'guitarras';
+  $('autorFields').hidden = !guitarra;
+  $('videoFields').hidden = !guitarra;
 }
-field('cat').addEventListener('change', toggleAutor);
+field('cat').addEventListener('change', toggleGuitarFields);
 
 /* ---------- Abrir, leer y guardar ---------- */
 
@@ -138,7 +140,7 @@ export function openEditor(item) {
   field('video').value = data.video || '';
   field('video-title').value = data.videoTitle || '';
   $('specs').replaceChildren(...(data.specs || []).map((s) => specRow(s.nombre, s.valor)));
-  toggleAutor();
+  toggleGuitarFields();
   $('delete').hidden = !item;
   $('editorError').textContent = '';
   renderPhotos();

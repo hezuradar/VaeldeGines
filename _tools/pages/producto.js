@@ -169,9 +169,9 @@ module.exports = function productPage(p) {
   <div class="container">
     <div class="section-head section-head--center">
       <div class="section-head__body">
-        <p class="eyebrow eyebrow--center">La guitarra en movimiento</p>
+        <p class="eyebrow eyebrow--center">El instrumento en movimiento</p>
         <h2 class="h2">Su sonido, <em>en primera persona.</em></h2>
-        <p class="text-muted mx-auto measure">${p.videoTitle || 'Así suena esta guitarra construida en el taller.'}</p>
+        <p class="text-muted mx-auto measure">${p.videoTitle || 'Así suena este instrumento construido en el taller.'}</p>
       </div>
     </div>
     <figure class="post-video">
