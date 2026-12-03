@@ -914,8 +914,8 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   gap: 16px;
   margin-top: 34px;
 }
-.testimonial-nav button {
-  width: 44px; height: 44px;
+.testimonial-nav > button {
+  width: 48px; height: 48px;
   border: 1px solid var(--line);
   border-radius: 50%;
   display: inline-flex;
@@ -923,17 +923,30 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   justify-content: center;
   transition: background var(--fast), color var(--fast), border-color var(--fast);
 }
-.testimonial-nav button:hover { background: var(--ink); border-color: var(--ink); color: var(--cream); }
-.testimonial-nav svg { width: 15px; height: 15px; }
-.testimonial-dots { display: flex; gap: 7px; }
+.testimonial-nav > button:hover { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.testimonial-nav svg { width: 16px; height: 16px; }
+/* Cada punto tiene un área táctil de 24x24 (mínimo WCAG 2.2) y el punto visible va centrado. */
+.testimonial-dots { display: flex; gap: 0; }
 .testimonial-dots button {
+  width: 24px; height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.testimonial-dots button::before {
+  content: "";
   width: 6px; height: 6px;
   border-radius: 50%;
-  background: var(--line);
-  border: 0;
+  background: var(--muted);
   transition: background var(--fast), width var(--fast);
 }
-.testimonial-dots button.is-active { background: var(--brass); width: 22px; border-radius: 4px; }
+.testimonial-dots button:hover::before,
+.testimonial-dots button:focus-visible::before { background: var(--brass-ink); }
+.testimonial-dots button.is-active::before { background: var(--brass-ink); width: 20px; border-radius: 4px; }
 
 /* ---------- 17. Journal / blog cards ---------- */
 .post-grid {
@@ -2243,6 +2256,13 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
   .instrument-row { grid-template-columns: 1fr auto; }
   .instrument-row__icon { display: none; }
+}
+
+@media (max-width: 460px) {
+  .testimonial-nav { flex-wrap: wrap; row-gap: 4px; }
+  .testimonial-nav > button { order: 1; }
+  .testimonial-nav > button[data-testimonial="next"] { order: 2; }
+  .testimonial-dots { order: 3; flex: 0 0 100%; flex-wrap: wrap; justify-content: center; }
 }
 
 /* ---------- 25. Móvil: navegación inferior, hero y catálogo ---------- */

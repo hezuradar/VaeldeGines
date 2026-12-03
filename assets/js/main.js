@@ -163,7 +163,10 @@
         const dot = document.createElement('button');
         dot.type = 'button';
         dot.setAttribute('aria-label', `Testimonio ${i + 1}`);
-        if (i === 0) dot.classList.add('is-active');
+        if (i === 0) {
+          dot.classList.add('is-active');
+          dot.setAttribute('aria-current', 'true');
+        }
         dot.addEventListener('click', () => go(i));
         dotsWrap.appendChild(dot);
       });
@@ -172,7 +175,12 @@
     function go(i) {
       index = (i + slides.length) % slides.length;
       slides.forEach((slide, j) => slide.classList.toggle('is-active', j === index));
-      $$('.testimonial-dots button').forEach((d, j) => d.classList.toggle('is-active', j === index));
+      $$('.testimonial-dots button').forEach((d, j) => {
+        const on = j === index;
+        d.classList.toggle('is-active', on);
+        if (on) d.setAttribute('aria-current', 'true');
+        else d.removeAttribute('aria-current');
+      });
       restart();
     }
     function restart() {

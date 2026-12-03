@@ -222,7 +222,7 @@ ${nGuitarras === 0 ? '' : `<section class="section section--cream" id="coleccion
     ${testimonios.length > 1 ? `
     <div class="testimonial-nav">
       <button type="button" data-testimonial="prev" aria-label="Opinión anterior">${icons.arrowLeft}</button>
-      <div class="testimonial-dots" aria-label="Elegir opinión"></div>
+      <div class="testimonial-dots" role="group" aria-label="Elegir opinión"></div>
       <button type="button" data-testimonial="next" aria-label="Opinión siguiente">${icons.arrow}</button>
     </div>` : ''}
   </div>
