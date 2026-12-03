@@ -130,10 +130,10 @@
     "valor": "A consultar"
    }
   ],
-  "image": "assets/img/instrumentos/guitarro-valenciano-mx6kow1l-1.webp",
+  "image": "assets/img/instrumentos/guitarro-valenciano-mx6kow1l-5.webp",
   "gallery": [
-   "assets/img/instrumentos/guitarro-valenciano-mx6kow1l-5.webp",
    "assets/img/instrumentos/guitarro-valenciano-mx6kow1l-1.webp",
+   "assets/img/instrumentos/guitarro-valenciano-mx6kow1l-5.webp",
    "assets/img/instrumentos/guitarro-valenciano-mx6kow1l-2.webp",
    "assets/img/instrumentos/guitarro-valenciano-mx6kow1l-3.webp",
    "assets/img/instrumentos/guitarro-valenciano-mx6kow1l-4.webp"
@@ -142,7 +142,7 @@
   "videoTitle": "",
   "order": 2,
   "published": true,
-  "updated": "2026-12-03T05:55:12.206Z"
+  "updated": "2026-12-03T06:03:49.390Z"
  },
  {
   "slug": "guitarro-tenor",
