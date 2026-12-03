@@ -62,7 +62,17 @@ function photoItem(ref, index) {
   button('→', 'Mover a la derecha', () => moveTo(index, index + 1), index === gallery.length - 1);
   button('×', 'Quitar foto', () => { gallery = gallery.filter((_, i) => i !== index); renderPhotos(); });
   const badge = index === 0 ? [el('span', { className: 'adm-photo__main', textContent: 'Principal' })] : [];
-  return el('li', { className: 'adm-photo' }, [img, ...badge, actions]);
+  const cabecera = el('button', { type: 'button', className: 'adm-btn adm-btn--sm', textContent: 'Cabecera', title: 'Usar esta foto como cabecera', ariaLabel: 'Usar esta foto como cabecera' });
+  cabecera.addEventListener('click', () => {
+    heroRef = ref;
+    const i = gallery.indexOf(ref);
+    if (i > 0) {
+      const [item] = gallery.splice(i, 1);
+      gallery.unshift(item);
+      renderPhotos();
+    }
+  });
+  return el('li', { className: 'adm-photo' }, [img, ...badge, actions, cabecera]);
 }
 
 function renderPhotos() {
