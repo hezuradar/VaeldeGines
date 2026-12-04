@@ -107,19 +107,19 @@
   "name": "Freya",
   "cat": "guitarras",
   "label": "Guitarras de autor",
-  "price": 6200,
-  "priceLabel": "Desde 6.200 €",
-  "desc": "Pícea de Sitka · Cocobolo. Graves majestuosos y nitidez lírica.",
+  "price": 0,
+  "priceLabel": "Desde 0 €",
+  "mostrarPrecio": false,
+  "desc": "Pícea de Sitka ·Pao Ferro. Graves majestuosos y nitidez lírica.",
   "subtitle": "Fuerza y belleza de las tempestades del norte.",
-  "image": "assets/img/guitar-freya.jpg",
   "specs": [
    {
     "nombre": "Tapa armónica",
-    "valor": "Pícea de Sitka"
+    "valor": "Abeto sitka"
    },
    {
     "nombre": "Aros y fondo",
-    "valor": "Cocobolo"
+    "valor": "Pao Ferro"
    },
    {
     "nombre": "Diapasón",
@@ -134,15 +134,28 @@
     "valor": "Goma laca"
    }
   ],
-  "gallery": [
-   "assets/img/guitar-freya.jpg"
-  ],
   "disponibilidad": "encargo",
   "orden": 2,
   "publicado": true,
-  "actualizado": "2026-11-28T10:08:14.428Z",
+  "novedad": false,
   "lema": "Templanza y tempestad",
-  "resumen": "Fuerza y belleza nórdica. Graves majestuosos y nitidez lírica, con pícea de Sitka y cocobolo de vetas espectaculares."
+  "resumen": "Fuerza y belleza nórdica. Graves majestuosos y nitidez lírica, con abeto Sitka y Pao Ferro de vetas espectaculares.",
+  "portada": true,
+  "video": "",
+  "videoTitle": "",
+  "image": "assets/img/guitar-freya.jpg",
+  "gallery": [
+   "assets/img/guitar-freya.jpg",
+   "assets/img/catalogo/freya-mx9eh83y-2.webp",
+   "assets/img/catalogo/freya-mx9eh83y-3.webp",
+   "assets/img/catalogo/freya-mx9eh83y-4.webp",
+   "assets/img/catalogo/freya-mx9eh83y-5.webp",
+   "assets/img/catalogo/freya-mx9eh83y-6.webp",
+   "assets/img/catalogo/freya-mx9eh83y-7.webp",
+   "assets/img/catalogo/freya-mx9eh83y-8.webp",
+   "assets/img/catalogo/freya-mx9eh83y-9.webp"
+  ],
+  "actualizado": "2026-12-04T19:52:34.402Z"
  },
  {
   "slug": "camino",
