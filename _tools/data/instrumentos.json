@@ -153,7 +153,7 @@
   "intro": "Pensado para formar parte de conjuntos y repertorios de música popular, con una identidad propia dentro de la familia y una construcción cuidada hasta el último detalle.",
   "body": "El guitarro tenor ocupa un lugar propio dentro de la familia. Su presencia en conjuntos y rondas exige un instrumento que se escuche con claridad, que responda con comodidad y que no pierda el color de la tradición.\n\nLa configuración, las maderas y los acabados se definen a partir del uso que vayas a darle. Revisamos juntos el repertorio, la afinación y la forma de tocar para que el resultado sea un instrumento equilibrado y cómodo desde el primer día.",
   "imageCaption": "Guitarro tenor · Construcción artesanal",
-  "icon": "lute",
+  "icon": "instrument",
   "features": [
    "Pensado para conjuntos y música popular",
    "Construcción artesanal pieza a pieza",
@@ -186,12 +186,13 @@
   "gallery": [
    "assets/img/productos/guitarro-tenor-1.jpg",
    "assets/img/productos/guitarro-tenor-2.jpg",
-   "assets/img/guitarro-detail.jpg"
+   "assets/img/instrumentos/guitarro-tenor-mxascy8s-3.webp"
   ],
   "video": "",
   "videoTitle": "",
   "order": 3,
-  "published": true
+  "published": true,
+  "updated": "2026-12-05T19:08:44.280Z"
  },
  {
   "slug": "laud",
