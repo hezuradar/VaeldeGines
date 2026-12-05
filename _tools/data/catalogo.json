@@ -164,17 +164,17 @@
   "label": "Guitarras de autor",
   "price": 3500,
   "priceLabel": "Desde 3.500 €",
-  "desc": "Abeto de los Alpes · barniz a la goma laca. Equilibrio y timbre orgánico.",
-  "subtitle": "La compañera de viaje de los espíritus errantes.",
-  "image": "assets/img/guitar-camino.jpg",
+  "mostrarPrecio": false,
+  "desc": "Cedro canadiense · Macacauba y olivo .  Equilibrio y timbre.",
+  "subtitle": "La compañera de viaje de la espiritualidad.",
   "specs": [
    {
     "nombre": "Tapa armónica",
-    "valor": "Abeto de los Alpes"
+    "valor": "Cedro Canadiense"
    },
    {
     "nombre": "Aros y fondo",
-    "valor": "Palosanto"
+    "valor": "Macacauba con tira de olivo"
    },
    {
     "nombre": "Diapasón",
@@ -189,15 +189,25 @@
     "valor": "Goma laca a muñequilla"
    }
   ],
-  "gallery": [
-   "assets/img/guitar-camino.jpg",
-   "assets/img/productos/camino-1.jpg"
-  ],
   "disponibilidad": "encargo",
   "orden": 3,
   "publicado": true,
-  "lema": "Vínculo infinito",
-  "resumen": "La compañera de viaje de los espíritus errantes. Equilibrio, nobleza y un timbre orgánico que madura con cada pulsación."
+  "novedad": false,
+  "lema": "El pan y el vino",
+  "resumen": "La compañera de viaje hacia la espiritualidad con el pan y el vino. Cedro canadiense y macacauba",
+  "portada": true,
+  "video": "",
+  "videoTitle": "",
+  "image": "assets/img/guitar-camino.jpg",
+  "gallery": [
+   "assets/img/guitar-camino.jpg",
+   "assets/img/catalogo/camino-mxarux24-2.webp",
+   "assets/img/catalogo/camino-mxarux24-3.webp",
+   "assets/img/catalogo/camino-mxarux24-4.webp",
+   "assets/img/catalogo/camino-mxarux24-5.webp",
+   "assets/img/catalogo/camino-mxarux24-6.webp"
+  ],
+  "actualizado": "2026-12-05T18:54:49.524Z"
  },
  {
   "slug": "jaguar",
