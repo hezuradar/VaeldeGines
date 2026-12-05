@@ -5,7 +5,7 @@
   "subtitle": "Una seña de identidad de la música tradicional de Murcia.",
   "intro": "Un instrumento de cuerda pulsada con una personalidad sonora inconfundible, ligado a la música tradicional de Murcia. Lo construyo artesanalmente, atendiendo a su tipología y a las necesidades de cada músico.",
   "body": "Su construcción requiere conocer la tipología, elegir maderas adecuadas y trabajar con paciencia cada una de sus partes. El resultado es un instrumento con carácter, cómodo de tocar y fiel a la tradición para la que fue creado.\n\nCada guitarro se plantea como un proyecto conjunto: conversamos sobre el repertorio, la configuración y el uso que le vas a dar antes de seleccionar materiales y definir acabados. Así, la pieza mantiene su identidad tradicional sin renunciar a los ajustes que necesita quien la va a tocar.",
-  "imageCaption": "Guitarro murciano tenor · Construcción artesanal",
+  "imageCaption": "Guitarro murciano  · Construcción artesanal",
   "icon": "instrument",
   "features": [
    "Construcción artesanal pieza a pieza",
@@ -35,17 +35,19 @@
     "valor": "Según planificación del taller"
    }
   ],
-  "image": "assets/img/folk-guitarro.jpg",
+  "image": "assets/img/instrumentos/guitarro-murciano-mxasb1jd-1.webp",
   "gallery": [
-   "assets/img/folk-guitarro.jpg",
-   "assets/img/guitarro-detail.jpg",
-   "assets/img/productos/guitarro-murciano-1.jpg",
-   "assets/img/productos/guitarro-murciano-2.jpg"
+   "assets/img/instrumentos/guitarro-murciano-mxasb1jd-1.webp",
+   "assets/img/instrumentos/guitarro-murciano-mxasb1jd-2.webp",
+   "assets/img/instrumentos/guitarro-murciano-mxasb1jd-3.webp",
+   "assets/img/instrumentos/guitarro-murciano-mxasb1jd-4.webp",
+   "assets/img/instrumentos/guitarro-murciano-mxasb1jd-5.webp"
   ],
   "video": "",
   "videoTitle": "",
   "order": 0,
-  "published": true
+  "published": true,
+  "updated": "2026-12-05T19:07:21.769Z"
  },
  {
   "slug": "guitarro-de-ocho-cuerdas",
