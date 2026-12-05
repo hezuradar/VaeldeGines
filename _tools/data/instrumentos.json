@@ -324,15 +324,20 @@
     "valor": "A consultar"
    }
   ],
-  "image": "assets/img/workshop-3.jpg",
+  "image": "assets/img/instrumentos/guitarra-mayor-mxasgg3s-1.webp",
   "gallery": [
-   "assets/img/workshop-3.jpg",
-   "assets/img/folk-player.jpg",
-   "assets/img/workshop-2.jpg"
+   "assets/img/instrumentos/guitarra-mayor-mxasgg3s-1.webp",
+   "assets/img/instrumentos/guitarra-mayor-mxasgg3s-2.webp",
+   "assets/img/instrumentos/guitarra-mayor-mxasgg3s-3.webp",
+   "assets/img/instrumentos/guitarra-mayor-mxasgg3s-4.webp",
+   "assets/img/instrumentos/guitarra-mayor-mxasgg3s-5.webp",
+   "assets/img/instrumentos/guitarra-mayor-mxasgg3s-6.webp",
+   "assets/img/instrumentos/guitarra-mayor-mxasgg3s-7.webp"
   ],
   "video": "",
   "videoTitle": "",
   "order": 6,
-  "published": true
+  "published": true,
+  "updated": "2026-12-05T19:11:37.061Z"
  }
 ]
