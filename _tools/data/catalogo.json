@@ -376,48 +376,6 @@
   "publicado": true
  },
  {
-  "slug": "madera-bubinga",
-  "name": "Lámina de Bubinga",
-  "cat": "maderas",
-  "label": "Maderas",
-  "price": 180,
-  "priceLabel": "Desde 180 €",
-  "desc": "Pommele figurada · estacionada en el taller. Pieza seleccionada para luthería.",
-  "subtitle": "Fuerza, belleza y alma africana en cada veta.",
-  "image": "assets/img/wood-bubinga.jpg",
-  "specs": [
-   {
-    "nombre": "Madera",
-    "valor": "Bubinga"
-   },
-   {
-    "nombre": "Figura",
-    "valor": "Pommele figurada"
-   },
-   {
-    "nombre": "Estado",
-    "valor": "Estacionada en taller"
-   },
-   {
-    "nombre": "Uso",
-    "valor": "Fondos, aros y diapasones"
-   },
-   {
-    "nombre": "Disponibilidad",
-    "valor": "Unidades limitadas"
-   }
-  ],
-  "gallery": [
-   "assets/img/wood-bubinga.jpg",
-   "assets/img/productos/madera-bubinga-1.jpg",
-   "assets/img/productos/madera-bubinga-2.jpeg"
-  ],
-  "disponibilidad": "inmediata",
-  "orden": 8,
-  "publicado": false,
-  "actualizado": "2026-11-29T13:27:32.682Z"
- },
- {
   "slug": "libro-guitarra-lutheria",
   "name": "La guitarra en la luthería",
   "cat": "formacion",
