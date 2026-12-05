@@ -60,7 +60,7 @@
   "price": 6200,
   "priceLabel": "Desde 6.200 €",
   "mostrarPrecio": true,
-  "desc": "Cedro canadiense · Koa hawaiana · pan de oro. Proyección armónica colosal.",
+  "desc": "Cedro canadiense · Malaysian blackwood · Ópalo y vidrio",
   "subtitle": "Una oda a las profundidades del océano.",
   "specs": [
    {
@@ -69,11 +69,11 @@
    },
    {
     "nombre": "Aros y fondo",
-    "valor": "Koa hawaiana"
+    "valor": "malaysian blackwood"
    },
    {
     "nombre": "Detalles",
-    "valor": "Incrustaciones en pan de oro"
+    "valor": "Incrustaciones en ópalo y  vidrio molido"
    },
    {
     "nombre": "Escala",
@@ -81,7 +81,7 @@
    },
    {
     "nombre": "Acabado",
-    "valor": "Goma laca"
+    "valor": "Aceite ultra hidrofóbico"
    }
   ],
   "disponibilidad": "encargo",
@@ -89,7 +89,7 @@
   "publicado": true,
   "novedad": false,
   "lema": "Maestría orgánica",
-  "resumen": "Una oda a las profundidades del océano. Proyección armónica colosal, cedro canadiense, koa hawaiana",
+  "resumen": "Una oda a las profundidades del océano. Proyección armónica colosal, cedro canadiense y malaysian blackwood .",
   "portada": true,
   "video": "https://youtu.be/QBn2YfYbWxE",
   "videoTitle": "",
@@ -100,7 +100,7 @@
    "assets/img/catalogo/golden-whale-mx81hr8g-3.webp",
    "assets/img/catalogo/golden-whale-mx81hr8g-4.webp"
   ],
-  "actualizado": "2026-12-03T21:41:18.129Z"
+  "actualizado": "2026-12-05T18:48:37.350Z"
  },
  {
   "slug": "freya",
