@@ -465,9 +465,9 @@
   "label": "Mentoría",
   "price": 45,
   "priceLabel": "45 € / sesión",
+  "mostrarPrecio": true,
   "desc": "Una hora de consultoría con el luthier. Pack de 10 sesiones: 400 €.",
   "subtitle": "Aprende el oficio con quien lo vive.",
-  "image": "assets/img/mentoria.png",
   "specs": [
    {
     "nombre": "Duración",
@@ -490,11 +490,14 @@
     "valor": "Por correo"
    }
   ],
+  "disponibilidad": "encargo",
+  "orden": 10,
+  "publicado": true,
+  "novedad": false,
+  "image": "assets/img/mentoria.png",
   "gallery": [
    "assets/img/mentoria.png"
   ],
-  "disponibilidad": "encargo",
-  "orden": 10,
-  "publicado": true
+  "actualizado": "2026-12-05T18:59:55.658Z"
  }
 ]
