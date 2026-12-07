@@ -151,8 +151,8 @@
   "slug": "laud",
   "name": "Laúd",
   "subtitle": "El pulso de la música tradicional.",
-  "intro": "Un instrumento fundamental en numerosas formaciones de música tradicional, construido de forma artesanal y con un cuidado especial por el sonido y el acabado.",
-  "body": "El laúd aporta pulso, melodía y color a muchas formaciones tradicionales. Su construcción exige atender a la vez a la respuesta del instrumento y a la comodidad de quien lo toca durante horas.\n\nTrabajo cada pieza desde la selección de maderas hasta el ajuste final, revisando contigo el tiro, la afinación y las características que necesita el repertorio. El resultado busca ser un instrumento con presencia, sensible al toque y fiel a su carácter tradicional.",
+  "intro": "Un instrumento de cuerda pulsada con una sonoridad brillante, rica y llena de matices. Construido artesanalmente, combina la tradición del laúd español con una cuidada interpretación de la construcción y el diseño.",
+  "body": "El laúd español es uno de los instrumentos fundamentales de la música de pulso y púa. Profundamente ligado a la tradición musical española, ha encontrado su lugar en rondallas, agrupaciones de cuerda y formaciones de música popular, donde desempeña un papel esencial tanto melódico como armónico.\n\nSe caracteriza por su sonido brillante, definido y con una gran capacidad de proyección. Su registro, más grave que el de la bandurria, aporta profundidad y riqueza al conjunto instrumental, permitiendo desarrollar líneas melódicas con cuerpo y personalidad.\n\nSu construcción presenta una silueta característica, con una caja de resonancia de forma abombada, un mástil y un conjunto de órdenes de cuerdas dobles que definen su particular respuesta sonora.\n\nLa construcción de mis laúdes parte de la tipología tradicional del instrumento y de mi propia manera de entender la luthería. A través del conocimiento de las técnicas constructivas y del estudio de sus características, desarrollo instrumentos en los que busco equilibrar la tradición, la funcionalidad y la personalidad estética.\n\nCada elemento tiene su importancia: desde las proporciones de la caja y la geometría del mástil hasta la selección de las maderas y el trabajo de la tapa armónica. Son decisiones que influyen directamente en la respuesta acústica, la comodidad y el carácter final del instrumento.\n\nMi objetivo no es limitarme a reproducir una forma tradicional, sino comprender sus fundamentos y aplicarlos con criterio en una construcción cuidada y personal.\n\nCada laúd se construye individualmente en mi taller, prestando especial atención a los materiales, las proporciones y los detalles que determinan su comportamiento acústico.\n\nLa selección de las maderas, el trabajo de la caja de resonancia, la elaboración de la tapa armónica y el ajuste de cada elemento forman parte de un proceso en el que intervienen tanto la experiencia artesanal como el conocimiento de la acústica del instrumento.\n\nBusco conseguir un laúd equilibrado, con una respuesta clara, buena proyección y una sonoridad rica en matices, sin perder de vista la comodidad y las necesidades del músico.\n\nLos instrumentos tradicionales son mucho más que herramientas musicales: representan una parte de nuestra historia y de nuestra identidad cultural. El laúd ha acompañado durante generaciones a músicos y agrupaciones que han mantenido viva la tradición de la música de pulso y púa.\n\nDesde Vael de Ginés, entiendo su construcción como una forma de contribuir a la continuidad de ese legado. Un trabajo que une el respeto por la tradición, el conocimiento del oficio y la inquietud por seguir desarrollando instrumentos con personalidad propia.",
   "imageCaption": "El taller, donde nace cada instrumento",
   "icon": "lute",
   "features": [
@@ -183,16 +183,21 @@
     "valor": "A consultar"
    }
   ],
-  "image": "assets/img/workshop-2.jpg",
+  "image": "assets/img/instrumentos/laud-mxdvnnx8-1.webp",
   "gallery": [
-   "assets/img/workshop-2.jpg",
-   "assets/img/workshop-1.jpg",
-   "assets/img/craft-hands.jpg"
+   "assets/img/instrumentos/laud-mxdvnnx8-1.webp",
+   "assets/img/instrumentos/laud-mxdvnnx8-2.webp",
+   "assets/img/instrumentos/laud-mxdvnnx8-3.webp",
+   "assets/img/instrumentos/laud-mxdvnnx8-4.webp",
+   "assets/img/instrumentos/laud-mxdvnnx8-5.webp",
+   "assets/img/instrumentos/laud-mxdvnnx8-6.webp",
+   "assets/img/instrumentos/laud-mxdvnnx8-7.webp"
   ],
   "video": "",
   "videoTitle": "",
   "order": 4,
-  "published": true
+  "published": true,
+  "updated": "2026-12-07T23:04:33.458Z"
  },
  {
   "slug": "bandurria",
