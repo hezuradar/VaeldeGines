@@ -294,48 +294,6 @@
   "resumen": "Armonía y simetría ideal. Sustain infinito, armónicos etéreos y roseta grabada a mano con incrustaciones de nácar."
  },
  {
-  "slug": "guitarro-murciano",
-  "name": "Guitarro murciano",
-  "cat": "folclore",
-  "label": "Instrumentos de folclore",
-  "price": 1800,
-  "priceLabel": "Desde 1.800 €",
-  "desc": "Construcción artesanal · bajo encargo. Un instrumento ligado a la tradición murciana.",
-  "subtitle": "Una seña de identidad de la música tradicional de Murcia.",
-  "image": "assets/img/folk-guitarro.jpg",
-  "specs": [
-   {
-    "nombre": "Tipo",
-    "valor": "Guitarro murciano"
-   },
-   {
-    "nombre": "Construcción",
-    "valor": "Artesanal, pieza a pieza"
-   },
-   {
-    "nombre": "Maderas",
-    "valor": "Selección según el proyecto"
-   },
-   {
-    "nombre": "Acabados",
-    "valor": "A medida"
-   },
-   {
-    "nombre": "Plazo",
-    "valor": "Según planificación del taller"
-   }
-  ],
-  "gallery": [
-   "assets/img/folk-guitarro.jpg",
-   "assets/img/productos/guitarro-murciano-1.jpg",
-   "assets/img/productos/guitarro-murciano-2.jpg"
-  ],
-  "disponibilidad": "encargo",
-  "orden": 6,
-  "publicado": false,
-  "actualizado": "2026-12-07T18:02:13.248Z"
- },
- {
   "slug": "libro-guitarra-lutheria",
   "name": "La guitarra en la luthería",
   "cat": "formacion",
