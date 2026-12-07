@@ -198,8 +198,8 @@
   "slug": "bandurria",
   "name": "Bandurria",
   "subtitle": "Una voz brillante en la música de tradición.",
-  "intro": "Un instrumento emblemático de la música tradicional, construido con dedicación artesanal y cuidado por los detalles que definen su timbre y su presencia.",
-  "body": "La bandurria destaca por su timbre brillante y por el papel que desempeña en numerosas agrupaciones. Construirla requiere prestar atención a la caja, la tapa y el conjunto de cuerdas para conseguir una respuesta equilibrada.\n\nComo en el resto de instrumentos del taller, cada pieza se adapta al músico. Hablamos del uso, del repertorio y de las preferencias de tacto o acabado antes de iniciar el trabajo, para que el instrumento responda exactamente a lo que necesitas.",
+  "intro": "Un instrumento emblemático de la música de cuerda tradicional, con una sonoridad brillante y llena de matices. Desarrollo mis propios modelos a partir de la bandurria tradicional, combinando su esencia con mi visión personal de la construcción artesanal.",
+  "body": "La bandurria es uno de los instrumentos más representativos de la familia de cuerda pulsada española. Su presencia está profundamente arraigada en la música popular y tradicional, formando parte de rondallas, agrupaciones de pulso y púa y numerosas manifestaciones musicales de nuestro patrimonio cultural.\n\nSu característica sonoridad brillante, su capacidad melódica y su particular respuesta al ataque de la púa le otorgan una personalidad inconfundible. Es un instrumento capaz de desarrollar melodías con gran claridad y definición, aportando luminosidad, riqueza y dinamismo al conjunto instrumental.\n\nSu construcción tradicional responde a una tipología muy reconocible, con una caja de resonancia característica, un mástil corto y un conjunto de órdenes de cuerdas que permiten desarrollar su particular registro y expresividad.\n\nMis bandurrias parten del conocimiento y el estudio de la tipología tradicional, pero no buscan reproducir un modelo histórico concreto. Son diseños propios, desarrollados desde mi experiencia como luthier y mi manera de entender la construcción de instrumentos de cuerda.\n\nTomo como punto de partida los elementos que definen la identidad de la bandurria y, a partir de ellos, desarrollo mis propias soluciones constructivas. Cada decisión responde a la búsqueda de un instrumento equilibrado, tanto desde el punto de vista acústico como ergonómico y estético.\n\nEntiendo el diseño como una parte fundamental de la construcción. No se trata únicamente de conseguir un instrumento visualmente atractivo, sino de encontrar el equilibrio entre proporciones, comodidad, respuesta sonora y personalidad.\n\nCada bandurria se construye individualmente en mi taller, cuidando especialmente la selección de las maderas, el trabajo de la tapa armónica, la geometría de la caja y todos los detalles que intervienen en su comportamiento acústico.\n\nEl proceso combina técnicas tradicionales de luthería, conocimiento del oficio y soluciones propias desarrolladas a través de la experiencia. La elección de los materiales y el trabajo sobre cada elemento buscan conseguir una respuesta sonora definida, equilibrada y con carácter.\n\nCada instrumento es el resultado de un proceso artesanal en el que diseño, construcción y acústica forman parte de un mismo objetivo: crear una bandurria que responda a las necesidades del músico y conserve la personalidad que hace único a este instrumento.\n\nLa tradición musical no es algo estático. Los instrumentos que hoy consideramos tradicionales son también el resultado de generaciones de constructores que aportaron sus conocimientos, inquietudes y soluciones.\n\nDesde Vael de Ginés, entiendo la construcción de bandurrias como una oportunidad para continuar ese camino. Partir de un instrumento con tanta historia, respetar su esencia y desarrollar una interpretación propia que permita seguir disfrutándolo en manos de músicos actuales y futuros.",
   "imageCaption": "Detalle del trabajo artesanal en el taller",
   "icon": "bandurria",
   "features": [
@@ -230,16 +230,22 @@
     "valor": "A consultar"
    }
   ],
-  "image": "assets/img/workshop-1.jpg",
+  "image": "assets/img/instrumentos/bandurria-mxduyhcw-1.webp",
   "gallery": [
-   "assets/img/workshop-1.jpg",
-   "assets/img/workshop-3.jpg",
-   "assets/img/craft-plane.jpg"
+   "assets/img/instrumentos/bandurria-mxduyhcw-1.webp",
+   "assets/img/instrumentos/bandurria-mxduyhcw-2.webp",
+   "assets/img/instrumentos/bandurria-mxduyhcw-3.webp",
+   "assets/img/instrumentos/bandurria-mxduyhcw-4.webp",
+   "assets/img/instrumentos/bandurria-mxduyhcw-5.webp",
+   "assets/img/instrumentos/bandurria-mxduyhcw-6.webp",
+   "assets/img/instrumentos/bandurria-mxduyhcw-7.webp",
+   "assets/img/instrumentos/bandurria-mxduyhcw-8.webp"
   ],
   "video": "",
   "videoTitle": "",
   "order": 5,
-  "published": true
+  "published": true,
+  "updated": "2026-12-07T22:44:59.254Z"
  },
  {
   "slug": "guitarra-mayor",
