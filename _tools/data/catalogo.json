@@ -84,7 +84,7 @@
     "valor": "Aceite ultra hidrofóbico"
    }
   ],
-  "disponibilidad": "encargo",
+  "disponibilidad": "inmediata",
   "orden": 1,
   "publicado": true,
   "novedad": false,
@@ -100,7 +100,7 @@
    "assets/img/catalogo/golden-whale-mx81hr8g-3.webp",
    "assets/img/catalogo/golden-whale-mx81hr8g-4.webp"
   ],
-  "actualizado": "2026-12-07T22:52:56.715Z"
+  "actualizado": "2026-12-07T22:53:56.815Z"
  },
  {
   "slug": "freya",
