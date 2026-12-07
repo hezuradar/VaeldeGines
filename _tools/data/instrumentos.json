@@ -50,53 +50,6 @@
   "updated": "2026-12-07T22:02:20.779Z"
  },
  {
-  "slug": "guitarro-de-ocho-cuerdas",
-  "name": "Guitarro de ocho cuerdas",
-  "subtitle": "La familia del guitarro, con una configuración de ocho cuerdas.",
-  "intro": "Una variante del guitarro murciano pensada para músicos que buscan las posibilidades de una configuración de ocho cuerdas, manteniendo el carácter artesanal de la familia.",
-  "body": "La configuración de ocho cuerdas abre otras posibilidades de afinación, volumen y reparto de voces dentro del conjunto. El punto de partida sigue siendo el guitarro y su tradición, pero el instrumento se ajusta al uso real de quien lo va a tocar.\n\nAntes de construir, revisamos contigo la configuración, la tensión de las cuerdas y el repertorio con el que vas a trabajar. Esa conversación permite definir un instrumento coherente, cómodo y preparado para responder en escena.",
-  "imageCaption": "Construcción artesanal en el taller de Los Alcázares",
-  "icon": "instrument",
-  "features": [
-   "Configuración de ocho cuerdas",
-   "Construcción artesanal a medida",
-   "Maderas seleccionadas para cada proyecto",
-   "Ajuste final y puesta a punto"
-  ],
-  "specs": [
-   {
-    "nombre": "Tipo",
-    "valor": "Guitarro de ocho cuerdas"
-   },
-   {
-    "nombre": "Configuración",
-    "valor": "Ocho cuerdas"
-   },
-   {
-    "nombre": "Construcción",
-    "valor": "Artesanal"
-   },
-   {
-    "nombre": "Maderas",
-    "valor": "Según proyecto"
-   },
-   {
-    "nombre": "Plazo",
-    "valor": "A consultar"
-   }
-  ],
-  "image": "assets/img/craft-hands.jpg",
-  "gallery": [
-   "assets/img/craft-hands.jpg",
-   "assets/img/craft-plane.jpg",
-   "assets/img/workshop-1.jpg"
-  ],
-  "video": "",
-  "videoTitle": "",
-  "order": 1,
-  "published": true
- },
- {
   "slug": "guitarro-valenciano",
   "name": "Guitarro valenciano",
   "subtitle": "La voz valenciana de la familia del guitarro.",
