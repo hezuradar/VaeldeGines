@@ -339,11 +339,11 @@
   "name": "Guitarro tenor",
   "cat": "folclore",
   "label": "Instrumentos de folclore",
-  "price": 1600,
-  "priceLabel": "Desde 1.600 €",
+  "price": 0,
+  "priceLabel": "Desde 1.300 €",
+  "mostrarPrecio": true,
   "desc": "Música popular · configuración a medida. Pensado para conjuntos y repertorio tradicional.",
   "subtitle": "Una voz propia dentro de la familia de los guitarros.",
-  "image": "assets/img/guitarro-detail.jpg",
   "specs": [
    {
     "nombre": "Tipo",
@@ -366,14 +366,16 @@
     "valor": "A consultar"
    }
   ],
+  "disponibilidad": "encargo",
+  "orden": 7,
+  "publicado": true,
+  "novedad": false,
+  "image": "assets/img/productos/guitarro-tenor-1.jpg",
   "gallery": [
-   "assets/img/guitarro-detail.jpg",
    "assets/img/productos/guitarro-tenor-1.jpg",
    "assets/img/productos/guitarro-tenor-2.jpg"
   ],
-  "disponibilidad": "encargo",
-  "orden": 7,
-  "publicado": true
+  "actualizado": "2026-12-07T17:57:01.196Z"
  },
  {
   "slug": "libro-guitarra-lutheria",
