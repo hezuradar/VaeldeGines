@@ -210,48 +210,6 @@
   "actualizado": "2026-12-05T18:54:49.524Z"
  },
  {
-  "slug": "venus",
-  "name": "Venus",
-  "cat": "guitarras",
-  "label": "Guitarras de autor",
-  "price": 9800,
-  "priceLabel": "Desde 9.800 €",
-  "desc": "Arce rizado · roseta con nácar natural. Sustain infinito y armónicos etéreos.",
-  "subtitle": "Armonía y simetría ideal.",
-  "image": "assets/img/guitar-venus.jpg",
-  "specs": [
-   {
-    "nombre": "Tapa armónica",
-    "valor": "Abeto seleccionado"
-   },
-   {
-    "nombre": "Aros y fondo",
-    "valor": "Arce rizado"
-   },
-   {
-    "nombre": "Roseta",
-    "valor": "Nácar natural"
-   },
-   {
-    "nombre": "Escala",
-    "valor": "650 mm"
-   },
-   {
-    "nombre": "Acabado",
-    "valor": "Goma laca"
-   }
-  ],
-  "gallery": [
-   "assets/img/guitar-venus.jpg"
-  ],
-  "disponibilidad": "encargo",
-  "orden": 5,
-  "publicado": false,
-  "actualizado": "2026-11-28T10:10:17.283Z",
-  "lema": "Belleza celestial",
-  "resumen": "Armonía y simetría ideal. Sustain infinito, armónicos etéreos y roseta grabada a mano con incrustaciones de nácar."
- },
- {
   "slug": "mentoria",
   "name": "Mentoría 1:1",
   "cat": "formacion",
