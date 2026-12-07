@@ -294,47 +294,6 @@
   "resumen": "Armonía y simetría ideal. Sustain infinito, armónicos etéreos y roseta grabada a mano con incrustaciones de nácar."
  },
  {
-  "slug": "libro-guitarra-lutheria",
-  "name": "La guitarra en la luthería",
-  "cat": "formacion",
-  "label": "Libros y formación",
-  "price": 39,
-  "priceLabel": "39 €",
-  "desc": "Libro de referencia · tapa dura. Lectura esencial para luthiers y aficionados.",
-  "subtitle": "Una mirada al oficio desde la página.",
-  "image": "assets/img/blog-libro.jpg",
-  "specs": [
-   {
-    "nombre": "Formato",
-    "valor": "Tapa dura"
-   },
-   {
-    "nombre": "Idioma",
-    "valor": "Español"
-   },
-   {
-    "nombre": "Tema",
-    "valor": "Construcción y luthería"
-   },
-   {
-    "nombre": "Estado",
-    "valor": "Disponible"
-   },
-   {
-    "nombre": "Envío",
-    "valor": "A toda España"
-   }
-  ],
-  "gallery": [
-   "assets/img/blog-libro.jpg",
-   "assets/img/productos/libro-guitarra-lutheria-1.jpg"
-  ],
-  "disponibilidad": "inmediata",
-  "orden": 9,
-  "publicado": false,
-  "actualizado": "2026-11-28T10:09:16.228Z"
- },
- {
   "slug": "mentoria",
   "name": "Mentoría 1:1",
   "cat": "formacion",
