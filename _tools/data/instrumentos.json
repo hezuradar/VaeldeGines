@@ -3,8 +3,8 @@
   "slug": "guitarro-murciano",
   "name": "Guitarro murciano",
   "subtitle": "Una seña de identidad de la música tradicional de Murcia.",
-  "intro": "Un instrumento de cuerda pulsada con una personalidad sonora inconfundible, ligado a la música tradicional de Murcia. Lo construyo artesanalmente, atendiendo a su tipología y a las necesidades de cada músico.",
-  "body": "Su construcción requiere conocer la tipología, elegir maderas adecuadas y trabajar con paciencia cada una de sus partes. El resultado es un instrumento con carácter, cómodo de tocar y fiel a la tradición para la que fue creado.\n\nCada guitarro se plantea como un proyecto conjunto: conversamos sobre el repertorio, la configuración y el uso que le vas a dar antes de seleccionar materiales y definir acabados. Así, la pieza mantiene su identidad tradicional sin renunciar a los ajustes que necesita quien la va a tocar.",
+  "intro": "Un instrumento emblemático de la tradición musical murciana, con una voz propia y un carácter inconfundible. Recupero su esencia a través de la construcción artesanal, respetando su tradición y cuidando cada detalle para dar vida a un instrumento único.",
+  "body": "El guitarro murciano es uno de los instrumentos más representativos del folclore de la Región de Murcia. Vinculado estrechamente a la música tradicional de la Huerta de Murcia, ha acompañado durante generaciones bailes, cuadrillas, rondas y celebraciones populares, formando parte del paisaje sonoro y cultural de nuestra tierra.\n\nSe trata de un instrumento de cuerda pulsada, de dimensiones reducidas y una personalidad sonora muy particular. Su carácter se encuentra en su sonido brillante, vivo y con gran capacidad rítmica, que le permite aportar fuerza, color y dinamismo al acompañamiento de las músicas tradicionales. Su presencia es especialmente significativa en las formaciones de cuadrilla y en las manifestaciones musicales vinculadas al folclore murciano.\n\nLos guitarros que construyo toman como referencia los instrumentos históricos de la Huerta de Murcia, especialmente los pertenecientes a la tradición de la saga de constructores Alcañiz-Ordax. Su trabajo constituye una referencia fundamental para comprender la evolución y las características constructivas de este instrumento.\n\nA partir del estudio y la inspiración en estos modelos tradicionales, he desarrollado mis propias propuestas, procurando conservar aquellos elementos que definen su identidad y personalidad, al mismo tiempo que aporto mi visión como luthier. No se trata únicamente de reproducir un instrumento antiguo, sino de comprender su construcción, respetar su esencia y encontrar una manera propia de darle continuidad.\n\nCada guitarro se construye individualmente en mi taller, prestando especial atención a la selección de las maderas, las proporciones, los detalles constructivos y el resultado acústico. Cada decisión forma parte de un proceso en el que tradición y conocimiento del oficio se unen para conseguir un instrumento equilibrado, cómodo y con una respuesta sonora adecuada a las necesidades del músico.\n\nMi intención es contribuir a la conservación y continuidad de este patrimonio musical, manteniendo vivo un instrumento profundamente ligado a nuestra identidad cultural. Porque construir un guitarro murciano no consiste solamente en fabricar un instrumento: es también mantener viva una parte de nuestra historia y de nuestra tradición musical.",
   "imageCaption": "Guitarro murciano  · Construcción artesanal",
   "icon": "instrument",
   "features": [
@@ -35,19 +35,19 @@
     "valor": "Según planificación del taller"
    }
   ],
-  "image": "assets/img/instrumentos/guitarro-murciano-mxasb1jd-1.webp",
+  "image": "assets/img/instrumentos/guitarro-murciano-mxdtfrie-1.webp",
   "gallery": [
-   "assets/img/instrumentos/guitarro-murciano-mxasb1jd-1.webp",
-   "assets/img/instrumentos/guitarro-murciano-mxasb1jd-2.webp",
-   "assets/img/instrumentos/guitarro-murciano-mxasb1jd-3.webp",
-   "assets/img/instrumentos/guitarro-murciano-mxasb1jd-4.webp",
-   "assets/img/instrumentos/guitarro-murciano-mxasb1jd-5.webp"
+   "assets/img/instrumentos/guitarro-murciano-mxdtfrie-1.webp",
+   "assets/img/instrumentos/guitarro-murciano-mxdtfrie-2.webp",
+   "assets/img/instrumentos/guitarro-murciano-mxdtfrie-3.webp",
+   "assets/img/instrumentos/guitarro-murciano-mxdtfrie-4.webp",
+   "assets/img/instrumentos/guitarro-murciano-mxdtfrie-5.webp"
   ],
   "video": "",
   "videoTitle": "",
   "order": 0,
   "published": true,
-  "updated": "2026-12-05T19:07:21.769Z"
+  "updated": "2026-12-07T22:02:20.779Z"
  },
  {
   "slug": "guitarro-de-ocho-cuerdas",
