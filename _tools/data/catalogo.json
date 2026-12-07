@@ -332,7 +332,8 @@
   ],
   "disponibilidad": "encargo",
   "orden": 6,
-  "publicado": true
+  "publicado": false,
+  "actualizado": "2026-12-07T17:58:21.929Z"
  },
  {
   "slug": "guitarro-tenor",
