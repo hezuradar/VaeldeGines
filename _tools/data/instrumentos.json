@@ -103,8 +103,8 @@
   "slug": "guitarro-tenor",
   "name": "Guitarro tenor",
   "subtitle": "Una voz propia dentro de la familia de los guitarros.",
-  "intro": "Pensado para formar parte de conjuntos y repertorios de música popular, con una identidad propia dentro de la familia y una construcción cuidada hasta el último detalle.",
-  "body": "El guitarro tenor ocupa un lugar propio dentro de la familia. Su presencia en conjuntos y rondas exige un instrumento que se escuche con claridad, que responda con comodidad y que no pierda el color de la tradición.\n\nLa configuración, las maderas y los acabados se definen a partir del uso que vayas a darle. Revisamos juntos el repertorio, la afinación y la forma de tocar para que el resultado sea un instrumento equilibrado y cómodo desde el primer día.",
+  "intro": "Un instrumento de cuerda pulsada ligado a la tradición musical murciana, con una sonoridad profunda y un carácter propio. Construido artesanalmente, combina la herencia de los instrumentos tradicionales con mi interpretación personal como luthier.",
+  "body": "El guitarro tenor forma parte de la familia de instrumentos de cuerda pulsada vinculados a la música tradicional. Su presencia en las agrupaciones de música popular aporta una voz diferenciada, con un registro más grave y una sonoridad característica que enriquece el conjunto instrumental.\n\nSu construcción, proporciones y disposición de las cuerdas responden a una tipología propia, pensada para ofrecer una personalidad sonora particular. Como instrumento de acompañamiento, contribuye a crear una base armónica y rítmica que dialoga con el resto de instrumentos de la agrupación.\n\nMis modelos parten del estudio y la inspiración en los instrumentos tradicionales de la Huerta de Murcia, tomando como referencia la tradición constructiva de la saga de luthiers Alcañiz-Ordax.\n\nEstos instrumentos históricos constituyen un punto de partida para desarrollar mis propias propuestas. A través de su estudio, busco comprender sus características, proporciones y soluciones constructivas, respetando los elementos que definen su identidad y adaptándolos a mi manera de entender la luthería.\n\nNo pretendo realizar una reproducción literal, sino recoger el conocimiento de quienes nos precedieron y utilizarlo como base para crear instrumentos con personalidad propia.\n\nCada guitarro tenor se construye individualmente en mi taller, cuidando especialmente la selección de las maderas, las proporciones del instrumento, los detalles de construcción y su comportamiento acústico.\n\nEl proceso combina técnicas tradicionales, conocimiento del oficio y una atención especial a las necesidades de cada músico. El objetivo es conseguir un instrumento equilibrado, cómodo de tocar y con una respuesta sonora que respete su carácter tradicional.\n\nLa construcción de instrumentos tradicionales es también una forma de conservar nuestro patrimonio cultural. Cada guitarro representa una conexión con la música, los músicos y los constructores que han mantenido viva esta tradición a lo largo del tiempo.\n\nDesde Vael de Ginés, entiendo este trabajo como una manera de dar continuidad a ese legado, aportando mi propia visión sin perder de vista las raíces de las que procede.",
   "imageCaption": "Guitarro tenor · Construcción artesanal",
   "icon": "instrument",
   "features": [
@@ -145,7 +145,7 @@
   "videoTitle": "",
   "order": 3,
   "published": true,
-  "updated": "2026-12-05T19:08:44.280Z"
+  "updated": "2026-12-07T22:27:55.289Z"
  },
  {
   "slug": "laud",
