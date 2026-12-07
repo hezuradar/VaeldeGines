@@ -256,9 +256,9 @@
   "slug": "guitarra-mayor",
   "name": "Guitarra mayor",
   "subtitle": "La tradición también tiene una voz grave.",
-  "intro": "Un instrumento tradicional que forma parte de la diversidad de nuestra cultura musical, construido respetando el carácter del modelo y las necesidades del músico.",
-  "body": "La guitarra mayor ocupa un lugar propio en la música tradicional. Su tamaño y su registro piden una construcción cuidada, con especial atención a la respuesta de la tapa y al equilibrio de todo el conjunto.\n\nEl proyecto se define contigo: repertorio, afinación, comodidad y estética. A partir de ahí selecciono las maderas y planteo la construcción, manteniendo el carácter del modelo y buscando un instrumento que funcione bien en el uso real al que está destinado.",
-  "imageCaption": "Oficio y tradición en el taller",
+  "intro": "La voz más grave de las guitarras tradicionales. La guitarra mayor aporta profundidad, cuerpo y equilibrio a las agrupaciones de folclore, manteniendo viva una parte esencial de nuestra tradición musical.",
+  "body": "En las agrupaciones tradicionales de folclore, cada instrumento cumple una función dentro del conjunto. La guitarra mayor ocupa el registro más grave de la familia de guitarras, aportando profundidad y cuerpo al acompañamiento musical.\n\nSu sonoridad contribuye a enriquecer la armonía y a dar solidez al conjunto de cuerdas. Es una voz discreta, pero fundamental para conseguir el equilibrio y la riqueza sonora que caracterizan a muchas formaciones de música tradicional.\n\nLa guitarra mayor forma parte de un lenguaje musical transmitido de generación en generación. Su presencia en las agrupaciones populares permite ampliar el registro de las guitarras y crear una base armónica más completa.\n\nEs un instrumento estrechamente ligado a la música de raíz, cuyo valor reside tanto en su función musical como en su papel dentro del patrimonio instrumental tradicional.\n\nEn Vael de Ginés construimos cada guitarra mayor de manera individual, prestando atención a los detalles que definen su personalidad: las proporciones, la elección de las maderas, la construcción de la caja y el cuidado de cada elemento.\n\nNuestro trabajo parte del conocimiento del oficio y del respeto por los instrumentos tradicionales, buscando un resultado que responda a las necesidades musicales de quienes mantienen viva esta música.\n\nConstruir una guitarra mayor es contribuir a conservar una parte de nuestra cultura musical. Cada instrumento que sale del taller está pensado para seguir participando en rondas, cuadrillas y agrupaciones de folclore, llevando la tradición a nuevas generaciones.",
+  "imageCaption": "La voz grave del folclore",
   "icon": "instrument",
   "features": [
    "Construcción artesanal",
@@ -291,10 +291,10 @@
   "image": "assets/img/instrumentos/guitarra-mayor-mxasgg3s-1.webp",
   "gallery": [
    "assets/img/instrumentos/guitarra-mayor-mxasgg3s-1.webp",
-   "assets/img/instrumentos/guitarra-mayor-mxasgg3s-2.webp",
    "assets/img/instrumentos/guitarra-mayor-mxasgg3s-3.webp",
-   "assets/img/instrumentos/guitarra-mayor-mxasgg3s-4.webp",
    "assets/img/instrumentos/guitarra-mayor-mxasgg3s-5.webp",
+   "assets/img/instrumentos/guitarra-mayor-mxasgg3s-2.webp",
+   "assets/img/instrumentos/guitarra-mayor-mxasgg3s-4.webp",
    "assets/img/instrumentos/guitarra-mayor-mxasgg3s-6.webp",
    "assets/img/instrumentos/guitarra-mayor-mxasgg3s-7.webp"
   ],
@@ -302,6 +302,6 @@
   "videoTitle": "",
   "order": 6,
   "published": true,
-  "updated": "2026-12-05T19:11:37.061Z"
+  "updated": "2026-12-07T23:09:17.785Z"
  }
 ]
