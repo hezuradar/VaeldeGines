@@ -270,7 +270,24 @@
   "mostrarPrecio": false,
   "desc": "Una guitarra con una personalidad muy particular. El verde de los aros, el fondo y la pala procede de las propias chapas utilizadas en la fabricación de estas tablas. En la pala se incorpora además su logotipo: la silueta de un skater realizando un salto.",
   "subtitle": "Cultura del skate.",
-  "specs": [],
+  "specs": [
+   {
+    "nombre": "Tapa armonica",
+    "valor": "Abeto"
+   },
+   {
+    "nombre": "Fondo y aros",
+    "valor": "Arce tintado de verde"
+   },
+   {
+    "nombre": "Mástil",
+    "valor": "Cedro con tira de skate"
+   },
+   {
+    "nombre": "Diapasón",
+    "valor": "Ébano"
+   }
+  ],
   "disponibilidad": "encargo",
   "orden": 6,
   "publicado": true,
@@ -288,7 +305,7 @@
    "assets/img/catalogo/green-skate-mxi0tqdb-4.webp",
    "assets/img/catalogo/green-skate-mxi0tqdb-5.webp"
   ],
-  "actualizado": "2026-12-10T20:40:15.229Z"
+  "actualizado": "2026-12-10T20:43:38.614Z"
  },
  {
   "slug": "mentoria",
