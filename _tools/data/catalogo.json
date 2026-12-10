@@ -210,6 +210,57 @@
   "actualizado": "2026-12-05T18:54:49.524Z"
  },
  {
+  "slug": "artemisa",
+  "name": "Artemisa",
+  "cat": "guitarras",
+  "label": "Guitarras de autor",
+  "price": 0,
+  "priceLabel": "Desde 0 €",
+  "mostrarPrecio": false,
+  "desc": "La Artemisa es una guitarra que destaca por la personalidad de sus detalles y la elegancia de sus formas. Su roseta, ornamentada con motivos vegetales y pequeños toques de color, aporta un carácter propio que conecta la naturaleza con el trabajo artesanal.\n\nEl contraste entre la calidez de la tapa y la profundidad de las maderas oscuras de los aros y el fondo completa una estética sobria y equilibrada. Una guitarra concebida para ofrecer comodidad, personalidad y un sonido cálido, donde cada detalle refleja el diseño, sensibilidad y artesanía",
+  "subtitle": "En la Diosa Artemisa",
+  "specs": [
+   {
+    "nombre": "Tapa armónica",
+    "valor": "Cedro Canadiense"
+   },
+   {
+    "nombre": "Fondo y aros",
+    "valor": "Ziricote"
+   },
+   {
+    "nombre": "Mástil",
+    "valor": "Cedro de Honduras"
+   },
+   {
+    "nombre": "Diapasón",
+    "valor": "ébano"
+   },
+   {
+    "nombre": "Barniz",
+    "valor": "Goma laca"
+   }
+  ],
+  "disponibilidad": "encargo",
+  "orden": 5,
+  "publicado": true,
+  "novedad": false,
+  "lema": "Corona de laurel y turquesa",
+  "resumen": "La Artemisa combina elegancia, comodidad y personalidad en una guitarra de sonido cálido y equilibrado, creada para emocionar.",
+  "portada": true,
+  "video": "",
+  "videoTitle": "",
+  "image": "assets/img/catalogo/artemisa-mxi0dtxs-1.webp",
+  "gallery": [
+   "assets/img/catalogo/artemisa-mxi0dtxs-1.webp",
+   "assets/img/catalogo/artemisa-mxi0dtxs-2.webp",
+   "assets/img/catalogo/artemisa-mxi0dtxs-3.webp",
+   "assets/img/catalogo/artemisa-mxi0dtxs-4.webp",
+   "assets/img/catalogo/artemisa-mxi0dtxs-5.webp"
+  ],
+  "actualizado": "2026-12-10T20:27:52.170Z"
+ },
+ {
   "slug": "mentoria",
   "name": "Mentoría 1:1",
   "cat": "formacion",
