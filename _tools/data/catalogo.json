@@ -217,7 +217,7 @@
   "price": 0,
   "priceLabel": "Desde 0 €",
   "mostrarPrecio": false,
-  "desc": "La Artemisa es una guitarra que destaca por la personalidad de sus detalles y la elegancia de sus formas. Su roseta, ornamentada con motivos vegetales y pequeños toques de color, aporta un carácter propio que conecta la naturaleza con el trabajo artesanal.\n\nEl contraste entre la calidez de la tapa y la profundidad de las maderas oscuras de los aros y el fondo completa una estética sobria y equilibrada. Una guitarra concebida para ofrecer comodidad, personalidad y un sonido cálido, donde cada detalle refleja el diseño, sensibilidad y artesanía",
+  "desc": "Su roseta, ornamentada con motivos vegetales y pequeños toques de color, aporta un carácter propio que conecta la naturaleza con el trabajo artesanal.",
   "subtitle": "En la Diosa Artemisa",
   "specs": [
    {
@@ -258,7 +258,7 @@
    "assets/img/catalogo/artemisa-mxi0dtxs-4.webp",
    "assets/img/catalogo/artemisa-mxi0dtxs-5.webp"
   ],
-  "actualizado": "2026-12-10T20:27:52.170Z"
+  "actualizado": "2026-12-10T20:41:22.143Z"
  },
  {
   "slug": "green-skate",
