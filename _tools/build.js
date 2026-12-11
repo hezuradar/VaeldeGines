@@ -185,7 +185,7 @@ const pages = [
   { file: '404.html', active: '', title: 'Página no encontrada · Vael de Ginés', description: 'La página que buscas no existe o ha cambiado de dirección.', body: require('./pages/404'), noindex: true, baseHref: SITE_BASE, sitemap: false },
 
   ...articles.map((a) => ({
-    file: a.file, active: 'blog', title: titleFor(a.title), description: describe(a.excerpt),
+    file: a.file, active: 'blog', title: titleFor(a.seoTitle || a.title), description: describe(a.excerpt),
     body: articlePage(a), image: a.image, type: 'article', lastmod: a.iso.slice(0, 10), priority: '0.6',
     jsonLd: [articleSchema(a), breadcrumb([['Inicio', 'index.html'], ['Blog', 'blog.html'], [a.title, a.file]])]
   })),

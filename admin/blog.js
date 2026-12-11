@@ -168,6 +168,8 @@ function open(item) {
   $('blogEditorEyebrow').textContent = item ? 'Editar artículo' : 'Nuevo artículo';
   $('blogEditorTitle').textContent = item ? item.title : 'Artículo nuevo';
   $('blog-title').value = item ? item.title : '';
+  $('blog-titulo-seo').value = item ? (item.tituloSeo || '') : '';
+  updateSeoCount();
   $('blog-slug').value = item ? item.slug : '';
   $('blog-label').value = item ? (item.label || '') : '';
   $('blog-date').value = item ? String(item.iso || '2026-01-01').slice(0, 10) : new Date().toISOString().slice(0, 10);
@@ -203,6 +205,16 @@ function withPaths(blocks, map) {
   });
 }
 
+/** Cuenta los caracteres del título que verá Google y avisa si el largo se cortará. */
+function updateSeoCount() {
+  const seo = $('blog-titulo-seo').value.trim();
+  const shown = seo || $('blog-title').value.trim();
+  const length = [...shown].length;
+  $('blogSeoCount').textContent = length
+    ? `· ${length}/65${!seo && length > 65 ? ' — el título es largo: escribe aquí una versión corta' : ''}`
+    : '';
+}
+
 function validate(title, slug, blocks) {
   if (!title || !/^[a-z0-9_-]{1,80}$/.test(slug)) return { tab: 'data', msg: 'Escribe el título y una dirección web válida (minúsculas, números y guiones).' };
   if (!currentId && items.some((a) => a.slug === slug)) return { tab: 'data', msg: 'Ya existe un artículo con esa dirección web.' };
@@ -234,7 +246,7 @@ async function save(e) {
     const previous = items.find((a) => a.id === currentId) || {};
     const data = {
       id: currentId || `blog-${slug}`,
-      slug, title, excerpt: excerpt.slice(0, 300),
+      slug, title, tituloSeo: $('blog-titulo-seo').value.trim().slice(0, 65), excerpt: excerpt.slice(0, 300),
       resumen: $('blog-resumen').value.trim().slice(0, 500) || excerpt.slice(0, 240),
       date: new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }),
       iso, label, filter: previous.filter || 'lutheria', categories: [label],
@@ -307,7 +319,9 @@ export function initBlog(context) {
     onFocus: (id) => { focusedBlock = id; markFocus(); },
     notify: (msg) => { $('blogError').textContent = msg; }
   });
+  $('blog-titulo-seo').addEventListener('input', updateSeoCount);
   $('blog-title').addEventListener('input', () => {
+    updateSeoCount();
     $('blogEditorTitle').textContent = $('blog-title').value.trim() || 'Artículo nuevo';
     if (!slugTouched) $('blog-slug').value = slugify($('blog-title').value);
   });

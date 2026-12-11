@@ -648,6 +648,11 @@
               <label for="blog-title">Título *</label>
               <input id="blog-title" maxlength="120" required placeholder="Título del artículo">
             </div>
+            <div class="adm-field adm-field--wide">
+              <label for="blog-titulo-seo">Título para Google <small class="adm-muted" id="blogSeoCount" aria-live="polite"></small></label>
+              <input id="blog-titulo-seo" maxlength="65" placeholder="Opcional: versión corta del título (máx. 65 caracteres)" aria-describedby="blogSeoHelp">
+              <small id="blogSeoHelp">Es el que aparece en la pestaña del navegador y en los resultados de Google, que cortan los títulos de más de 65 caracteres. Si se deja vacío, se usa el título del artículo.</small>
+            </div>
             <div class="adm-field">
               <label for="blog-slug">Dirección web *</label>
               <input id="blog-slug" maxlength="80" required placeholder="mi-articulo">

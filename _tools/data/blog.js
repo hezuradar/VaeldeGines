@@ -39,6 +39,8 @@ function load() {
       file: `blog-${a.slug}.html`,
       title: escapeText(a.title || a.slug),
       wpTitle: escapeText(a.title || a.slug),
+      // «Título para Google» del panel: solo para <title> y resultados de búsqueda (máx. 65)
+      seoTitle: escapeText(String(a.tituloSeo || '').trim().slice(0, 65)),
       excerpt,
       resumen: escapeText(a.resumen || a.excerpt || content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 240)),
       date: escapeText(a.date || day),
