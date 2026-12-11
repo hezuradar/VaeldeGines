@@ -122,7 +122,6 @@ function stubHtml(file, target) {
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="robots" content="noindex, follow">
 <meta http-equiv="refresh" content="0; url=${url}">
 <link rel="canonical" href="${escapeAttr(`https://vaeldegines.com/${target}`)}">
 <title>Esta página ha cambiado de dirección · Vael de Ginés</title>

@@ -26,6 +26,9 @@ const MAX_TITLE = 65;
 
 /* ---------- Datos estructurados (schema.org) ---------- */
 
+// Ficha del taller en Google Maps (identificador estable de la ficha de Google Business).
+const GOOGLE_MAPS_URL = 'https://maps.google.com/?cid=5029485785094783545';
+
 const business = {
   '@type': 'LocalBusiness',
   '@id': `${SITE.url}/#taller`,
@@ -37,10 +40,30 @@ const business = {
   telephone: SITE.phone.replace(/\s/g, ''),
   email: SITE.email,
   priceRange: '€€€',
-  address: { '@type': 'PostalAddress', addressLocality: 'Los Alcázares', addressRegion: 'Murcia', addressCountry: 'ES' },
+  // Datos de la ficha de Google Business «Vael de Ginés luthier» (consultada el 11/12/2026).
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Calle Federico García Lorca, s/n',
+    postalCode: '30710',
+    addressLocality: 'Los Alcázares',
+    addressRegion: 'Murcia',
+    addressCountry: 'ES'
+  },
+  hasMap: GOOGLE_MAPS_URL,
+  openingHoursSpecification: [
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '14:00' },
+    { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '09:00', closes: '13:30' }
+  ],
   areaServed: 'ES',
   founder: { '@type': 'Person', name: 'Ginés Martínez', jobTitle: 'Luthier' },
-  sameAs: [SITE.instagram, SITE.facebook]
+  sameAs: [
+    SITE.instagram,
+    SITE.facebook,
+    'https://www.instagram.com/vael_de_gines_luthier/',
+    'https://www.facebook.com/Vaeldegines',
+    'https://www.youtube.com/@vaeldegines',
+    GOOGLE_MAPS_URL
+  ]
 };
 
 const website = { '@type': 'WebSite', '@id': `${SITE.url}/#web`, name: SITE.name, url: `${SITE.url}/`, inLanguage: 'es-ES', publisher: { '@id': business['@id'] } };
@@ -52,6 +75,9 @@ const breadcrumb = (items) => ({
 
 const AVAILABILITY = { guitarras: 'MadeToOrder', folclore: 'MadeToOrder', formacion: 'InStock', accesorios: 'InStock', arte: 'InStock' };
 
+// Google exige precio en toda oferta: sin precio visible no se publica «offers».
+const hasPrice = (p) => Boolean(p.mostrarPrecio) && p.price !== undefined && p.price !== null && p.price !== '';
+
 function productSchema(p) {
   const availability = AVAILABILITY[p.cat];
   return {
@@ -61,14 +87,16 @@ function productSchema(p) {
     image: p.gallery.map((src) => `${SITE.url}/${src}`),
     brand: { '@type': 'Brand', name: SITE.name },
     category: p.label,
-    offers: {
-      '@type': 'Offer',
-      url: absUrl(`producto-${p.slug}.html`),
-      priceCurrency: 'EUR',
-      ...(p.mostrarPrecio ? { price: p.price } : {}),
-      ...(availability ? { availability: `https://schema.org/${availability}` } : {}),
-      seller: { '@id': business['@id'] }
-    }
+    ...(hasPrice(p) ? {
+      offers: {
+        '@type': 'Offer',
+        url: absUrl(`producto-${p.slug}.html`),
+        priceCurrency: 'EUR',
+        price: p.price,
+        ...(availability ? { availability: `https://schema.org/${availability}` } : {}),
+        seller: { '@id': business['@id'] }
+      }
+    } : {})
   };
 }
 
@@ -106,14 +134,8 @@ function instrumentSchema(instrument) {
     description: instrument.intro,
     image: instrument.gallery.map((src) => `${SITE.url}/${src}`),
     brand: { '@type': 'Brand', name: SITE.name },
-    category: 'Instrumento de folclore',
-    offers: {
-      '@type': 'Offer',
-      url: absUrl(instrumentFile(instrument)),
-      priceCurrency: 'EUR',
-      availability: 'https://schema.org/MadeToOrder',
-      seller: { '@id': business['@id'] }
-    }
+    category: 'Instrumento de folclore'
+    // Sin «offers»: las fichas de folclore no tienen precio.
   };
 }
 
