@@ -109,6 +109,7 @@ function toggleGuitarFields() {
   const guitarra = field('cat').value === 'guitarras';
   $('autorFields').hidden = !guitarra;
   $('videoFields').hidden = !guitarra;
+  $('descripcionField').hidden = !guitarra;
 }
 field('cat').addEventListener('change', toggleGuitarFields);
 
@@ -127,7 +128,7 @@ export function openEditor(item) {
   gallery = [...original];
   $('editorEyebrow').textContent = item ? 'Editar pieza' : 'Nueva pieza';
   $('editorTitle').textContent = item ? item.name : 'Sin nombre';
-  ['name', 'slug', 'label', 'price', 'priceLabel', 'subtitle', 'desc', 'orden', 'lema', 'resumen']
+  ['name', 'slug', 'label', 'price', 'priceLabel', 'subtitle', 'desc', 'descripcion', 'orden', 'lema', 'resumen']
     .forEach((k) => { field(k).value = data[k] ?? ''; });
   field('cat').value = data.cat;
   field('disp').value = data.disponibilidad || 'encargo';
@@ -195,6 +196,7 @@ function readForm() {
     ...(guitarra ? {
       lema: field('lema').value.trim(),
       resumen: field('resumen').value.trim(),
+      descripcion: field('descripcion').value.trim(),
       portada: field('portada').checked,
       video,
       videoTitle: field('video-title').value.trim()

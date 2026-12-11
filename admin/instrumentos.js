@@ -62,17 +62,51 @@ function photoItem(ref, index) {
   button('→', 'Mover a la derecha', () => moveTo(index, index + 1), index === gallery.length - 1);
   button('×', 'Quitar foto', () => { gallery = gallery.filter((_, i) => i !== index); renderPhotos(); });
   const badge = index === 0 ? [el('span', { className: 'adm-photo__main', textContent: 'Principal' })] : [];
-  const cabecera = el('button', { type: 'button', className: 'adm-btn adm-btn--sm', textContent: 'Cabecera', title: 'Usar esta foto como cabecera', ariaLabel: 'Usar esta foto como cabecera' });
-  cabecera.addEventListener('click', () => {
-    heroRef = ref;
-    const i = gallery.indexOf(ref);
-    if (i > 0) {
-      const [item] = gallery.splice(i, 1);
-      gallery.unshift(item);
-      renderPhotos();
-    }
-  });
-  return el('li', { className: 'adm-photo' }, [img, ...badge, actions, cabecera]);
+  return el('li', { className: 'adm-photo' }, [img, ...badge, actions]);
+}
+
+/* ---------- Foto de cabecera: se elige pulsando la miniatura ---------- */
+
+/** Cabecera vigente: la elegida si sigue en la galería; si no, la primera foto. */
+const currentHero = () => (gallery.includes(heroRef) ? heroRef : (gallery[0] || ''));
+
+function setHero(ref) {
+  heroRef = ref;
+  renderHeroPicker();
+  const picked = $('inst-hero').querySelector('[aria-checked="true"]');
+  if (picked) picked.focus();
+}
+
+/** Flechas para moverse entre miniaturas, como en un grupo de opciones. */
+function onHeroKey(e, index) {
+  const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  setHero(gallery[(index + step + gallery.length) % gallery.length]);
+}
+
+function heroOption(ref, index, selected) {
+  const option = el('button', {
+    type: 'button',
+    className: `adm-hero-option${selected ? ' is-selected' : ''}`,
+    tabIndex: selected ? 0 : -1,
+    title: selected ? 'Foto de cabecera actual' : 'Usar esta foto como cabecera',
+    ariaLabel: `Foto ${index + 1}${selected ? ', cabecera actual' : ''}`
+  }, [
+    el('img', { alt: '', width: 120, height: 90, src: photoUrl(ref), loading: 'lazy' }),
+    ...(selected ? [el('span', { className: 'adm-hero-option__badge', textContent: '✓ Cabecera' })] : [])
+  ]);
+  option.setAttribute('role', 'radio');
+  option.setAttribute('aria-checked', String(selected));
+  option.addEventListener('click', () => setHero(ref));
+  option.addEventListener('keydown', (e) => onHeroKey(e, index));
+  return option;
+}
+
+function renderHeroPicker() {
+  const hero = currentHero();
+  $('inst-hero').replaceChildren(...gallery.map((ref, i) => heroOption(ref, i, ref === hero)));
+  $('instHeroEmpty').hidden = gallery.length > 0;
 }
 
 function renderPhotos() {
@@ -82,6 +116,7 @@ function renderPhotos() {
   }
   $('instPhotoList').replaceChildren(...nodes);
   $('instDrop').classList.toggle('is-full', gallery.length >= MAX_PHOTOS);
+  renderHeroPicker();
 }
 
 async function addFiles(fileList) {
@@ -250,14 +285,6 @@ function open(instrument) {
   $('inst-video-title').value = instrument ? (instrument.videoTitle || '') : '';
   $('inst-order').value = instrument ? (instrument.order ?? 0) : items.length;
   $('inst-published').checked = instrument ? instrument.published !== false : true;
-  const heroSelect = $('inst-hero');
-  if (heroSelect) {
-    heroSelect.innerHTML = '';
-    heroSelect.append(new Option('Sin foto de cabecera', ''));
-    gallery.forEach((ref) => heroSelect.append(new Option(ref, ref)));
-    heroSelect.value = heroRef;
-  }
-  $('inst-hero').addEventListener('change', () => { heroRef = $('inst-hero').value; });
   $('instSpecs').replaceChildren(...((instrument && instrument.specs) || []).map((s) => specRow(s.nombre, s.valor)));
   $('instDelete').hidden = !instrument;
   $('instError').textContent = '';
@@ -310,7 +337,7 @@ function readForm() {
     icon: $('inst-icon').value,
     features: $('inst-features').value.split('\n').map((f) => f.trim()).filter(Boolean),
     specs,
-    image: heroRef || gallery[0] || '',
+    image: currentHero(),
     gallery: [...gallery],
     video,
     videoTitle: $('inst-video-title').value.trim(),
@@ -327,8 +354,9 @@ $('instrumentForm').addEventListener('submit', async (e) => {
   $('instSave').disabled = true;
   $('instSave').textContent = 'Guardando…';
   try {
+    // La posición se toma antes de subir: las fotos nuevas cambian de referencia al subirse.
+    const heroIndex = gallery.indexOf(currentHero());
     gallery = await commitPhotos(data.slug, gallery, INSTRUMENT_PHOTO_DIR);
-    const heroIndex = gallery.indexOf(heroRef || gallery[0] || '');
     const imageRef = heroIndex >= 0 ? gallery[heroIndex] : (gallery[0] || '');
     const instrument = { ...data, image: imageRef, gallery: [...gallery], updated: new Date().toISOString() };
     await updateInstruments((latest) => (latest.some((i) => i.slug === data.slug)
@@ -394,7 +422,7 @@ function previewDoc() {
       ? `<div class="product__spec"><dt>${esc(k.value.trim())}</dt><dd>${esc(v.value.trim())}</dd></div>` : '';
   }).join('');
   const photos = gallery.map((ref) => photoUrl(ref)).filter(Boolean);
-  const heroRefPicked = heroRef || gallery[0] || '';
+  const heroRefPicked = currentHero();
   const heroIdx = gallery.indexOf(heroRefPicked);
   const heroPhoto = heroIdx >= 0 ? photos[heroIdx] : (photos[0] || '');
   const hero = photos.length

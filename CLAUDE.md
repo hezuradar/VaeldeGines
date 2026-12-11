@@ -21,7 +21,7 @@ Este documento describe **cómo está construida la web ahora**. Cualquier cambi
 
 - La **fuente de verdad del catálogo es `_tools/data/catalogo.json`**, editada por el panel `/admin`.
 - `_tools/data/catalog.js` normaliza ese JSON (o usa `products.js` como fallback si no existe), escapa todos los textos con `escapeHtml`, valida rutas de imagen y aplica defaults.
-- Los productos pueden tener: `publicado`, `portada` (mostrar en la colección de la portada), `novedad` (círculo rojo «Novedad» en la ficha), `orden`, `disponibilidad`, `lema`, `resumen`, `specs` (`{nombre,valor}`), `gallery`, `image` y, solo en `guitarras`, `video` (enlace de YouTube) y `videoTitle` (título/pie del vídeo). El build calcula `videoId` y `_tools/pages/producto.js` inserta el reproductor solo en la ficha del producto si hay vídeo (nunca en la portada ni en el listado).
+- Los productos pueden tener: `publicado`, `portada` (mostrar en la colección de la portada), `novedad` (círculo rojo «Novedad» en la ficha), `orden`, `disponibilidad`, `lema`, `resumen`, `specs` (`{nombre,valor}`), `gallery`, `image` y, solo en `guitarras`, `video` (enlace de YouTube), `videoTitle` (título/pie del vídeo) y `descripcion` (texto de la pestaña «Descripción» de la ficha; párrafos separados por una línea en blanco; si está vacío se usa el texto general). El build calcula `videoId` y `_tools/pages/producto.js` inserta el reproductor solo en la ficha del producto si hay vídeo (nunca en la portada ni en el listado).
 - Las fotos subidas desde el panel se referencian como `foto:<id>` y viven en `assets/img/catalogo/`; `safeImage()` resuelve la ruta.
 - **Firestore NO guarda productos**: solo el documento `adminConfig/github` con el token de GitHub del panel. No migrar el catálogo a Firestore.
 - Estado actual del repositorio: `catalogo.json` tiene 12 entradas (incluye una pieza de prueba `prueba` creada desde el panel y `libro-guitarra-lutheria` despublicada); el build publica 10 y la colección de portada cuenta 6 guitarras.
@@ -32,7 +32,7 @@ Este documento describe **cómo está construida la web ahora**. Cualquier cambi
 ## 3. Panel de administración y publicación
 
 - `/admin` son módulos ES: `admin.js`, `editor.js`, `github.js`, `fotos.js`, `publicar.js`, `admin.css`, `firebase-config.js` (generado).
-- Sección «Instrumentos» (`admin/instrumentos.js`): alta, edición, fotos, vídeo, orden, visibilidad, borrado y vista previa de las fichas de folclore, con el mismo flujo de commits que el catálogo.
+- Sección «Instrumentos» (`admin/instrumentos.js`): alta, edición, fotos, vídeo, orden, visibilidad, borrado y vista previa de las fichas de folclore, con el mismo flujo de commits que el catálogo. La foto de cabecera (`image`) se elige pulsando su miniatura (grupo de opciones `#inst-hero`, también con flechas); si no se elige, es la primera foto.
 - Login con Firebase Authentication (CDN 10.12.2). Solo entran los UID permitidos en `firestore.rules` (`isAdmin()`).
 - El token de GitHub se lee/escribe en Firestore; **nunca se guarda en el código ni en el repositorio**.
 - `github.js`: repo `hezuradar/VaeldeGines`, rama `main`, catálogo `_tools/data/catalogo.json`, fotos `assets/img/catalogo/`. Cada guardado es un commit.
@@ -88,6 +88,7 @@ Este documento describe **cómo está construida la web ahora**. Cualquier cambi
 ## 7. SEO, datos estructurados y conversiones
 
 - `build.js` genera canónica, Open Graph, Twitter Card, `sitemap.xml`, `robots.txt` y JSON-LD (LocalBusiness, WebSite, Product, BlogPosting, BreadcrumbList). Usar `absUrl()` y `SITE.url`.
+- Encabezados sin saltos de nivel: el cuerpo de los artículos se nivela en `_tools/pages/article.js` (`normalizeHeadings`, conserva el aspecto con `.prose-hN`); en las plantillas, tras el `<h1>` va un `<h2>`.
 - Meta description ≤158 caracteres (`describe()`), título ≤65 (`titleFor()`). Al añadir páginas, completar `title`, `description`, `active`, `body` y, si aplica, `jsonLd`, `image`, `priority`, `lastmod`, `waText`.
 - Enlaces al formulario: `contactUrl(interes, asunto)`; `main.js` precarga `?interes=` y `?asunto=`.
 - WhatsApp: `waLink(texto)`; el texto por defecto se personaliza por producto con `waText` en `build.js`.

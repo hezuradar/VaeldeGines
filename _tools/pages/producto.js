@@ -16,7 +16,7 @@ const mentoriaOptions = `
       <div class="product__options" aria-label="Modalidades de mentoría">
         <div class="product-option">
           <span class="product-option__tag">Sesión individual</span>
-          <h3>Una sesión</h3>
+          <h2>Una sesión</h2>
           <div class="product-option__price">45 € <small>IVA incl.</small></div>
           <p>Una hora de consultoría 1:1 por videoconferencia para resolver dudas o revisar un proyecto concreto.</p>
           <ul>
@@ -28,7 +28,7 @@ const mentoriaOptions = `
         </div>
         <div class="product-option product-option--featured">
           <span class="product-option__tag">Acompañamiento</span>
-          <h3>Pack 10 sesiones</h3>
+          <h2>Pack 10 sesiones</h2>
           <div class="product-option__price">400 € <small>IVA incl.</small></div>
           <p>Diez sesiones de una hora con apoyo para desarrollar tu plan de negocio y minimizar riesgos.</p>
           <ul>
@@ -101,13 +101,14 @@ module.exports = function productPage(p) {
         ${isMentoria ? '' : '<button class="tabs__btn" type="button" role="tab" aria-selected="false" data-tab="tab-envio">Entrega y garantía</button>'}
       </div>
 
-      <div class="tabs__panel is-active" id="tab-desc" role="tabpanel">
+      <div class="tabs__panel is-active" id="tab-desc" role="tabpanel">${!isMentoria && p.descripcion.length ? `
+        ${p.descripcion.map((parrafo) => `<p>${parrafo}</p>`).join('\n        ')}` : `
         <p>${isMentoria ? 'Las sesiones de mentoría y consultoría tienen una duración de una hora y se realizan por videoconferencia. Puedes contratar una sesión suelta para una consulta concreta o el pack de diez sesiones para un acompañamiento continuado.' : p.desc}</p>
-        <p>${isMentoria ? 'Todas las sesiones pueden grabarse y, si lo deseas, te enviaré una copia del vídeo. Con el pack de diez sesiones podrás desarrollar con mi apoyo un plan de negocio y estudiar cómo minimizar los riesgos.' : `${p.subtitle} Cada pieza que sale del taller se trabaja de forma artesanal y se ajusta a las necesidades concretas de quien la va a utilizar.`}</p>
+        <p>${isMentoria ? 'Todas las sesiones pueden grabarse y, si lo deseas, te enviaré una copia del vídeo. Con el pack de diez sesiones podrás desarrollar con mi apoyo un plan de negocio y estudiar cómo minimizar los riesgos.' : `${p.subtitle} Cada pieza que sale del taller se trabaja de forma artesanal y se ajusta a las necesidades concretas de quien la va a utilizar.`}</p>`}
         ${isMentoria ? `
-        <h3>Dos formas de trabajar juntos</h3>
+        <h2>Dos formas de trabajar juntos</h2>
         <p>Puedes contratar una sesión suelta cuando necesitas una respuesta concreta, o el pack de diez sesiones cuando quieres un acompañamiento continuado con plan de negocio.</p>` : `
-        <h3>Una pieza pensada para ti</h3>
+        <h2>Una pieza pensada para ti</h2>
         <p>Puedes consultar las posibilidades de personalización, materiales y acabados. La conversación inicial sirve para ajustar el proyecto a tu forma de tocar y a tus necesidades.</p>`}
       </div>
 
@@ -115,7 +116,7 @@ module.exports = function productPage(p) {
         ${isMentoria ? `
         <div class="incluye-grid">
           <div class="incluye-block">
-            <h4>Una sesión · 45 €</h4>
+            <h3>Una sesión · 45 €</h3>
             <ul>
               <li>Una sesión de 1 hora por videoconferencia.</li>
               <li>Consultoría 1:1 sobre luthería, artesanía o negocio.</li>
@@ -124,7 +125,7 @@ module.exports = function productPage(p) {
             </ul>
           </div>
           <div class="incluye-block">
-            <h4>Pack 10 sesiones · 400 €</h4>
+            <h3>Pack 10 sesiones · 400 €</h3>
             <ul>
               <li>Diez sesiones de 1 hora por videoconferencia.</li>
               <li>Desarrollo de un plan de negocio con mi apoyo.</li>
@@ -139,7 +140,7 @@ module.exports = function productPage(p) {
         ${isMentoria ? `
         <p>El primer paso es escribirme y contarme en qué punto estás, qué quieres conseguir y qué dudas tienes. Con esa información concretamos la modalidad, la agenda y el alcance de la sesión o del pack.</p>
         <p>Las sesiones se realizan por videoconferencia en el horario acordado. El pack de diez sesiones se distribuye a lo largo del acompañamiento según tu ritmo y tus necesidades.</p>
-        <h3>Qué conviene preparar</h3>
+        <h2>Qué conviene preparar</h2>
         <ul>
           <li>Tu nivel y experiencia en luthería o artesanía.</li>
           <li>El proyecto o la duda concreta que quieres trabajar.</li>
@@ -148,7 +149,7 @@ module.exports = function productPage(p) {
         </ul>` : `
         <p>El proyecto comienza con una conversación para definir las características, los materiales y los acabados. Después se seleccionan las piezas adecuadas y se planifica la construcción en el taller.</p>
         <p>Los plazos dependen del tipo de pieza, de su complejidad y de la planificación del taller. Siempre se confirman antes de iniciar el encargo.</p>
-        <h3>Qué necesito saber de ti</h3>
+        <h2>Qué necesito saber de ti</h2>
         <ul>
           <li>El uso que vas a darle y tu experiencia.</li>
           <li>Referencias de sonido, materiales o acabados que te gusten.</li>

@@ -254,6 +254,22 @@ textarea { resize: vertical; }
 .adm-photo.is-loading { display: grid; place-items: center; padding: 8px; text-align: center; font-size: 11px; color: var(--muted); background: repeating-linear-gradient(45deg, var(--paper), var(--paper) 8px, var(--paper-2) 8px, var(--paper-2) 16px); }
 @media (hover: none) { .adm-photo__actions { opacity: 1; } }
 
+/* Selector visual de la foto de cabecera (instrumentos) */
+.adm-label { font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--muted); }
+.adm-hero-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+.adm-hero-picker:empty { display: none; }
+.adm-hero-picker__empty { margin: 0; font-size: 13px; }
+.adm-hero-picker__empty[hidden] { display: none; }
+.adm-hero-option { position: relative; aspect-ratio: 4 / 3; padding: 0; border: 2px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--paper-2); cursor: pointer; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.adm-hero-option img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .72; filter: saturate(.8); transition: opacity .2s, filter .2s; }
+.adm-hero-option:hover { border-color: var(--brass-ink); transform: translateY(-2px); }
+.adm-hero-option:hover img { opacity: 1; filter: none; }
+.adm-hero-option:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.adm-hero-option.is-selected { border-color: var(--brass-ink); box-shadow: 0 0 0 3px var(--brass-soft); }
+.adm-hero-option.is-selected img { opacity: 1; filter: none; }
+.adm-hero-option__badge { position: absolute; left: 6px; bottom: 6px; padding: 3px 8px; border-radius: 99px; background: var(--brass-ink); color: #fff; font: 600 11px/1.2 "Jost", sans-serif; letter-spacing: .04em; }
+@media (prefers-reduced-motion: reduce) { .adm-hero-option, .adm-hero-option img { transition: none; } .adm-hero-option:hover { transform: none; } }
+
 .adm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
 .adm-field { display: grid; gap: 5px; align-content: start; min-width: 0; }
 .adm-field--wide { grid-column: 1 / -1; }

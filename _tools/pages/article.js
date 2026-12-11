@@ -5,13 +5,34 @@ const { optimizedSrc } = require('../images');
 
 const bySlug = Object.fromEntries(articles.map((a) => [a.slug, a]));
 
+/**
+ * Evita saltos de nivel en los encabezados del cuerpo (el título del artículo es el h1):
+ * cada encabezado baja como mucho un nivel respecto al anterior. El que cambia de nivel
+ * conserva su aspecto original con la clase «prose-hN».
+ */
+function normalizeHeadings(content) {
+  let previous = 1;
+  return content.replace(/<h([1-6])(\s[^>]*)?>([\s\S]*?)<\/h\1>/gi, (match, rawLevel, attrs = '', inner) => {
+    const original = Number(rawLevel);
+    const level = Math.min(Math.max(original, 2), previous + 1);
+    previous = level;
+    if (level === original) return match;
+    const look = `prose-h${original}`;
+    const withClass = /\bclass="/.test(attrs)
+      ? attrs.replace(/\bclass="/, `class="${look} `)
+      : `${attrs} class="${look}"`;
+    return `<h${level}${withClass}>${inner}</h${level}>`;
+  });
+}
+
 function tocOf(content) {
-  return [...content.matchAll(/<h([23]) id="(sec-\d+)">([\s\S]*?)<\/h\1>/g)]
+  return [...content.matchAll(/<h([23]) id="(sec-\d+)"[^>]*>([\s\S]*?)<\/h\1>/g)]
     .map((m) => ({ level: m[1], id: m[2], text: m[3].replace(/<[^>]+>/g, '').trim() }));
 }
 
 module.exports = function articlePage(a) {
-  const toc = tocOf(a.content);
+  const content = normalizeHeadings(a.content);
+  const toc = tocOf(content);
   const pos = articles.findIndex((x) => x.slug === a.slug);
   const prev = articles[pos - 1];
   const next = articles[pos + 1];
@@ -29,7 +50,7 @@ module.exports = function articlePage(a) {
 
   const tocHtml = toc.length ? `
       <div class="sidebar-card">
-        <h3>En este artículo</h3>
+        <h2>En este artículo</h2>
         <nav class="toc" aria-label="Índice del artículo">
           ${toc.map((t) => `<a href="#${t.id}"${t.level === '3' ? ' style="padding-left:12px"' : ''}>${t.text}</a>`).join('\n')}
         </nav>
@@ -56,7 +77,7 @@ module.exports = function articlePage(a) {
   <div class="container article-layout">
     <article>
       <div class="prose reveal">
-        ${a.content}
+        ${content}
       </div>
 
       <div class="article__footer">
@@ -81,12 +102,12 @@ module.exports = function articlePage(a) {
 
     <aside class="article-sidebar">
       <div class="sidebar-card sidebar-summary">
-        <h3>Este artículo</h3>
+        <h2>Este artículo</h2>
         <p>${a.resumen}</p>
       </div>
       ${tocHtml}
       <div class="sidebar-card sidebar-cta">
-        <h3>¿Hablamos del instrumento?</h3>
+        <h2>¿Hablamos del instrumento?</h2>
         <p>Si este artículo te ha dado ideas, cuéntame qué tienes en mente. Estudiaremos el proyecto contigo.</p>
         <a class="btn btn--light btn--sm" href="contacto.html">Hablar con el luthier ${icons.arrow}</a>
       </div>

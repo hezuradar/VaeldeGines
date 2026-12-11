@@ -25,6 +25,13 @@ const escapeHtml = (value) => String(value ?? '')
 const UPLOADED = /^foto:([A-Za-z0-9]{20})$/;
 const UPLOAD_DIR = path.join(__dirname, '..', '..', 'assets', 'img', 'catalogo');
 
+/** Texto con párrafos separados por líneas en blanco → lista de párrafos escapados. */
+const paragraphs = (value) => String(value || '')
+  .split(/\r?\n\s*\r?\n/)
+  .map((p) => p.replace(/\s*\r?\n\s*/g, ' ').trim())
+  .filter(Boolean)
+  .map(escapeHtml);
+
 /** Id de YouTube a partir de las formas habituales de enlace. */
 function youtubeId(value) {
   const match = String(value || '').match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
@@ -67,6 +74,8 @@ function normalize(raw, index) {
     subtitle: escapeHtml(raw.subtitle),
     lema: escapeHtml(raw.lema || fallback.lema || CATEGORIES[cat].label),
     resumen: escapeHtml(raw.resumen || fallback.resumen || raw.desc),
+    // Texto propio de la pestaña «Descripción» (solo guitarras): párrafos separados por una línea en blanco.
+    descripcion: cat === 'guitarras' ? paragraphs(raw.descripcion) : [],
     image: safeImage(raw.image || gallery[0]),
     specs: specs.filter(([k, v]) => k && v).map(([k, v]) => [escapeHtml(k), escapeHtml(v)]),
     gallery,

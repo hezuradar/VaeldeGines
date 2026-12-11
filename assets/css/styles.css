@@ -1446,7 +1446,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .product-option--featured h3 { color: var(--paper); }
 .product-option--featured .product-option__tag { color: var(--brass-light); }
 .product-option__tag { font-size: 8.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--brass-ink); }
-.product-option h3 { margin-top: 8px; font-size: 1.45rem; line-height: 1.15; }
+.product-option h2, .product-option h3 { margin-top: 8px; font-size: 1.45rem; line-height: 1.15; }
 .product-option__price { margin: 14px 0 12px; font-family: var(--serif); font-size: 32px; line-height: 1; }
 .product-option__price small { font-family: var(--sans); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .product-option--featured .product-option__price small { color: rgba(248,244,236,.6); }
@@ -1476,13 +1476,13 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .tabs__panel { display: none; padding-top: 30px; }
 .tabs__panel.is-active { display: block; animation: fadeIn .4s var(--ease); }
 .tabs__panel p + p { margin-top: 14px; }
-.tabs__panel h3 { font-size: 1.45rem; margin: 26px 0 10px; }
+.tabs__panel h2, .tabs__panel h3 { font-size: 1.45rem; margin: 26px 0 10px; }
 .tabs__panel ul { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 .tabs__panel li { position: relative; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; }
 .tabs__panel li::before { content: ""; position: absolute; left: 0; top: .65em; width: 6px; height: 6px; border: 1px solid var(--brass); transform: rotate(45deg); }
 
 .incluye-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
-.incluye-block h4 { font-family: var(--serif); font-size: 1.45rem; font-weight: 500; margin-bottom: 6px; }
+.incluye-block h3, .incluye-block h4 { font-family: var(--serif); font-size: 1.45rem; font-weight: 500; margin-bottom: 6px; }
 .incluye-block ul { margin-top: 10px; }
 .incluye-block li { font-size: 14px; }
 
@@ -1686,7 +1686,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .prose .post-figure--derecha { float: right; width: min(44%, 320px); margin: .35em 0 1em 30px; }
 .prose h2, .prose h3, .prose h4, .prose hr, .post-gallery, .post-video, .post-links, .post-note, .post-cta, .prose blockquote { clear: both; }
 .prose::after { content: ""; display: table; clear: both; }
-.prose h4 { margin-top: 1.5em; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--walnut); }
+.prose h4, .prose .prose-h4 { margin-top: 1.5em; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--walnut); }
 .post-gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
 .post-gallery--1 { grid-template-columns: 1fr; }
 .post-gallery--3 { grid-template-columns: repeat(3, 1fr); }
@@ -1736,13 +1736,13 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
 .article-sidebar { position: sticky; top: 110px; display: flex; flex-direction: column; gap: 30px; }
 .sidebar-card { padding: 26px; background: var(--cream); border: 1px solid var(--line); }
-.sidebar-card h3 { font-family: var(--sans); font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 16px; }
+.sidebar-card h2, .sidebar-card h3 { font-family: var(--sans); font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 16px; }
 .sidebar-summary p { font-size: 14px; line-height: 1.75; color: var(--ink-2); }
 .toc { display: flex; flex-direction: column; gap: 10px; }
 .toc a { font-size: 12.5px; color: var(--muted); line-height: 1.5; transition: color var(--fast), padding-left var(--fast); }
 .toc a:hover { color: var(--brass-ink); padding-left: 4px; }
 .sidebar-cta { background: var(--walnut-deep); color: var(--paper); border: 0; }
-.sidebar-cta h3 { color: var(--brass-light); }
+.sidebar-cta h2, .sidebar-cta h3 { color: var(--brass-light); }
 .sidebar-cta p { font-size: 13px; color: rgba(248,244,236,.68); line-height: 1.6; }
 .sidebar-cta .btn { margin-top: 18px; }
 
