@@ -91,7 +91,7 @@ module.exports = `
       </a>
       <a class="path-card reveal" data-delay="1" href="instrumentos.html">
         <span class="path-card__index">02 — Folclore</span>
-        <img src="assets/img/instrumentos-hero.png" alt="Instrumento de folclore artesanal construido por Vael de Ginés" loading="lazy">
+        <img src="assets/img/instrumentos-bandurria.jpg" alt="Bandurria artesanal de Vael de Ginés en manos de una intérprete" loading="lazy">
         <h3>Instrumentos de folclore</h3>
         <p>Guitarros, laúdes y bandurrias construidos con respeto por la tradición y por la música para la que fueron concebidos.</p>
         <span class="link-arrow">Descubre los instrumentos ${icons.arrow}</span>

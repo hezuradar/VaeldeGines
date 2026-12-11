@@ -11,8 +11,8 @@ ${pageHero({
   title: 'La tradición,<br><em>hecha instrumento.</em>',
   text: 'Construyo artesanalmente instrumentos de cuerda ligados a nuestra tradición musical, respetando su carácter, su historia y la música para la que fueron concebidos.',
   actions: `<a class="btn" href="#catalogo">Explorar instrumentos ${icons.arrow}</a><a class="link-arrow" href="${contactUrl('Instrumento de folclore')}">Consultar mi instrumento ${icons.arrow}</a>`,
-  image: 'assets/img/instrumentos-hero.png',
-  alt: 'Instrumento de folclore artesanal construido por Vael de Ginés',
+  image: 'assets/img/instrumentos-bandurria.jpg',
+  alt: 'Bandurria artesanal de Vael de Ginés en manos de una intérprete',
   caption: 'Tradición viva · Murcia',
   portrait: true
 })}
