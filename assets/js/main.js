@@ -99,53 +99,87 @@
     }
   }
 
-  /* ---------- Gráficas circulares de impacto ---------- */
-  const rings = $$('.impact-ring');
-  if (rings.length) {
-    const animateRing = (ring) => {
-      const bar = $('.impact-ring__bar', ring);
-      const num = $('[data-count]', ring);
-      if (!bar || !num) return;
-      const value = Number(ring.dataset.value) || 0;
-      const pct = Math.min(100, Math.max(0, Number(ring.dataset.percent) || 0)) / 100;
-      const decimals = Number(ring.dataset.decimals) || 0;
-      const circumference = 326.73;
-      const target = circumference * (1 - pct);
-      const format = (v) => decimals ? v.toFixed(decimals).replace('.', ',') : String(Math.round(v));
+  /* ---------- Compromiso: rama que crece, ráfaga de viento y pictogramas ----------
+     El HTML llega en su estado final; aquí se «arma» (todo a cero) y se anima al
+     entrar en pantalla. Con «reducir movimiento» o sin soporte, no se toca nada. */
+  const eco = $('[data-eco]');
+  if (eco && !prefersReduced && window.requestAnimationFrame && 'IntersectionObserver' in window) {
+    const ECO_TREES_MS = 2400;     // rama y contador de árboles
+    const ECO_CO2_DELAY = 500;     // la ráfaga entra un poco después
+    const ECO_CO2_MS = 2200;
+    const ECO_TOTAL_MS = ECO_CO2_DELAY + ECO_CO2_MS;
+    const ECO_CHART_MS = 1600;     // aparición escalonada de los pictogramas
 
-      if (prefersReduced || !window.requestAnimationFrame) {
-        bar.style.strokeDashoffset = target;
-        num.textContent = format(value);
-        return;
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+    const easeInOut = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const backOut = (t) => 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2);
+    const format = (v, d) => (d ? v.toFixed(d).replace('.', ',') : String(Math.round(v)));
+
+    const counters = $$('[data-eco-count]', eco).map((el) => ({
+      el, value: Number(el.dataset.value) || 0, decimals: Number(el.dataset.decimals) || 0
+    }));
+    const twigs = $$('.eco-branch path[pathLength]', eco).map((el) => ({
+      el, from: Number(el.dataset.from) || 0, to: Number(el.dataset.to) || 1
+    }));
+    const leaves = $$('.eco-leaf', eco).map((el) => ({ el, at: Number(el.dataset.at) || 0 }));
+    const [trees, co2] = counters;
+
+    const render = (elapsed) => {
+      const tTrees = clamp(elapsed / ECO_TREES_MS);
+      const tCo2 = clamp((elapsed - ECO_CO2_DELAY) / ECO_CO2_MS);
+
+      // Árboles: el número sube mientras la rama crece y brotan las hojas.
+      if (trees) trees.el.textContent = format(trees.value * easeOut(tTrees), trees.decimals);
+      twigs.forEach(({ el, from, to }) => {
+        el.style.strokeDashoffset = String(1 - easeOut(clamp((tTrees - from) / (to - from))));
+      });
+      leaves.forEach(({ el, at }) => {
+        const s = tTrees <= at ? 0 : backOut(clamp((tTrees - at) / .16));
+        el.setAttribute('transform', `scale(${s.toFixed(3)})`);
+      });
+
+      // CO₂: la cifra llega «soplada» por la ráfaga, desenfocada y desplazada.
+      if (co2) {
+        const e = easeOut(tCo2);
+        co2.el.textContent = format(co2.value * e, co2.decimals);
+        co2.el.style.opacity = String(clamp(tCo2 * 4));
+        co2.el.style.transform = `translateX(${(-30 * (1 - e)).toFixed(1)}px) skewX(${(-14 * (1 - e)).toFixed(1)}deg)`;
+        co2.el.style.filter = `blur(${(5 * (1 - e)).toFixed(2)}px)`;
       }
 
-      bar.style.strokeDashoffset = circumference;
-      num.textContent = format(0);
+      // La foto recupera color y luz al ritmo de los datos.
+      eco.style.setProperty('--grow', easeInOut(clamp(elapsed / ECO_TOTAL_MS)).toFixed(3));
+    };
+
+    const finish = () => {
+      render(ECO_TOTAL_MS);
+      if (co2) ['opacity', 'transform', 'filter'].forEach((p) => co2.el.style.removeProperty(p));
+      eco.style.removeProperty('--grow');
+      eco.classList.add('is-charted');
+      window.setTimeout(() => eco.classList.add('is-done'), ECO_CHART_MS);
+    };
+
+    const play = () => {
+      eco.classList.add('is-playing');
       const start = performance.now();
-      const duration = 1800;
       const tick = (now) => {
-        const t = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - t, 3);
-        bar.style.strokeDashoffset = circumference - (circumference - target) * eased;
-        num.textContent = format(value * eased);
-        if (t < 1) requestAnimationFrame(tick);
+        const elapsed = now - start;
+        if (elapsed >= ECO_TOTAL_MS) { finish(); return; }
+        render(elapsed);
+        requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     };
 
-    if ('IntersectionObserver' in window) {
-      const ringObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            animateRing(entry.target);
-            ringObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: .4 });
-      rings.forEach((ring) => ringObserver.observe(ring));
-    } else {
-      rings.forEach(animateRing);
-    }
+    eco.classList.add('is-armed');
+    render(0);
+    const ecoObserver = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      ecoObserver.disconnect();
+      play();
+    }, { threshold: .35 });
+    ecoObserver.observe(eco);
   }
 
   /* ---------- Testimonios ---------- */

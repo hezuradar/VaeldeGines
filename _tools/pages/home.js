@@ -11,6 +11,7 @@ const articles = require('../data/blog');
 const testimonios = require('../data/testimonios');
 // Datos del bosque de Tree Nation, actualizados periódicamente por .github/workflows/impacto.yml.
 const impacto = require('../data/impacto.json');
+const compromisoVisual = require('./home-compromiso');
 const fmtImpacto = (n) => Number(n).toFixed(2).replace('.', ',');
 const bySlug = Object.fromEntries(articles.map((a) => [a.slug, a]));
 const blogTeaser = (slug) => {
@@ -110,31 +111,7 @@ module.exports = `
       <a class="btn" href="https://tree-nation.com/es/perfil/impacto/vael-de-gines?code=64f099c2343b7&amp;version=v1&amp;utm_source=widget&amp;utm_medium=referral&amp;utm_campaign=net-zero-website&amp;utm_term=660287" target="_blank" rel="noopener"><img src="assets/img/tree-nation-logo.png" alt="Tree Nation" width="640" height="147">Ver el bosque en Tree Nation ${icons.arrow}</a>
     </div>
 
-    <div class="compromiso__visual reveal" data-delay="1">
-      <img src="assets/img/compromiso.webp" alt="Manos sosteniendo tierra con una planta joven" loading="lazy">
-      <div class="compromiso__rings">
-        <div class="impact-ring impact-ring--green" data-value="${impacto.co2}" data-decimals="2" data-percent="75">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <circle class="impact-ring__track" cx="60" cy="60" r="52"></circle>
-            <circle class="impact-ring__bar" cx="60" cy="60" r="52"></circle>
-          </svg>
-          <div class="impact-ring__label">
-            <strong data-count>${fmtImpacto(impacto.co2)}</strong>
-            <span>t CO₂ capturado</span>
-          </div>
-        </div>
-        <div class="impact-ring" data-value="${impacto.arboles}" data-decimals="0" data-percent="65">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <circle class="impact-ring__track" cx="60" cy="60" r="52"></circle>
-            <circle class="impact-ring__bar" cx="60" cy="60" r="52"></circle>
-          </svg>
-          <div class="impact-ring__label">
-            <strong data-count>${impacto.arboles}</strong>
-            <span>árboles plantados</span>
-          </div>
-        </div>
-      </div>
-    </div>
+${compromisoVisual(impacto)}
   </div>
 </section>
 

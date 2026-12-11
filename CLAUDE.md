@@ -98,7 +98,7 @@ Este documento describe **cómo está construida la web ahora**. Cualquier cambi
 
 - Un único `assets/js/main.js` (IIFE, `'use strict'`), helpers `$`/`$$`, `prefersReduced`, `IntersectionObserver`, listeners `passive`. Sin frameworks.
 - `assets/js/analytics.js` es independiente de `main.js`: IIFE mínima que solo cuenta la visita (sin cookies ni datos personales) y nunca debe bloquear ni alterar la página. Su configuración pública se genera en `assets/js/analytics-config.js`.
-- Funciones existentes: menú móvil, barra de progreso, `reveal`, gráficas circulares de impacto, testimonios, tabs, galería, filtros de tienda/blog, ordenación, formularios, limpieza de `vdg-view`, prellenado de contacto, año, subnav activo, newsletter.
+- Funciones existentes: menú móvil, barra de progreso, `reveal`, animación de la sección Compromiso (rama que crece, ráfaga de viento y pictogramas; marcado en `_tools/pages/home-compromiso.js`), testimonios, tabs, galería, filtros de tienda/blog, ordenación, formularios, limpieza de `vdg-view`, prellenado de contacto, año, subnav activo, newsletter.
 - Mantener degradación graceful: contenido visible sin JS (`noscript` para `.reveal`), valores finales en las gráficas si no hay JS, y comprobación de features.
 
 ## 9. Blog y páginas de producto
