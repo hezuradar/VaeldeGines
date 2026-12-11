@@ -3,6 +3,7 @@
 Para cada imagen fuente (jpg, jpeg, png, webp) crea:
   <nombre>-lg.webp  ancho máximo 1600 px
   <nombre>-sm.webp  ancho 800 px (solo si la imagen supera 900 px)
+  <nombre>-xs.webp  ancho 400 px (solo si la imagen supera 450 px), para móviles
 y escribe _tools/data/images.json con las dimensiones, que usa build.js
 para añadir srcset, width y height a cada <img>.
 
@@ -23,9 +24,11 @@ MANIFEST = ROOT / "_tools" / "data" / "images.json"
 LARGE_WIDTH = 1600
 SMALL_WIDTH = 800
 SMALL_THRESHOLD = 900
+XS_WIDTH = 400
+XS_THRESHOLD = 450
 QUALITY = 78
 SOURCE_EXT = {".jpg", ".jpeg", ".png", ".webp"}
-GENERATED_SUFFIXES = ("-lg", "-sm")
+GENERATED_SUFFIXES = ("-lg", "-sm", "-xs")
 
 
 def is_generated(path: Path) -> bool:
@@ -51,6 +54,7 @@ def rel(path: Path) -> str:
 def process(src: Path) -> dict:
     lg = src.with_name(f"{src.stem}-lg.webp")
     sm = src.with_name(f"{src.stem}-sm.webp")
+    xs = src.with_name(f"{src.stem}-xs.webp")
     with Image.open(src) as raw:
         img = ImageOps.exif_transpose(raw)
         if img.mode not in ("RGB", "RGBA"):
@@ -62,6 +66,10 @@ def process(src: Path) -> dict:
             sm_size = (save_webp(img, SMALL_WIDTH, sm) if needs_update(src, sm)
                        else Image.open(sm).size)
             entry.update({"sm": rel(sm), "smw": sm_size[0]})
+        if img.width > XS_THRESHOLD:
+            xs_size = (save_webp(img, XS_WIDTH, xs) if needs_update(src, xs)
+                       else Image.open(xs).size)
+            entry.update({"xs": rel(xs), "xsw": xs_size[0]})
     return entry
 
 

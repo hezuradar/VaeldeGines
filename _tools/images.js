@@ -1,6 +1,6 @@
 'use strict';
 /* Sustituye cada <img> local por su versión WebP optimizada (ver
-   optimize-images.py): añade srcset, sizes, width/height reales,
+   optimize-images.py): añade srcset (400/800/1600 px), sizes, width/height reales,
    carga diferida y decodificación asíncrona.                         */
 
 const fs = require('fs');
@@ -35,8 +35,10 @@ function optimizeTag(tag) {
   let out = setAttr(tag, 'src', entry.lg);
   out = setAttr(out, 'width', String(entry.w));
   out = setAttr(out, 'height', String(entry.h));
-  if (entry.sm) {
-    out = setAttr(out, 'srcset', `${entry.sm} ${entry.smw}w, ${entry.lg} ${entry.w}w`);
+  const variants = [[entry.xs, entry.xsw], [entry.sm, entry.smw]].filter(([file]) => file);
+  if (variants.length) {
+    const srcset = [...variants, [entry.lg, entry.w]].map(([file, w]) => `${file} ${w}w`).join(', ');
+    out = setAttr(out, 'srcset', srcset);
     if (getAttr(out, 'sizes') === null) out = setAttr(out, 'sizes', DEFAULT_SIZES);
   }
   const full = getAttr(out, 'data-full');

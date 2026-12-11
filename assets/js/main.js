@@ -12,7 +12,7 @@
   const header = $('.site-header');
   if (header) {
     const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
-    onScroll();
+    requestAnimationFrame(onScroll); // primera lectura tras el pintado: evita un reflow forzado al cargar
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
@@ -24,7 +24,7 @@
       const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
       progress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
     };
-    updateProgress();
+    requestAnimationFrame(updateProgress);
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', updateProgress, { passive: true });
   }

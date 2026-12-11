@@ -80,8 +80,9 @@ Este documento describe **cómo está construida la web ahora**. Cualquier cambi
 
 ## 6. Imágenes
 
-- Las imágenes fuente (jpg/png/webp) se conservan en `assets/img/`. `optimize-images.py` genera `-lg.webp` (máx. 1600 px) y `-sm.webp` (800 px si supera 900 px) y escribe `_tools/data/images.json`.
-- En las plantillas se pone siempre la **ruta original** (`assets/img/...`); `images.js` sustituye la etiqueta por `src` WebP + `srcset` + `sizes` + `width`/`height` + `loading="lazy"` + `decoding="async"`. No referenciar `-lg`/`-sm` a mano.
+- Las imágenes fuente (jpg/png/webp) se conservan en `assets/img/`. `optimize-images.py` genera `-lg.webp` (máx. 1600 px), `-sm.webp` (800 px si supera 900 px) y `-xs.webp` (400 px si supera 450 px, para móviles) y escribe `_tools/data/images.json`.
+- En las plantillas se pone siempre la **ruta original** (`assets/img/...`); `images.js` sustituye la etiqueta por `src` WebP + `srcset` + `sizes` + `width`/`height` + `loading="lazy"` + `decoding="async"`. No referenciar `-lg`/`-sm`/`-xs` a mano. Si una imagen se muestra pequeña (p. ej. el logo), poner en la plantilla un `sizes` con su ancho real para que el navegador elija la versión ligera.
+- Rendimiento (PageSpeed): las fuentes de Google se cargan sin bloquear (`preload` + `media="print"` → `all`, con `noscript`). La publicación minifica `assets/css/styles.css` con `_tools/minify-css.js` (solo en la copia del CI; el fuente sigue legible). En `main.js`, las lecturas de geometría al cargar (`scrollY`, `scrollHeight`) van dentro de `requestAnimationFrame` para no forzar reflow. La caché corta (10 min) la impone GitHub Pages y no se puede cambiar.
 - Toda imagen decorativa lleva `alt=""`; el resto, alt descriptivo en español.
 - Las fotos del catálogo subidas por el panel van en `assets/img/catalogo/` y se referencian con `foto:<id>` en `catalogo.json`.
 

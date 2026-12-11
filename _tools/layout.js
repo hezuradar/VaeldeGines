@@ -9,6 +9,7 @@ const assetVersion = (rel) => crypto.createHash('sha1')
   .update(fs.readFileSync(path.join(__dirname, '..', rel))).digest('hex').slice(0, 8);
 const CSS_VERSION = assetVersion('assets/css/styles.css');
 const JS_VERSION = assetVersion('assets/js/main.js');
+const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap';
 const ANALYTICS_VERSION = assetVersion('assets/js/analytics.js');
 
 const SITE = {
@@ -73,7 +74,7 @@ function header(active = '') {
   <header class="site-header">
     <div class="container header__inner">
       <a class="brand" href="index.html" aria-label="Vael de Ginés, inicio">
-        <img class="brand__logo" src="assets/img/logo.png" alt="Vael de Ginés" width="120" height="60">
+        <img class="brand__logo" src="assets/img/logo.png" alt="Vael de Ginés" width="120" height="60" sizes="120px" loading="eager">
         <span class="brand__meta">Los Alcázares · Murcia</span>
       </a>
 
@@ -99,7 +100,7 @@ function footer() {
       <div class="footer__top">
         <div class="footer__brand">
           <a href="index.html" aria-label="Vael de Ginés, inicio">
-            <img src="assets/img/logo.png" alt="Vael de Ginés" width="150" height="75" loading="lazy">
+            <img src="assets/img/logo.png" alt="Vael de Ginés" width="150" height="75" loading="lazy" sizes="150px">
           </a>
           <p>Luthería artesanal en Los Alcázares (Murcia). Guitarras personalizadas e instrumentos de folclore construidos a mano, uno a uno.</p>
           <div class="footer__social">
@@ -228,7 +229,10 @@ function page({ file, title, description, active = '', body, bodyClass = '', ima
   <link rel="apple-touch-icon" href="assets/img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Fuentes sin bloquear el pintado: se aplican al llegar (display=swap) -->
+  <link rel="preload" as="style" href="${FONTS_URL}">
+  <link rel="stylesheet" href="${FONTS_URL}" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="${FONTS_URL}"></noscript>
   <link rel="stylesheet" href="assets/css/styles.css?v=${CSS_VERSION}">
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   ${ld}
