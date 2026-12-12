@@ -29,7 +29,7 @@ ${pageHero({
     </div>
     <div class="split__media reveal" data-delay="1">
       <div class="split__frame">
-        <img src="assets/img/guitarro-detail.jpg" alt="Detalle de la caja y los aros de un guitarro murciano" loading="lazy">
+        <img src="assets/img/guitarro-tradicion.jpg" alt="Instrumento de cuerda artesanal de Vael de Ginés, con tapa de madera clara y aros de madera rojiza" loading="lazy">
       </div>
       <p class="split__caption">Guitarro murciano · Detalle de construcción</p>
     </div>
