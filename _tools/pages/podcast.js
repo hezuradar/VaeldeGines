@@ -48,7 +48,7 @@ module.exports = `
     </div>
     <div class="split__media reveal" data-delay="1">
       <div class="split__frame">
-        <img src="assets/img/workshop-1.jpg" alt="Ginés Martínez trabajando en el taller mientras graba el podcast" loading="lazy">
+        <img src="assets/img/podcast-barniz.jpg" alt="Mano del luthier mojando un pincel en un bote de barniz, con una guitarra al fondo" loading="lazy">
       </div>
       <p class="split__caption">Grabado en el taller · Los Alcázares</p>
     </div>
