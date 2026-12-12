@@ -30,7 +30,7 @@ ${pageHero({
     </div>
     <div class="split__media reveal" data-delay="1">
       <div class="split__frame">
-        <img src="assets/img/workshop-2.jpg" alt="Ginés Martínez en su taller durante una sesión de trabajo" loading="lazy">
+        <img src="assets/img/mentoria-ponencia.jpg" alt="Ginés Martínez dando una ponencia en la III Jornada de Artesanía, Diseño e Innovación del Centro de Artesanía de Lorca" loading="lazy">
       </div>
       <p class="split__caption">Más de 10 años de experiencia en el sector</p>
     </div>
