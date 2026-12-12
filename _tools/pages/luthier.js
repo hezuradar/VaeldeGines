@@ -20,10 +20,11 @@ ${pageHero({
 <p>Y, al final, todo sigue teniendo el mismo origen: la curiosidad, las ganas de crear y el respeto por aquello que nos inspira.</p>
 <p><strong>Soy Ginés. Soy Vael de Ginés. Y esta es mi historia.</strong></p>`,
   actions: `<a class="btn" href="${contactUrl('Visita al taller')}">Visitar el taller ${icons.arrow}</a><a class="link-arrow" href="#proceso">Conocer el proceso ${icons.arrow}</a>`,
-  image: 'assets/img/luthier-portrait.jpg',
-  alt: 'Ginés Martínez, luthier artesanal de Vael de Ginés',
+  image: 'assets/img/taller-cabecera.jpg',
+  alt: 'Ginés Martínez revisando el filete de una guitarra en construcción en el taller',
   caption: 'Ginés Martínez · Luthier',
   portrait: true,
+  focus: '50% 8%',
   className: 'page-hero--long'
 })}
 
@@ -97,15 +98,15 @@ ${pageHero({
     </div>
     <div class="gallery-strip">
       <figure class="reveal">
-        <img src="assets/img/workshop-2.jpg" alt="Ginés Martínez cepillando madera en el taller" loading="lazy">
+        <img src="assets/img/taller-banco.jpg" alt="Ginés Martínez cepillando una pieza de madera en el banco de trabajo" loading="lazy" style="object-position:72% 50%">
         <figcaption>El banco de trabajo</figcaption>
       </figure>
       <figure class="reveal" data-delay="1">
-        <img src="assets/img/craft-hands.jpg" alt="Manos del luthier revisando una tapa de guitarra" loading="lazy">
+        <img src="assets/img/taller-precision.jpg" alt="Mano del luthier con el anillo de Vael de Ginés trabajando la madera con un formón" loading="lazy" style="object-position:60% 50%">
         <figcaption>Precisión y paciencia</figcaption>
       </figure>
       <figure class="reveal" data-delay="2">
-        <img src="assets/img/craft-plane.jpg" alt="Cepillo de mano trabajando la madera" loading="lazy">
+        <img src="assets/img/taller-herramientas.jpg" alt="Manos del luthier lijando a mano una pequeña pieza de madera" loading="lazy">
         <figcaption>Herramientas tradicionales</figcaption>
       </figure>
     </div>
