@@ -167,7 +167,7 @@ const SANS = "'Jost', 'Helvetica Neue', Arial, sans-serif";
  */
 export function buildEmail(f, base = siteBase()) {
   if (isHtmlTemplate(f)) return renderHtmlEmail(f, base);
-  const logo = absolute('assets/email/logo.png', base);
+  const logo = absolute('assets/email/logo.png?v=2', base); // ?v: cambiarlo al sustituir el logo, para saltar la caché
   const imagen = absolute(f.imagen, base);
   const botonUrl = absolute(f.botonUrl, base);
   const cuerpo = absolutizeBody(sanitizeHtml(f.cuerpo), base);

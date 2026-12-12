@@ -40,7 +40,7 @@ export const PODCAST_HTML = `<!DOCTYPE html>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="email-surface" style="background-color:#fffdf8;border-bottom:1px solid #ded3c3;">
   <tr>
     <td align="center" style="padding:36px 32px 28px 32px;">
-      <img src="assets/email/emblema.png" width="42" height="42" alt="Emblema Vael de Ginés" style="display:block;margin:0 auto;width:42px;height:42px;" />
+      <img src="assets/email/emblema.png?v=2" width="42" height="42" alt="Emblema Vael de Ginés" style="display:block;margin:0 auto;width:42px;height:42px;" />
       <p data-field="eyebrow" style="margin:14px 0 6px 0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:10px;font-weight:500;letter-spacing:0.24em;text-transform:uppercase;color:#7a5a28;">Podcast · Vael de Ginés</p>
       <h1 data-field="brandName" style="margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;font-weight:500;letter-spacing:0.02em;line-height:1.1;color:#1e1a16;">Vael de Ginés</h1>
       <p data-field="tagline" style="margin:8px 0 0 0;font-family:'Jost',Helvetica,Arial,sans-serif;font-size:13px;font-weight:400;color:#6f655a;">Luthería artesanal · Los Alcázares, Murcia</p>
