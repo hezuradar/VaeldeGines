@@ -62,7 +62,7 @@
   "priceLabel": "Desde 6.200 €",
   "mostrarPrecio": true,
   "desc": "Cedro canadiense · Malaysian blackwood · Ópalo y vidrio",
-  "subtitle": "Una oda a las profundidades del océano.",
+  "subtitle": "Una aparición entre el cielo y las profundidades",
   "specs": [
    {
     "nombre": "Tapa armónica",
@@ -90,7 +90,8 @@
   "publicado": true,
   "novedad": false,
   "lema": "Maestría orgánica",
-  "resumen": "Una oda a las profundidades del océano. Proyección armónica colosal, cedro canadiense y malaysian blackwood .",
+  "resumen": "Una aparición entre el cielo y las profundidades. Proyección, armónica, cedro canadiense y malaysian blackwood .",
+  "descripcion": "Existe un lugar desde el que, cuando cae la noche, es posible contemplar algo extraordinario. Desde un faro, a orillas de un océano oscuro, una enorme ballena dorada emerge de las profundidades para encontrarse con el cielo estrellado.\n\nEsta imagen fue el punto de partida de Golden Whale. Una guitarra concebida a partir de la figura de una gran ballena y de la fascinación por el mundo que habita entre la superficie y el fondo del océano.\n\nLa historia comienza en la roseta, donde la ballena aparece emergiendo de las profundidades y se adentra ligeramente en el círculo de la boca. A su alrededor, unas intensas líneas azules, realizadas con vidrio molido y ópalo, evocan el movimiento del agua. Estas mismas líneas recorren y enmarcan todo el instrumento, como los límites de una obra concebida para ser contemplada.\n\nEl diapasón introduce otro escenario. Está realizado en Purple Heart, una madera cuya particularidad cromática permite apreciar el contraste natural entre duramen y albura. Esta diferencia de tonalidades se convierte aquí en parte del diseño: el marrón claro representa la arena de la costa, mientras que el característico tono lila de la madera dibuja el horizonte. Sobre esa franja de arena se levanta un faro, el lugar desde el que contemplar la aparición de la ballena en las noches más oscuras.\n\nAl girar el instrumento, la historia continúa. En la parte posterior encontramos la cola de la ballena, que parece sumergirse lentamente, adentrándose de nuevo en las profundidades del océano.\n\nAsí, cada elemento forma parte de una misma escena. Desde el faro observamos cómo la ballena abandona el fondo marino, aparece en la superficie, salta y juega bajo un cielo cubierto de estrellas. Después, poco a poco, vuelve a desaparecer en el océano, dejando tras de sí el recuerdo de su paso.\n\nGolden Whale es un ejercicio de diseño en el que las características naturales de los materiales se convierten en recursos narrativos. Las tonalidades del Purple Heart, los destellos del ópalo y el vidrio, y la riqueza de las maderas construyen un paisaje que se extiende por toda la guitarra.\n\nUna pieza que invita a detenerse, observar y descubrir. Porque, en ocasiones, una guitarra puede contener mucho más que música: puede guardar un mundo entero.",
   "portada": true,
   "video": "https://www.youtube.com/watch?v=kWopyfDfqVk",
   "videoTitle": "",
@@ -101,7 +102,7 @@
    "assets/img/catalogo/golden-whale-mx81hr8g-3.webp",
    "assets/img/catalogo/golden-whale-mx81hr8g-4.webp"
   ],
-  "actualizado": "2026-12-07T22:53:56.815Z"
+  "actualizado": "2026-12-12T18:11:18.842Z"
  },
  {
   "slug": "freya",
