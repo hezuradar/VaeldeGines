@@ -116,25 +116,33 @@ ${pageHero({
   <div class="container split">
     <div class="split__media reveal">
       <div class="split__frame">
-        <img src="assets/img/homofaber.webp" alt="Sello Homo Faber" loading="lazy" style="object-fit:contain;background:var(--cream);padding:40px">
+        <div class="seals">
+          <img class="seals__hf" src="assets/img/homofaber.webp" alt="Sello Recommended by Homo Faber Guide" width="240" height="240" sizes="(max-width: 780px) 40vw, 240px" loading="lazy">
+          <img class="seals__murcia" src="assets/img/sello-artesania-murcia.png" alt="Logotipo de Artesanía Región de Murcia" width="180" height="247" sizes="(max-width: 780px) 34vw, 180px" loading="lazy">
+          <img class="seals__ea" src="assets/img/sello-espana-artesana.png" alt="Logotipo de España Artesana" width="360" height="119" sizes="(max-width: 780px) 75vw, 360px" loading="lazy">
+        </div>
       </div>
     </div>
     <div class="split__body reveal" data-delay="1">
       <p class="eyebrow">Reconocimientos</p>
       <h2 class="h2">La confianza se construye<br><em>con hechos.</em></h2>
-      <p class="lead">Formar parte de Homo Faber, recibir el Premio Emprendimiento y el reconocimiento de España Artesana son hitos que comparten un mismo origen: el trabajo bien hecho.</p>
+      <p class="lead">Formar parte de Homo Faber, recibir el Premio Emprendimiento y los reconocimientos de España Artesana y Artesanía Región de Murcia son hitos que comparten un mismo origen: el trabajo bien hecho.</p>
       <div class="credentials credentials--stack">
         <div class="credential">
-          <img src="assets/img/homofaber.webp" alt="" loading="lazy">
+          <img src="assets/img/homofaber.webp" alt="" width="48" height="48" sizes="96px" loading="lazy">
           <div><strong>Homo Faber · Member</strong><span>Fundación Michelangelo · España</span></div>
+        </div>
+        <div class="credential">
+          <img src="assets/img/sello-espana-artesana-icono.png" alt="" width="48" height="48" sizes="96px" loading="lazy">
+          <div><strong>España Artesana</strong><span>Artesanía de autor</span></div>
+        </div>
+        <div class="credential">
+          <img src="assets/img/sello-artesania-murcia-icono.png" alt="" width="48" height="48" sizes="96px" loading="lazy">
+          <div><strong>Artesanía Región de Murcia</strong><span>Sello de artesanía regional</span></div>
         </div>
         <div class="credential">
           ${icons.diamond}
           <div><strong>Premio Emprendimiento</strong><span>Reconocimiento al oficio artesano</span></div>
-        </div>
-        <div class="credential">
-          ${icons.check}
-          <div><strong>España Artesana</strong><span>Artesanía de autor</span></div>
         </div>
       </div>
       <p style="margin-top:30px"><a class="link-arrow" href="https://www.homofaber.com/es/discover/gines-martinez-102ray" target="_blank" rel="noopener">Ver perfil en Homo Faber ${icons.arrow}</a></p>

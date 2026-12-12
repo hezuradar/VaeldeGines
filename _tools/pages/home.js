@@ -166,16 +166,20 @@ ${nGuitarras === 0 ? '' : `<section class="section section--cream" id="coleccion
       <p class="text-muted">Combino técnicas tradicionales, trabajo manual y herramientas de precisión, incorporando la tecnología cuando permite mejorar el resultado. La madera, la acústica y el tiempo marcan el ritmo del taller.</p>
       <div class="credentials">
         <div class="credential">
-          <img src="assets/img/homofaber.webp" alt="Sello Homo Faber" loading="lazy">
+          <img src="assets/img/homofaber.webp" alt="" width="48" height="48" sizes="96px" loading="lazy">
           <div><strong>Homo Faber</strong><span>Member · España</span></div>
+        </div>
+        <div class="credential">
+          <img src="assets/img/sello-espana-artesana-icono.png" alt="" width="48" height="48" sizes="96px" loading="lazy">
+          <div><strong>España Artesana</strong><span>Artesanía certificada</span></div>
+        </div>
+        <div class="credential">
+          <img src="assets/img/sello-artesania-murcia-icono.png" alt="" width="48" height="48" sizes="96px" loading="lazy">
+          <div><strong>Artesanía Región de Murcia</strong><span>Sello de artesanía regional</span></div>
         </div>
         <div class="credential">
           ${icons.diamond}
           <div><strong>Premio Emprendimiento</strong><span>Reconocimiento local</span></div>
-        </div>
-        <div class="credential">
-          ${icons.check}
-          <div><strong>España Artesana</strong><span>Artesanía certificada</span></div>
         </div>
       </div>
       <p style="margin-top:30px"><a class="link-arrow" href="luthier.html#reconocimientos">Conoce mi trabajo ${icons.arrow}</a></p>
