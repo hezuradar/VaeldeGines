@@ -63,7 +63,7 @@ ${pageHero({
 <section class="section section--dark" id="proceso">
   <div class="container process">
     <div class="process__media reveal">
-      <img src="assets/img/workshop-2.jpg" alt="Ginés Martínez trabajando en el taller" loading="lazy">
+      <img src="assets/img/instrumento-caja-abierta.jpg" alt="Caja de un instrumento en construcción, con los aros, el varetaje y la etiqueta de Vael de Ginés" loading="lazy" style="object-position:50% 0%">
     </div>
     <div class="reveal" data-delay="1">
       <p class="eyebrow">Tu instrumento, paso a paso</p>
