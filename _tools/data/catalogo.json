@@ -58,8 +58,8 @@
   "name": "Golden Whale",
   "cat": "guitarras",
   "label": "Guitarras de autor",
-  "price": 6200,
-  "priceLabel": "Desde 6.200 €",
+  "price": 8000,
+  "priceLabel": "Desde 8.000 €",
   "mostrarPrecio": true,
   "desc": "Cedro canadiense · Malaysian blackwood · Ópalo y vidrio",
   "subtitle": "Una aparición entre el cielo y las profundidades",
@@ -102,7 +102,7 @@
    "assets/img/catalogo/golden-whale-mx81hr8g-3.webp",
    "assets/img/catalogo/golden-whale-mx81hr8g-4.webp"
   ],
-  "actualizado": "2026-12-12T18:11:18.842Z"
+  "actualizado": "2026-12-12T18:14:08.015Z"
  },
  {
   "slug": "freya",
