@@ -85,7 +85,7 @@ module.exports = `
     <div class="paths">
       <a class="path-card reveal" href="guitarras.html">
         <span class="path-card__index">01 — Guitarras</span>
-        <img src="assets/img/guitar-paloma.jpg" alt="Guitarra Paloma de Vael de Ginés" loading="lazy">
+        <img src="assets/img/guitarra-roseta-mariposas.jpg" alt="Detalle de guitarra de Vael de Ginés con incrustaciones de mariposas y flores" loading="lazy">
         <h3>Guitarras personalizadas</h3>
         <p>Diseñadas junto a cada músico: maderas, proporciones, ergonomía y ornamentación pensadas para tu forma de tocar.</p>
         <span class="link-arrow">Descubre las guitarras ${icons.arrow}</span>

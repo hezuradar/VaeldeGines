@@ -13,10 +13,10 @@ ${pageHero({
   title: 'Tu esencia es única,<br><em>tu guitarra también.</em>',
   text: 'Construyo guitarras artesanales concebidas alrededor de tu forma de sentir, interpretar y entender la música. Cada instrumento es una creación única, desarrollada contigo y construida sin renunciar a ningún detalle.',
   actions: `<a class="btn" href="${contactUrl('Guitarra personalizada')}">Diseñemos tu guitarra ${icons.arrow}</a><a class="link-arrow" href="#coleccion">Descubre la colección ${icons.arrow}</a>`,
-  image: 'assets/img/guitar-paloma.jpg',
-  alt: 'Guitarra Paloma construida a mano por Vael de Ginés',
-  caption: 'Paloma · Colección de autor',
-  portrait: true
+  image: 'assets/img/guitarra-roseta-mariposas.jpg',
+  alt: 'Detalle de guitarra de Vael de Ginés con incrustaciones de mariposas y flores',
+  caption: 'Ornamentación a mano · Colección de autor',
+  natural: true
 })}
 
 <nav class="subnav" data-subnav aria-label="Secciones de guitarras">
