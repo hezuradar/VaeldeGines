@@ -304,7 +304,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 }
 
 .brand { display: flex; align-items: center; gap: .9rem; flex: none; }
-.brand__logo { width: auto; height: 44px; filter: brightness(0) invert(1); opacity: .95; }
+.brand__logo { width: auto; height: 46px; }
 .brand__meta {
   font-size: .6rem;
   letter-spacing: .18em;
@@ -1105,7 +1105,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   padding: 74px 0 56px;
   border-bottom: 1px solid rgba(248,244,236,.14);
 }
-.footer__brand img { height: 54px; width: auto; filter: invert(1) brightness(1.6); opacity: .92; }
+.footer__brand img { height: 120px; width: auto; }
 .footer__brand p { margin-top: 20px; max-width: 34ch; font-size: 13px; line-height: 1.7; color: rgba(248,244,236,.6); }
 .footer__social { display: flex; gap: 10px; margin-top: 24px; }
 .footer__social a {
@@ -2142,7 +2142,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 
 @media (max-width: 1024px) {
   .header__inner { min-height: 72px; }
-  .brand__logo { height: 40px; }
+  .brand__logo { height: 42px; }
   .nav-desktop, .header__actions .icon-btn { display: none; }
   .menu-toggle { display: inline-flex; }
   .nav { top: 72px; max-height: calc(100vh - 72px); }
@@ -2301,7 +2301,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .topbar__links { gap: 14px; font-size: 9px; }
   .topbar__links a:nth-child(2) { display: none; }
   .brand__text strong { font-size: 18px; }
-  .brand__logo { height: 36px; }
+  .brand__logo { height: 38px; }
   .header__actions .icon-btn { display: none; }
 
   .hero__actions { gap: 16px; }
