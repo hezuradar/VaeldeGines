@@ -20,7 +20,7 @@ module.exports = `
       </div>
     </div>
     <div class="podcast-cover reveal" data-delay="1">
-      <img src="assets/img/podcast-cover.png" alt="Portada del podcast La cabaña del luthier" width="600" height="600">
+      <img src="assets/img/podcast-cabana.jpg" alt="Ilustración de La cabaña del luthier: el luthier canta con un guitarro en las manos junto a una estufa de leña, en una cabaña de madera de noche" width="1600" height="1131">
     </div>
   </div>
 </section>

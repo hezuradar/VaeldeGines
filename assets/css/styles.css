@@ -1962,10 +1962,10 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 /* Podcast */
 .podcast-hero { background: var(--walnut-deep); color: var(--paper); padding: 150px 0 90px; }
 .podcast-hero .eyebrow { color: var(--brass-light); }
-.podcast-hero__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; align-items: center; }
+.podcast-hero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
 .podcast-hero h1 { color: var(--paper); font-size: clamp(2.8rem, 5vw, 4.4rem); }
 .podcast-hero p { color: rgba(248,244,236,.7); margin-top: 20px; max-width: 50ch; }
-.podcast-cover { position: relative; aspect-ratio: 1 / 1; overflow: hidden; border: 1px solid rgba(248,244,236,.18); }
+.podcast-cover { position: relative; aspect-ratio: 1600 / 1131; overflow: hidden; border: 1px solid rgba(248,244,236,.18); }
 .podcast-cover img { width: 100%; height: 100%; object-fit: cover; }
 .podcast-platforms { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 .podcast-note { margin-top: 12px; font-size: 12.5px; line-height: 1.5; color: rgba(248,244,236,.7); }
@@ -2206,7 +2206,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .instrument-facts { position: static; }
   .contact-grid { grid-template-columns: 1fr; }
   .podcast-hero__grid { grid-template-columns: 1fr; }
-  .podcast-cover { max-width: 420px; }
+  .podcast-cover { max-width: 640px; }
   .legal-layout { grid-template-columns: 1fr; gap: 30px; }
   .legal-nav { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px 18px; }
   .legal-nav a { border: 0; }
