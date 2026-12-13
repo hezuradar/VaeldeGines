@@ -22,5 +22,13 @@
   "enlace": "",
   "activo": true,
   "icono": "assets/img/patrocinadores/ds-oil-cream-mxm81xjr-mxm81xjr-1.webp"
+ },
+ {
+  "id": "viquez-guitars-mxm8d0ge",
+  "nombre": "Víquez Guitars",
+  "tipo": "mecenas",
+  "enlace": "",
+  "activo": true,
+  "icono": "assets/img/patrocinadores/viquez-guitars-mxm8d0ge-mxm8d0ge-1.webp"
  }
 ]
