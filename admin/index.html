@@ -21,6 +21,7 @@
       <button type="button" class="adm-btn adm-btn--ghost-light is-active" data-section="catalog">Catálogo</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="instrumentos">Instrumentos</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="opiniones">Opiniones</button>
+      <button type="button" class="adm-btn adm-btn--ghost-light" data-section="patrocinadores">Patrocinadores</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="blog">Blog</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="newsletter">Newsletter</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="estadisticas">Estadísticas</button>
@@ -149,6 +150,24 @@
         <p>Todavía no hay opiniones. Pulsa «Nueva opinión» para añadir la primera.</p>
       </div>
       <div class="adm-opiniones" id="opinionesList"></div>
+    </section>
+
+    <!-- Mecenas y patrocinadores del podcast -->
+    <section id="patrocinadores" hidden>
+      <div class="adm-toolbar">
+        <div>
+          <p class="adm-eyebrow">Podcast</p>
+          <h1>Mecenas <em>y patrocinadores</em></h1>
+          <p class="adm-muted"><span id="patrocinadoresCount">0</span> en la lista · se muestran en el carrusel de «Patrocina el podcast»</p>
+        </div>
+        <div class="adm-toolbar__actions">
+          <button type="button" class="adm-btn" id="nuevoPatrocinador">+ Nuevo patrocinador</button>
+        </div>
+      </div>
+      <div class="adm-empty adm-card" id="patrocinadoresEmpty" hidden>
+        <p>Todavía no hay mecenas ni patrocinadores. Pulsa «Nuevo patrocinador» para añadir el primero. Mientras la lista esté vacía, el carrusel no aparece en la web.</p>
+      </div>
+      <div class="adm-sponsors" id="patrocinadoresList"></div>
     </section>
 
     <!-- Blog -->
@@ -621,6 +640,65 @@
         </label>
         <button type="button" class="adm-btn adm-btn--ghost" data-close>Cancelar</button>
         <button type="submit" class="adm-btn" id="op-save">Guardar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Editor de mecenas y patrocinadores -->
+  <dialog class="adm-dialog" id="patrocinadorEditor" aria-labelledby="patrocinadorEditorTitle">
+    <form id="patrocinadorForm" novalidate>
+      <header class="adm-dialog__head">
+        <div>
+          <p class="adm-eyebrow" id="patrocinadorEditorEyebrow">Nuevo patrocinador</p>
+          <h2 id="patrocinadorEditorTitle">Mecenas o patrocinador</h2>
+        </div>
+        <button type="button" class="adm-icon" data-close aria-label="Cerrar">×</button>
+      </header>
+      <div class="adm-editor">
+        <section class="adm-fields">
+          <div class="adm-sponsor-icon">
+            <div id="pat-icon-preview" aria-hidden="true"></div>
+            <div>
+              <p class="adm-sponsor-icon__label">Icono</p>
+              <div class="adm-sponsor-icon__actions">
+                <button type="button" class="adm-btn adm-btn--ghost" id="pat-icon-pick">Subir icono</button>
+                <button type="button" class="adm-btn adm-btn--danger-ghost" id="pat-icon-remove" hidden>Quitar</button>
+              </div>
+              <small>Mejor cuadrado (logo o foto). Se muestra redondo. Sin icono, aparecen las iniciales.</small>
+              <input type="file" id="pat-icon-file" accept="image/*" hidden>
+            </div>
+          </div>
+          <div class="adm-grid">
+            <div class="adm-field">
+              <label for="pat-nombre">Nombre *</label>
+              <input id="pat-nombre" maxlength="60" required placeholder="Maderas del Sur">
+            </div>
+            <div class="adm-field">
+              <label for="pat-tipo">Tipo</label>
+              <select id="pat-tipo">
+                <option value="patrocinador">Patrocinador</option>
+                <option value="mecenas">Mecenas</option>
+              </select>
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="pat-enlace">Enlace (opcional)</label>
+              <input id="pat-enlace" type="url" inputmode="url" maxlength="300" placeholder="https://…">
+              <small>Si lo pones, el nombre lleva a su web.</small>
+            </div>
+          </div>
+        </section>
+      </div>
+      <p class="adm-error" id="patrocinadorError" role="alert"></p>
+      <footer class="adm-dialog__foot">
+        <button type="button" class="adm-btn adm-btn--danger-ghost" id="pat-delete" hidden>Borrar</button>
+        <span class="adm-spacer"></span>
+        <label class="adm-switch">
+          <input type="checkbox" id="pat-activo" checked>
+          <span class="adm-switch__track" aria-hidden="true"></span>
+          Visible en la web
+        </label>
+        <button type="button" class="adm-btn adm-btn--ghost" data-close>Cancelar</button>
+        <button type="submit" class="adm-btn" id="pat-save">Guardar</button>
       </footer>
     </form>
   </dialog>

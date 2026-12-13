@@ -1,5 +1,32 @@
 'use strict';
 const { contactUrl, icons, ctaBand } = require('../layout');
+const patrocinadores = require('../data/patrocinadores');
+
+/** Icono del patrocinador (foto o, si no hay, círculo con sus iniciales). */
+const sponsorIcon = (p) => (p.icono
+  ? `<img src="${p.icono}" alt="" width="96" height="96" sizes="64px" loading="lazy">`
+  : `<span class="sponsor__initials" aria-hidden="true">${p.iniciales}</span>`);
+
+const sponsorItem = (p) => {
+  const body = `${sponsorIcon(p)}<span class="sponsor__text"><span class="sponsor__name">${p.nombre}</span><span class="sponsor__type">${p.tipo}</span></span>`;
+  return `<li class="sponsor">${p.enlace
+    ? `<a href="${p.enlace}" target="_blank" rel="noopener sponsored">${body}</a>`
+    : `<div>${body}</div>`}</li>`;
+};
+
+/** Cinta de mecenas y patrocinadores. main.js la convierte en carrusel continuo si no cabe en pantalla. */
+function sponsorsCarousel(list) {
+  if (!list.length) return '';
+  return `
+  <div class="container sponsors reveal" data-delay="1">
+    <p class="sponsors__title">Mecenas y patrocinadores del canal</p>
+    <div class="sponsors__viewport">
+      <ul class="sponsors__track" aria-label="Mecenas y patrocinadores">
+        ${list.map(sponsorItem).join('\n        ')}
+      </ul>
+    </div>
+  </div>`;
+}
 
 module.exports = `
 <section class="podcast-hero">
@@ -34,6 +61,7 @@ module.exports = `
     </div>
     <a class="btn" href="${contactUrl('Podcast', 'Patrocinio del podcast')}">Hablemos de patrocinio ${icons.arrow}</a>
   </div>
+  ${sponsorsCarousel(patrocinadores)}
 </section>
 
 <section class="section">

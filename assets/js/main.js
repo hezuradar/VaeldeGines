@@ -182,6 +182,44 @@
     ecoObserver.observe(eco);
   }
 
+  /* ---------- Patrocinadores del podcast: carrusel continuo solo si no caben ---------- */
+  const sponsors = $('.sponsors');
+  if (sponsors && !prefersReduced) {
+    const track = $('.sponsors__track', sponsors);
+    const viewport = $('.sponsors__viewport', sponsors);
+    const SPEED = 40;   // píxeles por segundo
+    const start = () => requestAnimationFrame(() => {
+      track.style.flexWrap = 'nowrap';   // se mide en una sola fila
+      const fits = track.scrollWidth <= viewport.clientWidth;
+      track.style.flexWrap = '';
+      if (fits) return;
+      // Copia de la lista para que el bucle no tenga saltos; oculta a lectores de pantalla y al teclado.
+      $$('.sponsor', track).forEach((item) => {
+        const copy = item.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        $$('a', copy).forEach((a) => a.setAttribute('tabindex', '-1'));
+        track.appendChild(copy);
+      });
+      sponsors.classList.add('is-marquee');
+      sponsors.style.setProperty('--sponsors-time', `${Math.round(track.scrollWidth / 2 / SPEED)}s`);
+      // Botón para detener el movimiento (WCAG 2.2.2): en móvil no hay «pasar el ratón».
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'sponsors__toggle';
+      const label = () => {
+        const paused = sponsors.classList.contains('is-paused');
+        toggle.textContent = paused ? '▶ Reanudar' : '❚❚ Pausar';
+        toggle.setAttribute('aria-pressed', String(paused));
+      };
+      toggle.addEventListener('click', () => { sponsors.classList.toggle('is-paused'); label(); });
+      label();
+      $('.sponsors__title', sponsors).appendChild(toggle);
+    });
+    // Se mide con las fuentes ya cargadas para no equivocarse con el ancho.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start, start);
+    else start();
+  }
+
   /* ---------- Testimonios ---------- */
   const testimonialTrack = $('.testimonial-track');
   if (testimonialTrack) {
