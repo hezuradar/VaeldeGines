@@ -198,6 +198,8 @@
         const copy = item.cloneNode(true);
         copy.setAttribute('aria-hidden', 'true');
         $$('a', copy).forEach((a) => a.setAttribute('tabindex', '-1'));
+        // Las imágenes diferidas no llegan a cargarse si entran moviéndose en una caja recortada.
+        $$('img', copy).forEach((img) => { img.loading = 'eager'; });
         track.appendChild(copy);
       });
       sponsors.classList.add('is-marquee');

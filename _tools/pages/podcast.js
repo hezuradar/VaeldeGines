@@ -4,7 +4,7 @@ const patrocinadores = require('../data/patrocinadores');
 
 /** Icono del patrocinador (foto o, si no hay, círculo con sus iniciales). */
 const sponsorIcon = (p) => (p.icono
-  ? `<img src="${p.icono}" alt="" width="96" height="96" sizes="64px" loading="lazy">`
+  ? `<img src="${p.icono}" alt="" width="96" height="96" sizes="64px" loading="eager">`
   : `<span class="sponsor__initials" aria-hidden="true">${p.iniciales}</span>`);
 
 const sponsorItem = (p) => {
