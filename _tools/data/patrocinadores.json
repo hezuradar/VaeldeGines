@@ -14,5 +14,13 @@
   "enlace": "https://vaeldegines.com",
   "activo": true,
   "icono": "assets/img/patrocinadores/vael-de-gines-mxm6jlj2-mxm6lmox-1.webp"
+ },
+ {
+  "id": "ds-oil-cream-mxm81xjr",
+  "nombre": "DS Oil cream",
+  "tipo": "patrocinador",
+  "enlace": "",
+  "activo": true,
+  "icono": "assets/img/patrocinadores/ds-oil-cream-mxm81xjr-mxm81xjr-1.webp"
  }
 ]
