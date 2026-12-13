@@ -1,1 +1,10 @@
-[]
+[
+ {
+  "id": "hezuradar-mxm0yuea",
+  "nombre": "Hezuradar",
+  "tipo": "patrocinador",
+  "enlace": "https://www.hezuradar.com",
+  "activo": true,
+  "icono": "assets/img/patrocinadores/hezuradar-mxm0yuea-mxm0yuea-1.webp"
+ }
+]
