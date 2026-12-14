@@ -14,7 +14,7 @@ const sponsorItem = (p) => {
     : `<div>${body}</div>`}</li>`;
 };
 
-/** Cinta de mecenas y patrocinadores. main.js la convierte en carrusel continuo si no cabe en pantalla. */
+/** Cinta de mecenas y patrocinadores. main.js la convierte en carrusel continuo. */
 function sponsorsCarousel(list) {
   if (!list.length) return '';
   return `

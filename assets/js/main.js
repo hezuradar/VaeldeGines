@@ -182,28 +182,47 @@
     ecoObserver.observe(eco);
   }
 
-  /* ---------- Patrocinadores del podcast: carrusel continuo solo si no caben ---------- */
+  /* ---------- Patrocinadores del podcast: carrusel continuo (siempre en movimiento) ---------- */
   const sponsors = $('.sponsors');
   if (sponsors && !prefersReduced) {
     const track = $('.sponsors__track', sponsors);
     const viewport = $('.sponsors__viewport', sponsors);
-    const SPEED = 40;   // píxeles por segundo
-    const start = () => requestAnimationFrame(() => {
-      track.style.flexWrap = 'nowrap';   // se mide en una sola fila
-      const fits = track.scrollWidth <= viewport.clientWidth;
-      track.style.flexWrap = '';
-      if (fits) return;
-      // Copia de la lista para que el bucle no tenga saltos; oculta a lectores de pantalla y al teclado.
-      $$('.sponsor', track).forEach((item) => {
-        const copy = item.cloneNode(true);
-        copy.setAttribute('aria-hidden', 'true');
-        $$('a', copy).forEach((a) => a.setAttribute('tabindex', '-1'));
-        // Las imágenes diferidas no llegan a cargarse si entran moviéndose en una caja recortada.
-        $$('img', copy).forEach((img) => { img.loading = 'eager'; });
-        track.appendChild(copy);
-      });
-      sponsors.classList.add('is-marquee');
+    const SPEED = 40;          // píxeles por segundo
+    const RESIZE_DELAY = 200;  // ms de espera tras redimensionar antes de recalcular
+    const originals = $$('.sponsor', track);
+    // Copia oculta a lectores de pantalla y al teclado.
+    const makeCopy = (item) => {
+      const copy = item.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      $$('a', copy).forEach((a) => a.setAttribute('tabindex', '-1'));
+      // Las imágenes diferidas no llegan a cargarse si entran moviéndose en una caja recortada.
+      $$('img', copy).forEach((img) => { img.loading = 'eager'; });
+      return copy;
+    };
+    let builtFor = 0;
+    // La cinta son dos mitades iguales (se desplaza un -50 %) y cada mitad ocupa al menos
+    // el ancho visible, para que el bucle no deje huecos aunque haya pocos patrocinadores.
+    const build = () => {
+      const width = viewport.clientWidth;
+      if (!width || width === builtFor) return;
+      $$('.sponsor[aria-hidden="true"]', track).forEach((copy) => copy.remove());
+      sponsors.classList.add('is-marquee');   // una sola fila: se mide el ancho de la lista
+      const listWidth = track.scrollWidth;
+      if (!listWidth) return;                 // aún sin maquetar: se reintenta al redimensionar
+      builtFor = width;
+      const setsPerHalf = Math.max(1, Math.ceil(width / listWidth));
+      for (let i = 1; i < setsPerHalf * 2; i += 1) {
+        originals.forEach((item) => track.appendChild(makeCopy(item)));
+      }
       sponsors.style.setProperty('--sponsors-time', `${Math.round(track.scrollWidth / 2 / SPEED)}s`);
+    };
+    const start = () => requestAnimationFrame(() => {
+      build();
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(build, RESIZE_DELAY);
+      });
       // Botón para detener el movimiento (WCAG 2.2.2): en móvil no hay «pasar el ratón».
       const toggle = document.createElement('button');
       toggle.type = 'button';
