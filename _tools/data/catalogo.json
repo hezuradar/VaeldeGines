@@ -168,7 +168,7 @@
   "priceLabel": "Desde 3.500 €",
   "mostrarPrecio": false,
   "desc": "Cedro canadiense · Macacauba y olivo .  Equilibrio y timbre.",
-  "subtitle": "La compañera de viaje de la espiritualidad.",
+  "subtitle": "Una expresión de fe a través de la materia.",
   "specs": [
    {
     "nombre": "Tapa armónica",
@@ -197,6 +197,7 @@
   "novedad": false,
   "lema": "El pan y el vino",
   "resumen": "La compañera de viaje hacia la espiritualidad con el pan y el vino. Cedro canadiense y macacauba",
+  "descripcion": "Hay historias que encuentran en la música una forma de expresar aquello que las palabras no siempre consiguen transmitir. Camino nace precisamente de esa idea: convertir las creencias, los valores y la espiritualidad de una persona en parte del diseño de su guitarra.\n\nDesde el comienzo del proyecto, su propietario tenía claro que quería reflejar su vínculo con el cristianismo. El reto consistía en trasladar ese universo simbólico al instrumento de una manera elegante y discreta, integrando sus referencias en la composición sin que estas llegaran a imponerse sobre el conjunto.\n\nEl corazón de ese diseño se encuentra en la roseta. Inspirada en el simbolismo del pan y el vino, presenta una composición de espigas de trigo doradas junto a racimos de uvas, acompañados por hojas verdes de vid. Una representación vegetal que reúne algunos de los símbolos más reconocibles de la tradición cristiana y que convierte la boca de la guitarra en el centro de su identidad ornamental.\n\nEn el fondo encontramos otra referencia cargada de significado: una tira de olivo que recorre la composición. Su presencia evoca la rama de olivo asociada a la paloma de la paz, incorporando al instrumento una idea de esperanza, serenidad y reconciliación.\n\nLa selección de maderas acompaña esta sensibilidad estética. La calidez del cedro en la tapa y el mástil se combina con la personalidad de la macacauba en el fondo y los aros. El ébano del diapasón completa el conjunto con su tonalidad oscura y sobria.\n\nEn Camino, el diseño no busca llamar la atención mediante símbolos explícitos, sino integrarlos en el lenguaje propio de la guitarra. Cada elemento tiene un sentido y cada decisión responde a una intención: crear un instrumento que refleje una parte importante de la identidad de quien lo encargó.\n\nUna guitarra en la que la artesanía se convierte en una forma de expresión personal. Porque, en ocasiones, el verdadero significado de una pieza no está solamente en aquello que vemos, sino en todo lo que representa para quien la contempla.",
   "portada": true,
   "video": "",
   "videoTitle": "",
@@ -209,7 +210,7 @@
    "assets/img/catalogo/camino-mxarux24-5.webp",
    "assets/img/catalogo/camino-mxarux24-6.webp"
   ],
-  "actualizado": "2026-12-05T18:54:49.524Z"
+  "actualizado": "2026-12-14T19:39:00.966Z"
  },
  {
   "slug": "artemisa",
