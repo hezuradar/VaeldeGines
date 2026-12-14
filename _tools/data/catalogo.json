@@ -314,6 +314,53 @@
   "actualizado": "2026-12-12T18:16:32.552Z"
  },
  {
+  "slug": "laud-de-picos",
+  "name": "Laúd de picos",
+  "cat": "folclore",
+  "label": "Instrumentos de folclore",
+  "price": 1600,
+  "priceLabel": "Desde 1600 €",
+  "mostrarPrecio": true,
+  "desc": "El diseño de este laúd parte de una idea clara: conservar la esencia de un instrumento tradicional y explorar nuevas posibilidades estéticas a través de sus formas.",
+  "subtitle": "Tradición reinterpretada a través del diseño.",
+  "specs": [
+   {
+    "nombre": "Tapa",
+    "valor": "Abeto"
+   },
+   {
+    "nombre": "Fondo y aros",
+    "valor": "Palo rojo"
+   },
+   {
+    "nombre": "Mástil",
+    "valor": "Ayous"
+   },
+   {
+    "nombre": "Diapasón",
+    "valor": "Ébano"
+   },
+   {
+    "nombre": "Roseta",
+    "valor": "Palo rojo con dibujo floral"
+   }
+  ],
+  "disponibilidad": "inmediata",
+  "orden": 7,
+  "publicado": true,
+  "novedad": false,
+  "image": "assets/img/catalogo/laud-de-picos-mxnpgodw-1.webp",
+  "gallery": [
+   "assets/img/catalogo/laud-de-picos-mxnpgodw-1.webp",
+   "assets/img/catalogo/laud-de-picos-mxnpgodw-2.webp",
+   "assets/img/catalogo/laud-de-picos-mxnpgodw-3.webp",
+   "assets/img/catalogo/laud-de-picos-mxnpgodw-4.webp",
+   "assets/img/catalogo/laud-de-picos-mxnpgodw-5.webp",
+   "assets/img/catalogo/laud-de-picos-mxnpgodw-6.webp"
+  ],
+  "actualizado": "2026-12-14T20:08:48.889Z"
+ },
+ {
   "slug": "mentoria",
   "name": "Mentoría 1:1",
   "cat": "formacion",
