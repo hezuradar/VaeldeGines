@@ -106,14 +106,14 @@
  },
  {
   "slug": "freya",
-  "name": "Freya",
+  "name": "Freyja",
   "cat": "guitarras",
   "label": "Guitarras de autor",
   "price": 0,
   "priceLabel": "Desde 0 €",
   "mostrarPrecio": false,
-  "desc": "Pícea de Sitka ·Pao Ferro. Graves majestuosos y nitidez lírica.",
-  "subtitle": "Fuerza y belleza de las tempestades del norte.",
+  "desc": "Abeto Sitka ·Pao Ferro. Graves majestuosos y nitidez lírica.",
+  "subtitle": "Un homenaje a la belleza de la mitología nórdica.",
   "specs": [
    {
     "nombre": "Tapa armónica",
@@ -142,6 +142,7 @@
   "novedad": false,
   "lema": "Templanza y tempestad",
   "resumen": "Fuerza y belleza nórdica. Graves majestuosos y nitidez lírica, con abeto Sitka y Pao Ferro de vetas espectaculares.",
+  "descripcion": "Freyja nace de la fascinación por la cultura nórdica y el mundo de la mitología vikinga. Su propietario sentía una especial admiración por esta cultura y, particularmente, por la figura de la diosa Freyja. A partir de esa inspiración desarrollamos una guitarra con un lenguaje estético propio, en la que la ornamentación tradicional nórdica y sus antiguos símbolos se convierten en protagonistas.\n\nEl centro de su identidad se encuentra en la roseta. En lugar de recurrir a una composición ornamental convencional, decidimos transformar su estructura en un espacio dedicado a la escritura rúnica. Las 24 runas del alfabeto rúnico antiguo recorren el círculo principal, rodeando la boca de la guitarra y convirtiendo este elemento en una composición cargada de referencias culturales.\n\nBajo la roseta, el nombre de la diosa aparece representado utilizando esas mismas runas, integrándose en el conjunto como una firma simbólica. A ambos lados, motivos ornamentales inspirados en la iconografía nórdica completan la composición, aportando movimiento y reforzando su carácter.\n\nLa selección de materiales acompaña esta identidad visual. El pao ferro, elegido para el fondo y los aros, aporta profundidad y riqueza cromática, contrastando con la luminosidad de la tapa de abeto. El mástil de cedro y el diapasón de ébano completan una combinación de maderas que equilibra tonalidades claras y oscuras.\n\nOtro de los rasgos distintivos de Freyja se encuentra en sus perfiles. Los detalles en azul claro y rojo recorren el contorno del instrumento, introduciendo dos acentos de color que rompen la sobriedad de las maderas y aportan una personalidad muy particular al conjunto.\n\nFreyja es una interpretación personal de un universo cultural convertido en diseño. Una guitarra en la que las antiguas runas, los motivos ornamentales y la elección de materiales conviven dentro de una misma composición.\n\nUna pieza concebida para trasladar una pasión personal al lenguaje de la artesanía. Porque el diseño también puede ser una forma de contar aquello que nos inspira.",
   "portada": true,
   "video": "",
   "videoTitle": "",
@@ -157,7 +158,7 @@
    "assets/img/catalogo/freya-mx9eh83y-8.webp",
    "assets/img/catalogo/freya-mx9eh83y-9.webp"
   ],
-  "actualizado": "2026-12-05T18:49:38.237Z"
+  "actualizado": "2026-12-14T19:49:14.778Z"
  },
  {
   "slug": "camino",
