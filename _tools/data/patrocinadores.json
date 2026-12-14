@@ -30,5 +30,13 @@
   "enlace": "",
   "activo": true,
   "icono": "assets/img/patrocinadores/viquez-guitars-mxm8d0ge-mxm8d0ge-1.webp"
+ },
+ {
+  "id": "moreno-guitars-mxnsus5r",
+  "nombre": "Moreno Guitars",
+  "tipo": "mecenas",
+  "enlace": "",
+  "activo": true,
+  "icono": "assets/img/patrocinadores/moreno-guitars-mxnsus5r-mxnsus5s-1.webp"
  }
 ]
