@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel del taller · Vael de Ginés</title>
+  <link rel="icon" href="../assets/img/favicon.png" type="image/png" sizes="64x64">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="adm-header">
+    <div class="adm-brand">
+      <img src="../assets/img/logo-emblema.png" alt="" width="32" height="32">
+      <span>Panel del taller</span>
+    </div>
+    <nav class="adm-nav" id="admNav" hidden aria-label="Secciones del panel">
+      <button type="button" class="adm-btn adm-btn--ghost-light is-active" data-section="catalog">Catálogo</button>
+      <button type="button" class="adm-btn adm-btn--ghost-light" data-section="instrumentos">Instrumentos</button>
+      <button type="button" class="adm-btn adm-btn--ghost-light" data-section="opiniones">Opiniones</button>
+      <button type="button" class="adm-btn adm-btn--ghost-light" data-section="patrocinadores">Patrocinadores</button>
+      <button type="button" class="adm-btn adm-btn--ghost-light" data-section="blog">Blog</button>
+      <button type="button" class="adm-btn adm-btn--ghost-light" data-section="newsletter">Newsletter</button>
+      <button type="button" class="adm-btn adm-btn--ghost-light" data-section="estadisticas">Estadísticas</button>
+    </nav>
+    <div class="adm-session" id="session" hidden>
+      <span id="sessionEmail"></span>
+      <button type="button" class="adm-btn adm-btn--ghost-light" id="changeToken">Conexión GitHub</button>
+      <button type="button" class="adm-btn adm-btn--ghost-light" id="logout">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="adm-main">
+    <p class="adm-status" id="status" role="status" aria-live="polite"></p>
+
+    <!-- Inicio de sesión -->
+    <section class="adm-card adm-login" id="login" hidden>
+      <h1>Entrar</h1>
+      <p class="adm-muted">Acceso solo para el taller.</p>
+      <form id="loginForm" novalidate>
+        <label for="loginEmail">Correo electrónico</label>
+        <input id="loginEmail" type="email" autocomplete="username" required>
+        <label for="loginPassword">Contraseña</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required>
+        <button type="submit" class="adm-btn">Entrar</button>
+        <button type="button" class="adm-link" id="forgot">He olvidado la contraseña</button>
+      </form>
+    </section>
+
+    <!-- Sin permisos -->
+    <section class="adm-card" id="denied" hidden>
+      <h1>Sin permisos</h1>
+      <p>Has entrado correctamente, pero esta cuenta todavía no está autorizada para editar el catálogo.</p>
+      <p class="adm-muted">Identificador de la cuenta: <code id="deniedUid"></code></p>
+    </section>
+
+    <!-- Conexión con GitHub (una sola vez) -->
+    <section class="adm-card adm-connect" id="connect" hidden>
+      <p class="adm-eyebrow">Configuración</p>
+      <h1>Conectar con GitHub</h1>
+      <p>El catálogo y las fotos se guardan en el repositorio de la web. Para que el panel pueda guardar los cambios necesita un <strong>token de GitHub</strong>. Se guarda una sola vez en tu cuenta y vale para cualquier móvil u ordenador.</p>
+      <ol class="adm-steps">
+        <li>En GitHub: foto de perfil → <strong>Settings</strong> → <strong>Developer settings</strong> → <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong> → <strong>Generate new token</strong>.</li>
+        <li>En <em>Repository access</em> elige <strong>Only select repositories</strong> → <code>hezuradar/VaeldeGines</code>.</li>
+        <li>En <em>Repository permissions</em>: <strong>Contents: Read and write</strong> y <strong>Actions: Read-only</strong>.</li>
+        <li>Genera el token, cópialo y pégalo aquí.</li>
+      </ol>
+      <form id="connectForm" class="adm-connect__form" novalidate>
+        <label for="ghToken">Token de GitHub</label>
+        <input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" required>
+        <button type="submit" class="adm-btn">Guardar conexión</button>
+      </form>
+    </section>
+
+    <!-- Catálogo -->
+    <section id="catalog" hidden>
+      <div class="adm-publish" id="publishBar" data-state="idle">
+        <span class="adm-publish__dot" aria-hidden="true"></span>
+        <div class="adm-publish__text">
+          <strong id="publishTitle">Comprobando el estado de la web…</strong>
+          <span id="publishInfo" class="adm-muted"></span>
+        </div>
+        <a class="adm-btn adm-btn--ghost" id="publishLink" href="#" target="_blank" rel="noopener" hidden>Ver detalles</a>
+      </div>
+
+      <div class="adm-toolbar">
+        <div>
+          <p class="adm-eyebrow">Tienda</p>
+          <h1>Catálogo <em>del taller</em></h1>
+          <p class="adm-muted"><span id="count">0</span> piezas · <span id="countPublished">0</span> visibles en la web</p>
+        </div>
+        <div class="adm-toolbar__actions">
+          <input type="search" id="search" placeholder="Buscar pieza…" aria-label="Buscar en el catálogo">
+          <button type="button" class="adm-btn" id="new">+ Nueva pieza</button>
+        </div>
+      </div>
+
+      <div class="adm-chips" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="adm-chip is-active" data-cat="all">Todas</button>
+        <button type="button" class="adm-chip" data-cat="guitarras">Guitarras de autor</button>
+        <button type="button" class="adm-chip" data-cat="folclore">Folclore</button>
+        <button type="button" class="adm-chip" data-cat="maderas">Maderas</button>
+        <button type="button" class="adm-chip" data-cat="formacion">Formación</button>
+        <button type="button" class="adm-chip" data-cat="accesorios">Accesorios</button>
+        <button type="button" class="adm-chip" data-cat="arte">Arte</button>
+      </div>
+
+      <div class="adm-empty adm-card" id="empty" hidden>
+        <p>El catálogo está vacío. Pulsa «Nueva pieza» para dar de alta la primera.</p>
+      </div>
+
+      <div class="adm-grid-cards" id="grid"></div>
+    </section>
+
+    <!-- Instrumentos de folclore -->
+    <section id="instrumentos" hidden>
+      <div class="adm-toolbar">
+        <div>
+          <p class="adm-eyebrow">Folclore</p>
+          <h1>Instrumentos <em>de folclore</em></h1>
+          <p class="adm-muted"><span id="instCount">0</span> fichas · <span id="instCountPublished">0</span> visibles en la web</p>
+        </div>
+        <div class="adm-toolbar__actions">
+          <input type="search" id="instSearch" placeholder="Buscar instrumento…" aria-label="Buscar instrumento">
+          <button type="button" class="adm-btn" id="instNew">+ Nuevo instrumento</button>
+        </div>
+      </div>
+      <div class="adm-empty adm-card" id="instEmpty" hidden>
+        <p>No hay fichas de instrumentos. Pulsa «Nuevo instrumento» para crear la primera.</p>
+      </div>
+      <div class="adm-grid-cards" id="instGrid"></div>
+    </section>
+
+    <!-- Opiniones de la portada -->
+    <section id="opiniones" hidden>
+      <div class="adm-toolbar">
+        <div>
+          <p class="adm-eyebrow">Portada</p>
+          <h1>Opiniones <em>de los músicos</em></h1>
+          <p class="adm-muted"><span id="opinionesCount">0</span> opiniones · se muestran en el carrusel de la portada</p>
+        </div>
+        <div class="adm-toolbar__actions">
+          <button type="button" class="adm-btn" id="nuevaOpinion">+ Nueva opinión</button>
+        </div>
+      </div>
+      <div class="adm-empty adm-card" id="opinionesEmpty" hidden>
+        <p>Todavía no hay opiniones. Pulsa «Nueva opinión» para añadir la primera.</p>
+      </div>
+      <div class="adm-opiniones" id="opinionesList"></div>
+    </section>
+
+    <!-- Mecenas y patrocinadores del podcast -->
+    <section id="patrocinadores" hidden>
+      <div class="adm-toolbar">
+        <div>
+          <p class="adm-eyebrow">Podcast</p>
+          <h1>Mecenas <em>y patrocinadores</em></h1>
+          <p class="adm-muted"><span id="patrocinadoresCount">0</span> en la lista · se muestran en el carrusel de «Patrocina el podcast»</p>
+        </div>
+        <div class="adm-toolbar__actions">
+          <button type="button" class="adm-btn" id="nuevoPatrocinador">+ Nuevo patrocinador</button>
+        </div>
+      </div>
+      <div class="adm-empty adm-card" id="patrocinadoresEmpty" hidden>
+        <p>Todavía no hay mecenas ni patrocinadores. Pulsa «Nuevo patrocinador» para añadir el primero. Mientras la lista esté vacía, el carrusel no aparece en la web.</p>
+      </div>
+      <div class="adm-sponsors" id="patrocinadoresList"></div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" hidden>
+      <div class="adm-toolbar">
+        <div>
+          <p class="adm-eyebrow">Cuaderno del taller</p>
+          <h1>Artículos <em>del blog</em></h1>
+          <p class="adm-muted"><span id="blogCount">0</span> artículos · cada uno tiene su propia página</p>
+        </div>
+        <div class="adm-toolbar__actions">
+          <input type="search" id="blogSearch" placeholder="Buscar artículo…" aria-label="Buscar en el blog">
+          <button type="button" class="adm-btn" id="nuevoArticulo">+ Nuevo artículo</button>
+        </div>
+      </div>
+      <div class="adm-empty adm-card" id="blogEmpty" hidden>
+        <p>Todavía no hay artículos. Pulsa «Nuevo artículo» para escribir el primero.</p>
+      </div>
+      <div class="adm-grid-cards" id="blogList"></div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="newsletter" hidden>
+      <div class="adm-toolbar">
+        <div>
+          <p class="adm-eyebrow">Correo a los suscriptores</p>
+          <h1>Newsletter <em>del taller</em></h1>
+        </div>
+      </div>
+
+      <dl class="nl-stats" aria-label="Resumen de suscriptores">
+        <div><dt>Activos</dt><dd id="nlStatActivos">0</dd></div>
+        <div><dt>Nuevos (30 días)</dt><dd id="nlStatNuevos">0</dd></div>
+        <div><dt>Bajas</dt><dd id="nlStatBajas">0</dd></div>
+        <div><dt>Duplicados</dt><dd id="nlStatDuplicados">0</dd></div>
+      </dl>
+
+      <div class="nl-tabs" role="tablist" aria-label="Apartados de la newsletter">
+        <button type="button" role="tab" class="nl-tab is-active" data-nl-tab="subs" aria-selected="true">Suscriptores</button>
+        <button type="button" role="tab" class="nl-tab" data-nl-tab="compose" aria-selected="false">Redactar y enviar</button>
+        <button type="button" role="tab" class="nl-tab" data-nl-tab="templates" aria-selected="false">Plantillas</button>
+        <button type="button" role="tab" class="nl-tab" data-nl-tab="history" aria-selected="false">Historial</button>
+      </div>
+
+      <!-- Suscriptores -->
+      <div class="nl-panel" data-nl-panel="subs" role="tabpanel">
+        <div class="nl-subbar">
+          <div class="adm-chips nl-filter" role="group" aria-label="Filtrar por estado">
+            <button type="button" class="adm-chip is-active" data-nl-filter="activo">Activos</button>
+            <button type="button" class="adm-chip" data-nl-filter="baja">Bajas</button>
+            <button type="button" class="adm-chip" data-nl-filter="all">Todos</button>
+          </div>
+          <div class="adm-toolbar__actions">
+            <input type="search" id="nlSearch" placeholder="Buscar correo o nombre…" aria-label="Buscar suscriptor">
+            <button type="button" class="adm-btn" id="nlAdd">+ Añadir</button>
+            <button type="button" class="adm-btn adm-btn--ghost" id="nlImport">Importar</button>
+            <button type="button" class="adm-btn adm-btn--ghost" id="nlExport">Exportar CSV</button>
+          </div>
+        </div>
+
+        <div class="nl-bulk" id="nlBulk" hidden>
+          <strong><span id="nlSelCount">0</span> seleccionados</strong>
+          <button type="button" class="adm-btn adm-btn--sm" id="nlBulkSend">Enviar solo a estos</button>
+          <button type="button" class="adm-btn adm-btn--sm adm-btn--ghost" id="nlBulkBaja">Dar de baja</button>
+          <button type="button" class="adm-btn adm-btn--sm adm-btn--ghost" id="nlBulkAlta">Reactivar</button>
+          <button type="button" class="adm-btn adm-btn--sm adm-btn--danger-ghost" id="nlBulkDelete">Borrar</button>
+          <button type="button" class="adm-link" id="nlBulkClear">Quitar selección</button>
+        </div>
+
+        <p class="nl-dupes" id="nlDupes" hidden>Hay direcciones repetidas (la misma persona se suscribió varias veces). Al enviar solo recibe un correo cada una. <button type="button" class="adm-link" id="nlDedupe">Limpiar duplicados</button></p>
+
+        <div class="adm-empty adm-card" id="nlEmpty" hidden>
+          <p>No hay suscriptores en esta vista. Los correos que se den de alta en el pie de la web aparecerán aquí.</p>
+        </div>
+        <div class="nl-table-wrap" id="nlTableWrap">
+          <table class="nl-table">
+            <thead>
+              <tr>
+                <th scope="col" class="nl-check"><input type="checkbox" id="nlSelectAll" aria-label="Seleccionar todos los visibles"></th>
+                <th scope="col">Correo</th>
+                <th scope="col">Nombre</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Origen</th>
+                <th scope="col">Alta</th>
+                <th scope="col"><span class="sr-only">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody id="nlList"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Redactar -->
+      <div class="nl-panel" data-nl-panel="compose" role="tabpanel" hidden>
+        <div class="nl-compose">
+          <form id="nlForm" class="adm-card nl-compose__form" novalidate>
+            <div class="nl-tpl-edit" id="nlTplEdit" hidden>
+              <div>
+                <p class="adm-eyebrow">Plantilla</p>
+                <h2 id="nlTplTitle">Nueva plantilla</h2>
+                <p class="adm-muted">Mientras editas una plantilla no se envía nada. Al guardar o cancelar vuelves al correo que estabas redactando.</p>
+              </div>
+              <div class="adm-grid">
+                <div class="adm-field"><label for="nlTplName">Nombre de la plantilla *</label><input id="nlTplName" maxlength="60" autocomplete="off"></div>
+                <div class="adm-field"><label for="nlTplDesc">Descripción <small>Para qué sirve (opcional)</small></label><input id="nlTplDesc" maxlength="120" autocomplete="off"></div>
+              </div>
+              <p class="adm-error" id="nlTplError" role="alert"></p>
+              <div class="nl-actions">
+                <button type="button" class="adm-btn adm-btn--publish" id="nlTplSave">Guardar plantilla</button>
+                <button type="button" class="adm-btn adm-btn--ghost" id="nlTplCancel">Cancelar</button>
+              </div>
+            </div>
+            <div class="nl-compose__head nl-send-only">
+              <div class="adm-field">
+                <label for="nlTemplate">Plantilla</label>
+                <select id="nlTemplate"></select>
+              </div>
+              <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="nlSaveTemplate">Guardar como plantilla</button>
+            </div>
+            <div class="adm-field"><label for="nlAsunto">Asunto *</label><input id="nlAsunto" maxlength="140" required></div>
+            <div class="adm-field"><label for="nlPreheader">Texto de vista previa <small>Lo que se ve junto al asunto en la bandeja de entrada</small></label><input id="nlPreheader" maxlength="140"></div>
+            <div class="nl-params" id="nlParams" hidden>
+              <details class="nl-source nl-template-only" id="nlSourceBox">
+                <summary>Código HTML de la plantilla</summary>
+                <p class="adm-muted">Pega aquí el correo completo. Cada elemento con <code>data-field="…"</code> y cada imagen se convierten en un campo editable, y cada bloque entre <code>&lt;!-- VAEL:BLOCK:START id="…" type="…" --&gt;</code> y <code>&lt;!-- VAEL:BLOCK:END id="…" --&gt;</code> se puede incluir o quitar. El enlace con <code>data-field="unsubscribeUrl"</code> o <code>href="#unsubscribe"</code> será siempre el de baja.</p>
+                <textarea id="nlSource" rows="14" spellcheck="false" aria-label="Código HTML de la plantilla"></textarea>
+              </details>
+              <p class="adm-muted nl-params__help">Cambia los textos, enlaces e imágenes del correo. Desmarca un bloque para quitarlo de este envío. Puedes usar <code>{{nombre}}</code> en cualquier texto.</p>
+              <div id="nlParamList"></div>
+            </div>
+            <div class="nl-std" id="nlStdFields">
+            <div class="adm-field"><label for="nlTitulo">Título del correo</label><input id="nlTitulo" maxlength="120"></div>
+            <div class="adm-field" id="nlImagenSlot"></div>
+            <div class="adm-field">
+              <span class="nl-label">Mensaje *</span>
+              <div class="adm-rich">
+                <div class="adm-rich__tools" id="nlTools">
+                  <button type="button" data-cmd="bold" title="Negrita"><b>B</b></button>
+                  <button type="button" data-cmd="italic" title="Cursiva"><i>I</i></button>
+                  <button type="button" data-block="h2" title="Subtítulo">H2</button>
+                  <button type="button" data-block="p" title="Párrafo">¶</button>
+                  <button type="button" data-cmd="insertUnorderedList" title="Lista">• Lista</button>
+                  <button type="button" data-block="blockquote" title="Cita">Cita</button>
+                  <button type="button" data-link title="Enlace">Enlace</button>
+                  <button type="button" data-image title="Imagen">Imagen</button>
+                  <button type="button" data-var="{{nombre}}" title="Insertar el nombre del suscriptor">{{nombre}}</button>
+                  <button type="button" class="adm-rich__mode" id="nlMode">Ver HTML</button>
+                </div>
+                <div class="adm-rich__editor nl-editor" id="nlEditor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Mensaje"></div>
+                <textarea class="adm-rich__html" id="nlHtml" rows="14" aria-label="Mensaje en HTML" hidden></textarea>
+              </div>
+            </div>
+            <div class="adm-field"><label for="nlBoton">Texto del botón <small>Vacío = sin botón</small></label><input id="nlBoton" maxlength="40"></div>
+            <div class="adm-field" id="nlBotonUrlSlot"></div>
+            </div>
+
+            <fieldset class="nl-recipients nl-send-only">
+              <legend>Destinatarios</legend>
+              <label class="nl-radio"><input type="radio" name="nlTo" value="activos" checked> Todos los activos (<span id="nlToActivos">0</span>)</label>
+              <label class="nl-radio"><input type="radio" name="nlTo" value="seleccion" id="nlToSelRadio"> Solo los seleccionados en «Suscriptores» (<span id="nlToSel">0</span>)</label>
+            </fieldset>
+
+            <p class="nl-quota nl-send-only" id="nlQuota" role="status"></p>
+            <div class="nl-actions nl-send-only">
+              <button type="submit" class="adm-btn adm-btn--publish" id="nlSend">Enviar newsletter</button>
+              <button type="button" class="adm-btn adm-btn--ghost" id="nlTest">Enviarme una prueba</button>
+              <button type="button" class="adm-link" id="nlClear">Vaciar</button>
+            </div>
+            <p class="adm-muted nl-help nl-send-only">Cada suscriptor recibe un correo individual desde el Gmail del taller, con su nombre y su propio enlace de baja. Gmail permite unos 100 envíos al día: si la lista es más larga, el resto queda pendiente para el día siguiente.</p>
+          </form>
+
+          <aside class="nl-preview" aria-label="Vista previa del correo">
+            <div class="nl-preview__bar">
+              <span class="adm-eyebrow">Vista previa</span>
+              <div class="nl-preview__modes">
+                <button type="button" class="adm-chip is-active" data-nl-device="desktop">Ordenador</button>
+                <button type="button" class="adm-chip" data-nl-device="mobile">Móvil</button>
+              </div>
+            </div>
+            <div class="nl-inbox"><strong id="nlPrevSubject">Asunto</strong><span id="nlPrevPre"></span></div>
+            <div class="nl-frame" id="nlFrameWrap"><iframe id="nlFrame" title="Vista previa del correo" sandbox="allow-same-origin"></iframe></div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Plantillas -->
+      <div class="nl-panel" data-nl-panel="templates" role="tabpanel" hidden>
+        <div class="nl-tpl-bar">
+          <p class="adm-muted">Crea, modifica, duplica o borra plantillas. Las del taller también se pueden cambiar; si las modificas puedes volver a su versión original.</p>
+          <div class="adm-toolbar__actions">
+            <button type="button" class="adm-link" id="nlTplRestore" hidden>Recuperar plantillas del taller</button>
+            <button type="button" class="adm-btn adm-btn--ghost" id="nlTplNewHtml">+ Desde código HTML</button>
+            <button type="button" class="adm-btn" id="nlTplNew">+ Nueva plantilla</button>
+          </div>
+        </div>
+        <div class="adm-empty adm-card" id="nlTemplatesEmpty" hidden><p>No hay plantillas. Pulsa «Nueva plantilla» para crear una.</p></div>
+        <div class="nl-templates" id="nlTemplates"></div>
+      </div>
+
+      <!-- Historial -->
+      <div class="nl-panel" data-nl-panel="history" role="tabpanel" hidden>
+        <div class="nl-history-head">
+          <p class="adm-muted">Envíos hechos desde el panel, con lo que se ha enviado, los errores y lo que queda pendiente.</p>
+          <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="nlHistoryRefresh">Actualizar</button>
+        </div>
+        <div class="adm-empty adm-card" id="nlHistoryEmpty" hidden><p>Todavía no se ha enviado ninguna newsletter.</p></div>
+        <div class="nl-history" id="nlHistory"></div>
+      </div>
+    </section>
+
+    <!-- Estadísticas de tráfico -->
+    <section id="estadisticas" hidden>
+      <div class="adm-toolbar">
+        <div>
+          <p class="adm-eyebrow">Tráfico de la web</p>
+          <h1>Estadísticas <em>del taller</em></h1>
+          <p class="adm-muted">Visitas reales a cada página y ficha, medidas desde la propia web.</p>
+        </div>
+        <div class="adm-toolbar__actions">
+          <div class="adm-chips st-days" role="group" aria-label="Periodo de las estadísticas">
+            <button type="button" class="adm-chip" data-st-days="7">7 días</button>
+            <button type="button" class="adm-chip is-active" data-st-days="30">30 días</button>
+            <button type="button" class="adm-chip" data-st-days="90">90 días</button>
+          </div>
+          <button type="button" class="adm-btn adm-btn--ghost" id="stRefresh">Actualizar</button>
+        </div>
+      </div>
+
+      <p class="st-note">Medición propia, agregada y sin cookies: solo se guarda el número de visitas por página y día. No se guardan direcciones IP ni datos personales. <strong>Los datos empiezan el día en que se publica esta versión.</strong></p>
+
+      <p class="adm-status" id="stStatus" role="status" aria-live="polite"></p>
+
+      <dl class="st-kpis" id="stKpis" aria-label="Resumen de visitas"></dl>
+
+      <div class="adm-card st-chart-card">
+        <div class="st-chart-head">
+          <div>
+            <h2>Visitas por día</h2>
+            <p class="adm-muted" id="stChartBest"></p>
+          </div>
+          <span class="st-chart-total" id="stChartTotal"></span>
+        </div>
+        <div class="st-chart" id="stChart"></div>
+      </div>
+
+      <div class="st-two">
+        <section class="adm-card st-top">
+          <h2>Páginas más vistas</h2>
+          <p class="adm-muted">Inicio, tienda, contacto, blog…</p>
+          <div id="stTopPages"></div>
+        </section>
+        <section class="adm-card st-top">
+          <h2>Fichas más vistas</h2>
+          <p class="adm-muted">Guitarras, instrumentos y productos del catálogo.</p>
+          <div id="stTopFichas"></div>
+        </section>
+      </div>
+
+      <div class="adm-card st-table-card">
+        <div class="st-table-head">
+          <div>
+            <h2>Detalle por página</h2>
+            <p class="adm-muted"><span id="stTableCount">0 páginas</span> en el periodo seleccionado</p>
+          </div>
+          <div class="adm-toolbar__actions">
+            <input type="search" id="stSearch" placeholder="Buscar página…" aria-label="Buscar página">
+          </div>
+        </div>
+        <div class="adm-chips" role="group" aria-label="Filtrar por tipo de página">
+          <button type="button" class="adm-chip is-active" data-st-filter="all">Todo</button>
+          <button type="button" class="adm-chip" data-st-filter="pagina">Páginas</button>
+          <button type="button" class="adm-chip" data-st-filter="ficha">Fichas</button>
+          <button type="button" class="adm-chip" data-st-filter="blog">Blog</button>
+        </div>
+        <div class="st-table-wrap" id="stTableWrap"></div>
+        <p class="st-empty" id="stEmpty" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editor -->
+  <dialog class="adm-dialog adm-dialog--wide" id="editor" aria-labelledby="editorTitle">
+    <form id="editorForm" novalidate>
+      <header class="adm-dialog__head">
+        <div>
+          <p class="adm-eyebrow" id="editorEyebrow">Nueva pieza</p>
+          <h2 id="editorTitle">Pieza</h2>
+        </div>
+        <button type="button" class="adm-icon" data-close aria-label="Cerrar">×</button>
+      </header>
+
+      <div class="adm-editor">
+        <!-- Fotos -->
+        <section class="adm-photos" aria-labelledby="photosTitle">
+          <h3 id="photosTitle">Fotos <small>La primera es la principal</small></h3>
+          <label class="adm-drop" id="drop">
+            <input type="file" id="fileInput" accept="image/*" multiple>
+            <span class="adm-drop__icon" aria-hidden="true">＋</span>
+            <strong>Arrastra fotos aquí</strong>
+            <span>o pulsa para elegirlas · se optimizan automáticamente</span>
+          </label>
+          <ul class="adm-photo-list" id="photoList" aria-label="Fotos de la pieza"></ul>
+        </section>
+
+        <!-- Datos -->
+        <section class="adm-fields">
+          <div class="adm-grid">
+            <div class="adm-field adm-field--wide">
+              <label for="f-name">Nombre *</label>
+              <input id="f-name" name="name" maxlength="80" required>
+            </div>
+            <div class="adm-field">
+              <label for="f-cat">Categoría *</label>
+              <select id="f-cat" name="cat" required>
+                <option value="guitarras">Guitarras</option>
+                <option value="folclore">Folclore</option>
+                <option value="maderas">Maderas</option>
+                <option value="formacion">Formación</option>
+                <option value="accesorios">Accesorios</option>
+                <option value="arte">Arte</option>
+              </select>
+            </div>
+            <div class="adm-field">
+              <label for="f-label">Colección / etiqueta</label>
+              <input id="f-label" name="label" maxlength="80" placeholder="Guitarras de autor">
+            </div>
+            <div class="adm-field">
+              <label for="f-price">Precio (€) *</label>
+              <input id="f-price" name="price" type="number" min="0" step="1" required>
+            </div>
+            <div class="adm-field">
+              <label for="f-priceLabel">Texto del precio</label>
+              <input id="f-priceLabel" name="priceLabel" maxlength="40" placeholder="Desde 6.200 €">
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label class="adm-switch">
+                <input type="checkbox" id="f-mostrarPrecio" name="mostrarPrecio">
+                <span class="adm-switch__track" aria-hidden="true"></span>
+                Mostrar el precio en la web <small>(si se desactiva, aparece «Precio a consultar»)</small>
+              </label>
+            </div>
+            <div class="adm-field">
+              <label for="f-disp">Disponibilidad</label>
+              <select id="f-disp" name="disponibilidad">
+                <option value="encargo">Por encargo</option>
+                <option value="inmediata">Entrega inmediata</option>
+              </select>
+            </div>
+            <div class="adm-field">
+              <label for="f-orden">Orden en el catálogo</label>
+              <input id="f-orden" name="orden" type="number" step="1">
+            </div>
+            <fieldset class="adm-field adm-field--wide adm-autor" id="autorFields">
+              <legend>Colección de autor <small>Página Guitarras y, si se marca, portada</small></legend>
+              <label class="adm-switch adm-portada">
+                <input type="checkbox" id="f-portada" name="portada">
+                <span class="adm-switch__track" aria-hidden="true"></span>
+                Mostrar en la portada <small>(cuenta en «Seis instrumentos, seis historias»)</small>
+              </label>
+              <div class="adm-grid">
+                <div class="adm-field">
+                  <label for="f-lema">Lema</label>
+                  <input id="f-lema" name="lema" maxlength="60" placeholder="Serie exclusiva">
+                </div>
+                <div class="adm-field adm-field--wide">
+                  <label for="f-resumen">Texto para la colección de autor</label>
+                  <textarea id="f-resumen" name="resumen" rows="3" maxlength="400" placeholder="Inspirada en… Tono…, con tapa de…"></textarea>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="adm-field adm-field--wide adm-specs" id="videoFields">
+              <legend>Vídeo de la ficha <small>Solo en la página del instrumento · Nunca en la portada ni en el listado</small></legend>
+              <div class="adm-grid">
+                <div class="adm-field adm-field--wide">
+                  <label for="f-video">Vídeo de YouTube</label>
+                  <input id="f-video" name="video" maxlength="300" placeholder="https://www.youtube.com/watch?v=…">
+                  <small>Opcional. Se muestra dentro de la ficha de esta guitarra.</small>
+                </div>
+                <div class="adm-field adm-field--wide">
+                  <label for="f-video-title">Título del vídeo</label>
+                  <input id="f-video-title" name="videoTitle" maxlength="140" placeholder="Así suena esta guitarra">
+                </div>
+              </div>
+            </fieldset>
+            <div class="adm-field adm-field--wide">
+              <label for="f-subtitle">Subtítulo</label>
+              <input id="f-subtitle" name="subtitle" maxlength="300" placeholder="Inspirada en…">
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="f-desc">Descripción breve</label>
+              <textarea id="f-desc" name="desc" rows="3" maxlength="600"></textarea>
+              <small>Se ve en el listado y junto al precio de la ficha.</small>
+            </div>
+            <div class="adm-field adm-field--wide" id="descripcionField">
+              <label for="f-descripcion">Descripción de la ficha <small>Pestaña «Descripción» de la página de la guitarra</small></label>
+              <textarea id="f-descripcion" name="descripcion" rows="8" maxlength="4000" placeholder="Cuenta la historia de la guitarra, sus maderas, su sonido…"></textarea>
+              <small>Deja una línea en blanco para empezar un párrafo nuevo. Si lo dejas vacío, se usa un texto general.</small>
+            </div>
+            <fieldset class="adm-field adm-field--wide adm-specs">
+              <legend>Especificaciones</legend>
+              <div id="specs"></div>
+              <button type="button" class="adm-link" id="addSpec">+ Añadir especificación</button>
+            </fieldset>
+            <div class="adm-field adm-field--wide adm-advanced">
+              <label for="f-slug">Dirección web</label>
+              <input id="f-slug" name="slug" maxlength="60" pattern="[a-z0-9-]+" required>
+              <small>Se genera sola a partir del nombre. Página: producto-<b id="slugPreview">…</b>.html</small>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <p class="adm-error" id="editorError" role="alert"></p>
+
+      <footer class="adm-dialog__foot">
+        <button type="button" class="adm-btn adm-btn--danger-ghost" id="delete" hidden>Borrar pieza</button>
+        <span class="adm-spacer"></span>
+        <label class="adm-switch">
+          <input type="checkbox" id="f-novedad" name="novedad">
+          <span class="adm-switch__track" aria-hidden="true"></span>
+          Destacar como novedad
+        </label>
+        <label class="adm-switch">
+          <input type="checkbox" id="f-publicado" name="publicado">
+          <span class="adm-switch__track" aria-hidden="true"></span>
+          Visible en la web
+        </label>
+        <button type="button" class="adm-btn adm-btn--ghost" data-close>Cancelar</button>
+        <button type="submit" class="adm-btn" id="save">Guardar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Editor de opiniones -->
+  <dialog class="adm-dialog" id="opinionEditor" aria-labelledby="opinionEditorTitle">
+    <form id="opinionForm" novalidate>
+      <header class="adm-dialog__head">
+        <div>
+          <p class="adm-eyebrow" id="opinionEditorEyebrow">Nueva opinión</p>
+          <h2 id="opinionEditorTitle">Opinión</h2>
+        </div>
+        <button type="button" class="adm-icon" data-close aria-label="Cerrar">×</button>
+      </header>
+      <div class="adm-editor">
+        <section class="adm-fields">
+          <div class="adm-grid">
+            <div class="adm-field adm-field--wide">
+              <label for="op-texto">Texto de la opinión *</label>
+              <textarea id="op-texto" maxlength="600" rows="5" required placeholder="Escribe aquí la opinión…"></textarea>
+            </div>
+            <div class="adm-field">
+              <label for="op-autor">Nombre *</label>
+              <input id="op-autor" maxlength="80" required placeholder="Beatriz Méndez">
+            </div>
+            <div class="adm-field">
+              <label for="op-cargo">Cargo / detalle</label>
+              <input id="op-cargo" maxlength="100" placeholder="Violonchelista de cámara">
+            </div>
+          </div>
+        </section>
+      </div>
+      <p class="adm-error" id="opinionError" role="alert"></p>
+      <footer class="adm-dialog__foot">
+        <button type="button" class="adm-btn adm-btn--danger-ghost" id="op-delete" hidden>Borrar opinión</button>
+        <span class="adm-spacer"></span>
+        <label class="adm-switch">
+          <input type="checkbox" id="op-activo" checked>
+          <span class="adm-switch__track" aria-hidden="true"></span>
+          Visible en la portada
+        </label>
+        <button type="button" class="adm-btn adm-btn--ghost" data-close>Cancelar</button>
+        <button type="submit" class="adm-btn" id="op-save">Guardar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Editor de mecenas y patrocinadores -->
+  <dialog class="adm-dialog" id="patrocinadorEditor" aria-labelledby="patrocinadorEditorTitle">
+    <form id="patrocinadorForm" novalidate>
+      <header class="adm-dialog__head">
+        <div>
+          <p class="adm-eyebrow" id="patrocinadorEditorEyebrow">Nuevo patrocinador</p>
+          <h2 id="patrocinadorEditorTitle">Mecenas o patrocinador</h2>
+        </div>
+        <button type="button" class="adm-icon" data-close aria-label="Cerrar">×</button>
+      </header>
+      <div class="adm-editor">
+        <section class="adm-fields">
+          <div class="adm-sponsor-icon">
+            <div id="pat-icon-preview" aria-hidden="true"></div>
+            <div>
+              <p class="adm-sponsor-icon__label">Icono</p>
+              <div class="adm-sponsor-icon__actions">
+                <button type="button" class="adm-btn adm-btn--ghost" id="pat-icon-pick">Subir icono</button>
+                <button type="button" class="adm-btn adm-btn--danger-ghost" id="pat-icon-remove" hidden>Quitar</button>
+              </div>
+              <small>Mejor cuadrado (logo o foto). Se muestra redondo. Sin icono, aparecen las iniciales.</small>
+              <input type="file" id="pat-icon-file" accept="image/*" hidden>
+            </div>
+          </div>
+          <div class="adm-grid">
+            <div class="adm-field">
+              <label for="pat-nombre">Nombre *</label>
+              <input id="pat-nombre" maxlength="60" required placeholder="Maderas del Sur">
+            </div>
+            <div class="adm-field">
+              <label for="pat-tipo">Tipo</label>
+              <select id="pat-tipo">
+                <option value="patrocinador">Patrocinador</option>
+                <option value="mecenas">Mecenas</option>
+              </select>
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="pat-enlace">Enlace (opcional)</label>
+              <input id="pat-enlace" type="url" inputmode="url" maxlength="300" placeholder="https://…">
+              <small>Si lo pones, el nombre lleva a su web.</small>
+            </div>
+          </div>
+        </section>
+      </div>
+      <p class="adm-error" id="patrocinadorError" role="alert"></p>
+      <footer class="adm-dialog__foot">
+        <button type="button" class="adm-btn adm-btn--danger-ghost" id="pat-delete" hidden>Borrar</button>
+        <span class="adm-spacer"></span>
+        <label class="adm-switch">
+          <input type="checkbox" id="pat-activo" checked>
+          <span class="adm-switch__track" aria-hidden="true"></span>
+          Visible en la web
+        </label>
+        <button type="button" class="adm-btn adm-btn--ghost" data-close>Cancelar</button>
+        <button type="submit" class="adm-btn" id="pat-save">Guardar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Editor del blog -->
+  <dialog class="adm-dialog adm-dialog--wide adm-dialog--full" id="blogEditor" aria-labelledby="blogEditorTitle">
+    <form id="blogForm" novalidate>
+      <header class="adm-dialog__head">
+        <div>
+          <p class="adm-eyebrow" id="blogEditorEyebrow">Nuevo artículo</p>
+          <h2 id="blogEditorTitle">Artículo</h2>
+        </div>
+        <button type="button" class="adm-icon" data-close aria-label="Cerrar">×</button>
+      </header>
+
+      <div class="bm-tabs" role="tablist" aria-label="Partes del artículo">
+        <button type="button" class="bm-tab" data-blog-tab="data" role="tab"><span>1</span> Datos del artículo</button>
+        <button type="button" class="bm-tab" data-blog-tab="content" role="tab"><span>2</span> Contenido por módulos</button>
+      </div>
+
+      <div class="adm-editor" id="blogPaneData">
+        <section class="adm-fields">
+          <div class="adm-grid">
+            <div class="adm-field adm-field--wide">
+              <label for="blog-title">Título *</label>
+              <input id="blog-title" maxlength="120" required placeholder="Título del artículo">
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="blog-titulo-seo">Título para Google <small class="adm-muted" id="blogSeoCount" aria-live="polite"></small></label>
+              <input id="blog-titulo-seo" maxlength="65" placeholder="Opcional: versión corta del título (máx. 65 caracteres)" aria-describedby="blogSeoHelp">
+              <small id="blogSeoHelp">Es el que aparece en la pestaña del navegador y en los resultados de Google, que cortan los títulos de más de 65 caracteres. Si se deja vacío, se usa el título del artículo.</small>
+            </div>
+            <div class="adm-field">
+              <label for="blog-slug">Dirección web *</label>
+              <input id="blog-slug" maxlength="80" required placeholder="mi-articulo">
+            </div>
+            <div class="adm-field">
+              <label for="blog-label">Categoría</label>
+              <input id="blog-label" maxlength="60" placeholder="Maderas">
+            </div>
+            <div class="adm-field">
+              <label for="blog-date">Fecha de publicación *</label>
+              <input id="blog-date" type="date" required>
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="blog-excerpt">Extracto (tarjetas y buscador)</label>
+              <textarea id="blog-excerpt" rows="2" maxlength="300" placeholder="Resumen breve para las tarjetas del blog…"></textarea>
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="blog-resumen">Resumen del recuadro «Este artículo»</label>
+              <textarea id="blog-resumen" rows="3" maxlength="500" placeholder="Texto que aparece en la ficha del artículo bajo el título «Este artículo»…"></textarea>
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label>Imagen principal <small>Foto de fondo del título del artículo</small></label>
+              <div class="adm-cover" id="blogCover">
+                <img id="blogPreview" alt="Vista previa de la imagen principal" hidden>
+                <span class="adm-cover__empty" id="blogCoverEmpty">Sin imagen principal</span>
+                <div class="adm-cover__actions">
+                  <button type="button" class="adm-btn adm-btn--ghost" id="blogUploadCover">Subir foto</button>
+                  <button type="button" class="adm-btn adm-btn--danger-ghost" id="blogRemoveCover" hidden>Quitar</button>
+                </div>
+              </div>
+              <input id="blog-image" class="adm-cover__url" placeholder="O pega una ruta/URL de imagen…">
+            </div>
+          </div>
+          <p class="bm-next"><button type="button" class="adm-btn" data-blog-tab="content">Seguir con el contenido →</button></p>
+        </section>
+      </div>
+
+      <div class="bm-layout" id="blogPaneContent" hidden>
+        <section class="bm-canvas" aria-label="Módulos del artículo">
+          <p class="adm-muted bm-help">Construye el artículo con módulos: pulsa <strong>+</strong> para añadir uno, arrástralos por <strong>⠿</strong> para cambiar el orden y mira el resultado a la derecha.</p>
+          <div id="blogBlocks" class="bm-blocks"></div>
+        </section>
+        <aside class="bm-live" aria-label="Vista previa en directo">
+          <div class="bm-live__head">
+            <span class="adm-eyebrow">Vista previa en directo</span>
+            <span class="nl-preview__modes">
+              <button type="button" class="adm-chip is-active" data-blog-device="desktop">Ordenador</button>
+              <button type="button" class="adm-chip" data-blog-device="mobile">Móvil</button>
+            </span>
+          </div>
+          <div class="bm-live__frame" id="blogLiveWrap"><iframe id="blogLive" title="Vista previa del artículo" sandbox="allow-same-origin"></iframe></div>
+        </aside>
+      </div>
+
+      <p class="adm-error" id="blogError" role="alert"></p>
+      <footer class="adm-dialog__foot">
+        <button type="button" class="adm-btn adm-btn--danger-ghost" id="blog-delete" hidden>Borrar artículo</button>
+        <span class="adm-spacer"></span>
+        <label class="adm-switch">
+          <input type="checkbox" id="blog-publicado" checked>
+          <span class="adm-switch__track" aria-hidden="true"></span>
+          Visible en la web
+        </label>
+        <button type="button" class="adm-btn adm-btn--ghost" id="blogPreviewBtn">Previsualizar</button>
+        <button type="button" class="adm-btn adm-btn--ghost" data-close>Cancelar</button>
+        <button type="submit" class="adm-btn" id="blog-save">Guardar artículo</button>
+      </footer>
+      <input type="file" id="blogFile" accept="image/*" hidden>
+    </form>
+  </dialog>
+
+  <!-- Previsualización del artículo -->
+  <dialog class="adm-dialog adm-dialog--wide adm-preview" id="blogPreviewDialog" aria-labelledby="blogPreviewTitle">
+    <header class="adm-dialog__head">
+      <div>
+        <p class="adm-eyebrow">Así se verá en la web</p>
+        <h2 id="blogPreviewTitle">Vista previa</h2>
+      </div>
+      <button type="button" class="adm-icon" data-close-preview aria-label="Cerrar">×</button>
+    </header>
+    <iframe id="blogPreviewFrame" title="Vista previa del artículo" sandbox="allow-same-origin"></iframe>
+  </dialog>
+
+  <!-- Editor de instrumentos -->
+  <dialog class="adm-dialog adm-dialog--wide" id="instrumentEditor" aria-labelledby="instEditorTitle">
+    <form id="instrumentForm" novalidate>
+      <header class="adm-dialog__head">
+        <div>
+          <p class="adm-eyebrow" id="instEyebrow">Nuevo instrumento</p>
+          <h2 id="instEditorTitle">Instrumento</h2>
+        </div>
+        <button type="button" class="adm-icon" data-inst-close aria-label="Cerrar">×</button>
+      </header>
+
+      <div class="adm-editor">
+        <section class="adm-photos" aria-labelledby="instPhotosTitle">
+          <h3 id="instPhotosTitle">Fotos <small>La primera es la principal</small></h3>
+          <label class="adm-drop" id="instDrop">
+            <input type="file" id="instFileInput" accept="image/*" multiple>
+            <span class="adm-drop__icon" aria-hidden="true">＋</span>
+            <strong>Arrastra fotos aquí</strong>
+            <span>o pulsa para elegirlas · se optimizan automáticamente</span>
+          </label>
+          <ul class="adm-photo-list" id="instPhotoList" aria-label="Fotos del instrumento"></ul>
+        </section>
+
+        <section class="adm-fields">
+          <div class="adm-grid">
+            <div class="adm-field adm-field--wide">
+              <label for="inst-name">Nombre *</label>
+              <input id="inst-name" maxlength="80" required>
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="inst-subtitle">Subtítulo</label>
+              <input id="inst-subtitle" maxlength="140" placeholder="Una seña de identidad de la música tradicional de Murcia.">
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="inst-intro">Entradilla <small>Aparece en el hero y en el catálogo</small></label>
+              <textarea id="inst-intro" rows="3" maxlength="600"></textarea>
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="inst-body">Descripción <small>Separa los párrafos con una línea en blanco</small></label>
+              <textarea id="inst-body" rows="7" maxlength="3000"></textarea>
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="inst-caption">Pie de la foto principal</label>
+              <input id="inst-caption" maxlength="120" placeholder="Guitarro murciano tenor · Construcción artesanal">
+            </div>
+            <div class="adm-field adm-field--wide">
+              <span class="adm-label" id="instHeroLabel">Foto de cabecera <small>Pulsa la foto que se verá al inicio de la ficha</small></span>
+              <div class="adm-hero-picker" id="inst-hero" role="radiogroup" aria-labelledby="instHeroLabel"></div>
+              <p class="adm-muted adm-hero-picker__empty" id="instHeroEmpty">Sube fotos en el apartado de fotos para elegir la cabecera.</p>
+            </div>
+            <div class="adm-field">
+              <label for="inst-icon">Ilustración</label>
+              <select id="inst-icon">
+                <option value="instrument">Guitarro</option>
+                <option value="lute">Laúd</option>
+                <option value="bandurria">Bandurria</option>
+              </select>
+            </div>
+            <div class="adm-field">
+              <label for="inst-order">Orden en el catálogo</label>
+              <input id="inst-order" type="number" step="1">
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="inst-features">Lo que cuidamos en cada pieza <small>Una ventaja por línea</small></label>
+              <textarea id="inst-features" rows="4" placeholder="Construcción artesanal pieza a pieza&#10;Selección de maderas según el proyecto"></textarea>
+            </div>
+            <fieldset class="adm-field adm-field--wide adm-specs">
+              <legend>Especificaciones</legend>
+              <div id="instSpecs"></div>
+              <button type="button" class="adm-link" id="instAddSpec">+ Añadir especificación</button>
+            </fieldset>
+            <div class="adm-field">
+              <label for="inst-video">Vídeo de YouTube</label>
+              <input id="inst-video" maxlength="300" placeholder="https://www.youtube.com/watch?v=…">
+              <small>Opcional. Se inserta en la ficha.</small>
+            </div>
+            <div class="adm-field">
+              <label for="inst-video-title">Título del vídeo</label>
+              <input id="inst-video-title" maxlength="140" placeholder="Así suena el guitarro murciano">
+            </div>
+            <div class="adm-field adm-field--wide adm-advanced">
+              <label for="inst-slug">Dirección web</label>
+              <input id="inst-slug" maxlength="60" pattern="[a-z0-9-]+" required>
+              <small>Página: instrumento-<b id="instSlugPreview">…</b>.html</small>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <p class="adm-error" id="instError" role="alert"></p>
+
+      <footer class="adm-dialog__foot">
+        <button type="button" class="adm-btn adm-btn--danger-ghost" id="instDelete" hidden>Borrar ficha</button>
+        <span class="adm-spacer"></span>
+        <button type="button" class="adm-btn adm-btn--ghost" id="instPreviewBtn">Previsualizar</button>
+        <label class="adm-switch">
+          <input type="checkbox" id="inst-published" checked>
+          <span class="adm-switch__track" aria-hidden="true"></span>
+          Visible en la web
+        </label>
+        <button type="button" class="adm-btn adm-btn--ghost" data-inst-close>Cancelar</button>
+        <button type="submit" class="adm-btn" id="instSave">Guardar ficha</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Previsualización del instrumento -->
+  <dialog class="adm-dialog adm-dialog--wide adm-preview" id="instPreviewDialog" aria-labelledby="instPreviewTitle">
+    <header class="adm-dialog__head">
+      <div>
+        <p class="adm-eyebrow">Así se verá en la web</p>
+        <h2 id="instPreviewTitle">Vista previa</h2>
+      </div>
+      <button type="button" class="adm-icon" data-inst-preview-close aria-label="Cerrar">×</button>
+    </header>
+    <iframe id="instPreviewFrame" title="Vista previa del instrumento" sandbox="allow-same-origin"></iframe>
+  </dialog>
+
+  <!-- Confirmación de borrado -->
+  <!-- Newsletter: suscriptor -->
+  <dialog class="adm-dialog adm-dialog--small" id="nlSubDialog" aria-labelledby="nlSubTitle">
+    <form id="nlSubForm" novalidate>
+      <header class="adm-dialog__head">
+        <div><p class="adm-eyebrow">Newsletter</p><h2 id="nlSubTitle">Suscriptor</h2></div>
+        <button type="button" class="adm-icon" data-nl-close aria-label="Cerrar">×</button>
+      </header>
+      <div class="nl-dialog-fields">
+        <div class="adm-field"><label for="nlSubEmail">Correo *</label><input id="nlSubEmail" type="email" maxlength="120" required></div>
+        <div class="adm-field"><label for="nlSubNombre">Nombre <small>Se usa en {{nombre}}</small></label><input id="nlSubNombre" maxlength="80"></div>
+        <div class="adm-field"><label for="nlSubEstado">Estado</label>
+          <select id="nlSubEstado"><option value="activo">Activo</option><option value="baja">Baja</option></select></div>
+        <div class="adm-field"><label for="nlSubNotas">Notas internas</label><textarea id="nlSubNotas" rows="3" maxlength="500"></textarea></div>
+      </div>
+      <p class="adm-muted nl-consent">Añade solo a personas que hayan pedido recibir la newsletter (por ejemplo, clientes que lo aceptaron por escrito).</p>
+      <p class="adm-error" id="nlSubError"></p>
+      <footer class="adm-dialog__foot">
+        <button type="submit" class="adm-btn">Guardar</button>
+        <button type="button" class="adm-btn adm-btn--ghost" data-nl-close>Cancelar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Newsletter: importar -->
+  <dialog class="adm-dialog" id="nlImportDialog" aria-labelledby="nlImportTitle">
+    <form id="nlImportForm" novalidate>
+      <header class="adm-dialog__head">
+        <div><p class="adm-eyebrow">Newsletter</p><h2 id="nlImportTitle">Importar suscriptores</h2></div>
+        <button type="button" class="adm-icon" data-nl-close aria-label="Cerrar">×</button>
+      </header>
+      <p class="adm-muted">Pega una lista (un correo por línea, o «correo, nombre») o elige un archivo CSV. Las direcciones que ya están en la lista se ignoran.</p>
+      <div class="nl-dialog-fields">
+        <div class="adm-field"><label for="nlImportText">Correos</label><textarea id="nlImportText" rows="9" placeholder="ana@ejemplo.com, Ana&#10;luis@ejemplo.com"></textarea></div>
+        <div class="adm-field"><label for="nlImportFile">O un archivo CSV</label><input id="nlImportFile" type="file" accept=".csv,.txt,text/csv,text/plain"></div>
+      </div>
+      <p class="adm-muted" id="nlImportSummary"></p>
+      <footer class="adm-dialog__foot">
+        <button type="submit" class="adm-btn" id="nlImportGo">Importar</button>
+        <button type="button" class="adm-btn adm-btn--ghost" data-nl-close>Cancelar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Newsletter: galería de imágenes -->
+  <dialog class="adm-dialog adm-dialog--wide" id="nlGallery" aria-labelledby="nlGalleryTitle">
+    <form method="dialog">
+      <header class="adm-dialog__head">
+        <div><p class="adm-eyebrow">Newsletter</p><h2 id="nlGalleryTitle">Elegir imagen</h2></div>
+        <button type="button" class="adm-icon" data-nl-gallery-close aria-label="Cerrar">×</button>
+      </header>
+      <div class="nl-gallery__upload">
+        <button type="button" class="adm-btn adm-btn--sm" id="nlGalleryUpload">Subir imagen nueva</button>
+        <input type="file" id="nlGalleryFile" accept="image/*" hidden>
+        <small class="adm-muted" id="nlGalleryStatus" role="status"></small>
+      </div>
+      <div class="nl-gallery" id="nlGalleryList"></div>
+    </form>
+  </dialog>
+
+  <!-- Newsletter: elegir la página de un enlace -->
+  <dialog class="adm-dialog adm-dialog--wide" id="nlLinks" aria-labelledby="nlLinksTitle">
+    <form method="dialog">
+      <header class="adm-dialog__head">
+        <div><p class="adm-eyebrow">Newsletter</p><h2 id="nlLinksTitle">¿A qué página lleva?</h2></div>
+        <button type="button" class="adm-icon" data-nl-links-close aria-label="Cerrar">×</button>
+      </header>
+      <div class="adm-field">
+        <label for="nlLinkSearch">Buscar página</label>
+        <input id="nlLinkSearch" type="search" autocomplete="off" placeholder="Paloma, maderas, contacto…">
+      </div>
+      <div class="nl-links" id="nlLinkList"></div>
+      <div class="adm-field nl-links__custom">
+        <label for="nlLinkCustom">Otra dirección <small>Una web externa (https://…) o cualquier otra página</small></label>
+        <div class="nl-links__row">
+          <input id="nlLinkCustom" type="text" maxlength="400" autocomplete="off" placeholder="https://…">
+          <button type="button" class="adm-btn adm-btn--sm" id="nlLinkCustomUse">Usar esta dirección</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Newsletter: confirmación -->
+  <dialog class="adm-dialog adm-dialog--small" id="nlConfirm" aria-labelledby="nlConfirmTitle">
+    <form method="dialog">
+      <h2 id="nlConfirmTitle">¿Seguro?</h2>
+      <div id="nlConfirmText" class="nl-confirm-text"></div>
+      <footer class="adm-dialog__foot">
+        <span class="adm-spacer"></span>
+        <button class="adm-btn adm-btn--ghost" value="cancel">Cancelar</button>
+        <button class="adm-btn" value="ok" id="nlConfirmOk">Aceptar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Newsletter: ver un envío -->
+  <dialog class="adm-dialog adm-dialog--wide adm-preview" id="nlViewDialog" aria-labelledby="nlViewTitle">
+    <form method="dialog">
+      <header class="adm-dialog__head">
+        <div><p class="adm-eyebrow" id="nlViewMeta">Envío</p><h2 id="nlViewTitle">Correo enviado</h2></div>
+        <button type="submit" class="adm-icon" aria-label="Cerrar">×</button>
+      </header>
+      <details class="nl-fails" id="nlViewFails" hidden>
+        <summary>Direcciones con error</summary>
+        <ul id="nlViewFailList"></ul>
+      </details>
+      <iframe id="nlViewFrame" title="Correo enviado" sandbox="allow-same-origin"></iframe>
+    </form>
+  </dialog>
+
+  <dialog class="adm-dialog adm-dialog--small" id="confirm" aria-labelledby="confirmTitle">
+    <form method="dialog">
+      <h2 id="confirmTitle">¿Borrar esta pieza?</h2>
+      <p>Se eliminará <strong id="confirmName"></strong> del catálogo, junto con las fotos que se subieron desde el panel. Esta acción no se puede deshacer.</p>
+      <footer class="adm-dialog__foot">
+        <span class="adm-spacer"></span>
+        <button class="adm-btn adm-btn--ghost" value="cancel">Cancelar</button>
+        <button class="adm-btn adm-btn--danger" value="ok">Sí, borrar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
