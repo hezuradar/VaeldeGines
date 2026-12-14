@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /_tools/
-Disallow: /admin/
-
-Sitemap: https://vaeldegines.com/sitemap.xml
