@@ -61,7 +61,7 @@ function normalize(raw, index) {
   const fallback = ORIGINAL[raw.slug] || {};
   const specs = (raw.specs || []).map((s) => (Array.isArray(s) ? s : [s.nombre, s.valor]));
   const gallery = (raw.gallery && raw.gallery.length ? raw.gallery : [raw.image]).map(safeImage);
-  const videoId = cat === 'guitarras' ? youtubeId(raw.video) : '';
+  const videoId = youtubeId(raw.video);
   return {
     slug: String(raw.slug),
     name: escapeHtml(raw.name),
@@ -74,8 +74,8 @@ function normalize(raw, index) {
     subtitle: escapeHtml(raw.subtitle),
     lema: escapeHtml(raw.lema || fallback.lema || CATEGORIES[cat].label),
     resumen: escapeHtml(raw.resumen || fallback.resumen || raw.desc),
-    // Texto propio de la pestaña «Descripción» (solo guitarras): párrafos separados por una línea en blanco.
-    descripcion: cat === 'guitarras' ? paragraphs(raw.descripcion) : [],
+    // Texto propio de la pestaña «Descripción» (todas las categorías): párrafos separados por una línea en blanco.
+    descripcion: paragraphs(raw.descripcion),
     image: safeImage(raw.image || gallery[0]),
     specs: specs.filter(([k, v]) => k && v).map(([k, v]) => [escapeHtml(k), escapeHtml(v)]),
     gallery,

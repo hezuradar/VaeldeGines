@@ -40,8 +40,16 @@ const mentoriaOptions = `
         </div>
       </div>`;
 
+/** Titular de la sección de vídeo: en los instrumentos se habla de su sonido; en el resto, de la pieza. */
+const VIDEO_HEAD = {
+  instrumento: { eyebrow: 'El instrumento en movimiento', title: 'Su sonido, <em>en primera persona.</em>', text: 'Así suena este instrumento construido en el taller.' },
+  pieza: { eyebrow: 'La pieza en vídeo', title: 'Mírala de cerca, <em>en movimiento.</em>', text: 'Conoce esta pieza en vídeo.' }
+};
+const INSTRUMENT_CATS = new Set(['guitarras', 'folclore']);
+
 module.exports = function productPage(p) {
   const isMentoria = p.slug === 'mentoria';
+  const videoHead = VIDEO_HEAD[INSTRUMENT_CATS.has(p.cat) ? 'instrumento' : 'pieza'];
   const related = relatedOf(p);
   const thumbs = p.gallery.map((src, i) => `
         <button class="gallery__thumb${i === 0 ? ' is-active' : ''}" type="button" aria-label="Ver imagen ${i + 1}">
@@ -170,9 +178,9 @@ module.exports = function productPage(p) {
   <div class="container">
     <div class="section-head section-head--center">
       <div class="section-head__body">
-        <p class="eyebrow eyebrow--center">El instrumento en movimiento</p>
-        <h2 class="h2">Su sonido, <em>en primera persona.</em></h2>
-        <p class="text-muted mx-auto measure">${p.videoTitle || 'Así suena este instrumento construido en el taller.'}</p>
+        <p class="eyebrow eyebrow--center">${videoHead.eyebrow}</p>
+        <h2 class="h2">${videoHead.title}</h2>
+        <p class="text-muted mx-auto measure">${p.videoTitle || videoHead.text}</p>
       </div>
     </div>
     <figure class="post-video">

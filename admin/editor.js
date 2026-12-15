@@ -103,13 +103,11 @@ function specRow(nombre = '', valor = '') {
 }
 $('addSpec').addEventListener('click', () => $('specs').append(specRow()));
 
-/* ---------- Campos propios de guitarra: colección de autor y vídeo de la ficha ---------- */
+/* ---------- Campos propios de guitarra: colección de autor ----------
+   (El vídeo y la descripción de la ficha están en todas las categorías.) */
 
 function toggleGuitarFields() {
-  const guitarra = field('cat').value === 'guitarras';
-  $('autorFields').hidden = !guitarra;
-  $('videoFields').hidden = !guitarra;
-  $('descripcionField').hidden = !guitarra;
+  $('autorFields').hidden = field('cat').value !== 'guitarras';
 }
 field('cat').addEventListener('change', toggleGuitarFields);
 
@@ -165,7 +163,7 @@ function readForm() {
   const cat = field('cat').value;
   const price = Number(field('price').value);
   const guitarra = cat === 'guitarras';
-  const video = guitarra ? field('video').value.trim() : '';
+  const video = field('video').value.trim();
   const specs = [...$('specs').querySelectorAll('.adm-spec')]
     .map((r) => { const [k, v] = r.querySelectorAll('input'); return { nombre: k.value.trim(), valor: v.value.trim() }; })
     .filter((s) => s.nombre && s.valor);
@@ -193,13 +191,13 @@ function readForm() {
     orden: Number(field('orden').value) || 0,
     publicado: field('publicado').checked,
     novedad: field('novedad').checked,
+    descripcion: field('descripcion').value.trim(),
+    video,
+    videoTitle: field('video-title').value.trim(),
     ...(guitarra ? {
       lema: field('lema').value.trim(),
       resumen: field('resumen').value.trim(),
-      descripcion: field('descripcion').value.trim(),
-      portada: field('portada').checked,
-      video,
-      videoTitle: field('video-title').value.trim()
+      portada: field('portada').checked
     } : {})
   };
   return { data, errors };
