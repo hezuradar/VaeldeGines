@@ -367,25 +367,40 @@
   const shop = $('[data-shop]');
   if (shop) {
     const cards = $$('.product-card', shop);
-    const filters = $$('[data-filter]', shop);
     const count = $('[data-count]', shop);
+    const empty = $('[data-empty]', shop);
     const sort = $('[data-sort]', shop);
     const grid = $('.product-grid', shop);
+    // Dos grupos de filtros que se combinan: categoría y disponibilidad.
+    const groups = [
+      { buttons: $$('[data-filter]', shop), key: 'filter', field: 'category' },
+      { buttons: $$('[data-availability-filter]', shop), key: 'availabilityFilter', field: 'availability' }
+    ];
+    const selected = { category: 'all', availability: 'all' };
 
-    const applyFilter = (value) => {
+    const applyFilters = () => {
       let visible = 0;
       cards.forEach((card) => {
-        const match = value === 'all' || card.dataset.category === value;
+        const match = Object.entries(selected)
+          .every(([field, value]) => value === 'all' || card.dataset[field] === value);
         card.classList.toggle('is-hidden', !match);
         if (match) visible++;
       });
       if (count) count.textContent = visible;
+      if (empty) empty.hidden = visible > 0;
     };
 
-    filters.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filters.forEach((b) => b.classList.toggle('is-active', b === btn));
-        applyFilter(btn.dataset.filter);
+    groups.forEach(({ buttons, key, field }) => {
+      buttons.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.classList.contains('is-active')));
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => {
+            b.classList.toggle('is-active', b === btn);
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+          selected[field] = btn.dataset[key];
+          applyFilters();
+        });
       });
     });
 
@@ -403,7 +418,7 @@
       });
     }
 
-    applyFilter('all');
+    applyFilters();
   }
 
   /* ---------- Blog: filtros ---------- */

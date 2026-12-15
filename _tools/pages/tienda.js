@@ -1,10 +1,12 @@
 'use strict';
-const { icons, ctaBand } = require('../layout');
+const { icons, ctaBand, contactUrl } = require('../layout');
 const products = require('../data/catalog');
 const { enLetras, capitalizar } = products;
 const fileOf = (p) => `producto-${p.slug}.html`;
 const countCat = (cat) => products.filter((p) => p.cat === cat).length;
-const countDisp = (d) => products.filter((p) => p.disponibilidad === d).length;
+/** Disponibilidad tal como se ve en la tarjeta: «Disponible» (inmediata) o «Por encargo» (todo lo demás). */
+const availabilityOf = (p) => (p.disponibilidad === 'inmediata' ? 'inmediata' : 'encargo');
+const countDisp = (d) => products.filter((p) => availabilityOf(p) === d).length;
 
 module.exports = `
 <section class="page-header-simple page-header--overlay">
@@ -43,8 +45,9 @@ module.exports = `
         <div class="filter-group">
           <h3>Disponibilidad</h3>
           <div class="filter-list">
-            <span class="filter-btn" style="cursor:default">Por encargo <span>${countDisp('encargo')}</span></span>
-            <span class="filter-btn" style="cursor:default">Entrega inmediata <span>${countDisp('inmediata')}</span></span>
+            <button class="filter-btn is-active" type="button" data-availability-filter="all">Todas <span>${products.length}</span></button>
+            <button class="filter-btn" type="button" data-availability-filter="encargo">Por encargo <span>${countDisp('encargo')}</span></button>
+            <button class="filter-btn" type="button" data-availability-filter="inmediata">Entrega inmediata <span>${countDisp('inmediata')}</span></button>
           </div>
         </div>
         <div class="filter-group">
@@ -66,7 +69,7 @@ module.exports = `
         </div>
         <div class="product-grid">
           ${products.map((p) => `
-          <article class="product-card" data-category="${p.cat}" data-price="${p.mostrarPrecio ? p.price : ''}" data-name="${p.name}">
+          <article class="product-card" data-category="${p.cat}" data-availability="${availabilityOf(p)}" data-price="${p.mostrarPrecio ? p.price : ''}" data-name="${p.name}">
             <a class="product-card__media" href="${fileOf(p)}" aria-label="Ver ${p.name}">
               ${p.novedad ? '<span class="product-badge product-badge--sm">Novedad</span>' : ''}
               <img src="${p.image}" alt="${p.name}" loading="lazy">
@@ -80,6 +83,7 @@ module.exports = `
             </div>
           </article>`).join('')}
         </div>
+        <p class="shop-empty text-muted" data-empty hidden>No hay piezas con esos filtros ahora mismo. Prueba con otra combinación o <a class="link-arrow" href="${contactUrl('Otra consulta', 'Pieza a medida')}">pídeme una a medida ${icons.arrow}</a></p>
       </div>
     </div>
   </div>
