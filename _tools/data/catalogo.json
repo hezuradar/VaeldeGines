@@ -373,7 +373,28 @@
   "mostrarPrecio": true,
   "desc": "Pieza escultórica única realizada a partir de la raíz de un jinjolero plantado por mi abuelo. Su veta natural, los contrastes entre duramen y capas exteriores y una roseta ornamental inspirada en la guitarra convierten esta madera en una obra donde se encuentran naturaleza, memoria familiar y artesanía.",
   "subtitle": "Una parte de nuestra historia permanece en la madera.",
-  "specs": [],
+  "specs": [
+   {
+    "nombre": "Nombre",
+    "valor": "Raíz de memoria"
+   },
+   {
+    "nombre": "Categoría",
+    "valor": "Arte y escultura en madera"
+   },
+   {
+    "nombre": "Material principal",
+    "valor": "Raíz de jinjolero"
+   },
+   {
+    "nombre": "Naturaleza",
+    "valor": "Pieza única"
+   },
+   {
+    "nombre": "Técnica",
+    "valor": "Composición escultórica y ornamentación artesanal"
+   }
+  ],
   "disponibilidad": "inmediata",
   "orden": 8,
   "publicado": true,
@@ -387,7 +408,7 @@
    "assets/img/catalogo/raiz-de-memoria-mxp4ynl3-2.webp",
    "assets/img/catalogo/raiz-de-memoria-mxp4ynl3-3.webp"
   ],
-  "actualizado": "2026-12-15T20:20:02.788Z"
+  "actualizado": "2026-12-15T20:25:18.008Z"
  },
  {
   "slug": "lo-que-permanece",
