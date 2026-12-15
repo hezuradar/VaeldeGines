@@ -442,7 +442,7 @@
     "valor": "Pieza única"
    }
   ],
-  "disponibilidad": "encargo",
+  "disponibilidad": "inmediata",
   "orden": 9,
   "publicado": true,
   "novedad": false,
@@ -453,7 +453,7 @@
   "gallery": [
    "assets/img/catalogo/lo-que-permanece-mxp5fk71-1.webp"
   ],
-  "actualizado": "2026-12-15T20:23:27.724Z"
+  "actualizado": "2026-12-15T20:28:42.976Z"
  },
  {
   "slug": "mentoria",
