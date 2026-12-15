@@ -369,7 +369,7 @@
   "cat": "arte",
   "label": "Arte",
   "price": 1450,
-  "priceLabel": "1450",
+  "priceLabel": "Desde 1.450 €",
   "mostrarPrecio": true,
   "desc": "Pieza escultórica única realizada a partir de la raíz de un jinjolero plantado por mi abuelo. Su veta natural, los contrastes entre duramen y capas exteriores y una roseta ornamental inspirada en la guitarra convierten esta madera en una obra donde se encuentran naturaleza, memoria familiar y artesanía.",
   "subtitle": "Una parte de nuestra historia permanece en la madera.",
@@ -387,7 +387,7 @@
    "assets/img/catalogo/raiz-de-memoria-mxp4ynl3-2.webp",
    "assets/img/catalogo/raiz-de-memoria-mxp4ynl3-3.webp"
   ],
-  "actualizado": "2026-12-15T20:10:22.989Z"
+  "actualizado": "2026-12-15T20:20:02.788Z"
  },
  {
   "slug": "mentoria",
