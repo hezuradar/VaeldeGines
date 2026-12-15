@@ -364,6 +364,32 @@
   "actualizado": "2026-12-15T20:00:09.009Z"
  },
  {
+  "slug": "raiz-de-memoria",
+  "name": "Raíz de memoria",
+  "cat": "arte",
+  "label": "Arte",
+  "price": 1450,
+  "priceLabel": "1450",
+  "mostrarPrecio": true,
+  "desc": "Pieza escultórica única realizada a partir de la raíz de un jinjolero plantado por mi abuelo. Su veta natural, los contrastes entre duramen y capas exteriores y una roseta ornamental inspirada en la guitarra convierten esta madera en una obra donde se encuentran naturaleza, memoria familiar y artesanía.",
+  "subtitle": "Una parte de nuestra historia permanece en la madera.",
+  "specs": [],
+  "disponibilidad": "inmediata",
+  "orden": 8,
+  "publicado": true,
+  "novedad": false,
+  "descripcion": "La historia de un árbol convertida en una obra de arte.\n\nHay materiales cuya belleza va mucho más allá de su apariencia. Algunos conservan historias que comenzaron mucho antes de llegar al taller.\n\nEsta pieza nace de la raíz de un jinjolero que plantó mi abuelo. Una madera con la que, a lo largo del tiempo, he tenido la oportunidad de construir diferentes instrumentos musicales. Sin embargo, al observar una de sus raíces descubrí una veta y unas formas naturales que merecían un destino diferente.\n\nSu estructura, sus volúmenes y, especialmente, el contraste entre las distintas capas de la madera me inspiraron para crear esta obra.\n\nEn el centro, la propia sección circular de la raíz se convierte en el punto de partida del diseño. Su disposición recuerda a la boca de una guitarra y, a partir de ella, desarrollé una roseta ornamental que establece un vínculo directo con mi oficio como lutier. Los motivos curvos, realizados en tonos claros sobre un fondo oscuro, enmarcan el corazón de la madera y transforman su veta natural en el centro de una composición artística.\n\nUno de los aspectos más interesantes de la pieza es la posibilidad de contemplar las diferentes capas del árbol. En su interior aparece el duramen, con sus tonalidades marrones y rojizas, que contrasta con los tonos amarillo pálido de las capas exteriores. Dos universos cromáticos que conviven en una misma madera y que revelan parte de su historia natural.\n\nLa silueta conserva las formas orgánicas de la raíz, con sus irregularidades, pliegues, cavidades y cambios de volumen. No he querido ocultar esa naturaleza ni someterla a una geometría artificial. Al contrario, la composición nace precisamente del diálogo entre la forma que el árbol desarrolló durante su crecimiento y la intervención artesanal que convierte su centro en una referencia a la guitarra.\n\nRaíz de memoria es una pieza que reúne naturaleza, historia familiar y oficio. Una forma distinta de trabajar la madera que durante tantos años ha acompañado mi labor como lutier.\n\nDel árbol que plantó mi abuelo nacieron instrumentos musicales. De una de sus raíces nació esta obra.\n\nPorque hay materiales que no necesitan transformarse para revelar su belleza. Solo necesitan que alguien sepa detenerse a observarlos.",
+  "video": "",
+  "videoTitle": "",
+  "image": "assets/img/catalogo/raiz-de-memoria-mxp4ynl3-1.webp",
+  "gallery": [
+   "assets/img/catalogo/raiz-de-memoria-mxp4ynl3-1.webp",
+   "assets/img/catalogo/raiz-de-memoria-mxp4ynl3-2.webp",
+   "assets/img/catalogo/raiz-de-memoria-mxp4ynl3-3.webp"
+  ],
+  "actualizado": "2026-12-15T20:10:22.989Z"
+ },
+ {
   "slug": "mentoria",
   "name": "Mentoría 1:1",
   "cat": "formacion",
