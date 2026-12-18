@@ -252,21 +252,24 @@
   "orden": 5,
   "publicado": true,
   "novedad": false,
-  "lema": "Corona de laurel y turquesa",
-  "resumen": "La Artemisa combina elegancia, comodidad y personalidad en una guitarra de sonido cálido y equilibrado, creada para emocionar.",
   "descripcion": "Artemisa nace de una búsqueda estética en la que la ornamentación y la naturaleza de los materiales encuentran un punto de equilibrio.\n\nSu elemento más distintivo es la roseta, concebida como una corona de laurel que abraza la boca de la guitarra. Una composición vegetal de líneas sinuosas, realizada en palo santo de Madagascar, que se extiende sobre la tapa y aporta al instrumento una identidad visual muy particular. En su centro, una piedra de turquesa introduce una nota de color que rompe la sobriedad de las maderas y completa la composición.\n\nLa elección de los materiales sigue esa misma búsqueda de contrastes y matices. La tapa de cedro aporta una tonalidad cálida y natural, mientras que el fondo y los aros de ziricote destacan por sus patrones y dibujos singulares. Una madera de extraordinaria riqueza visual, donde las vetas parecen formar composiciones propias, haciendo que cada pieza tenga un carácter irrepetible.\n\nEl mástil de cedro de Honduras y el diapasón de ébano completan la selección de materiales, manteniendo una combinación de tonalidades y texturas que acompaña al conjunto sin restarle protagonismo.\n\nIncluso en los detalles menos visibles encontramos esa voluntad de cuidar cada parte del diseño. En la parte posterior de la pala, una lámina de raíz de secuoya aporta un acabado especialmente singular. Sus dibujos orgánicos, conocidos como *burl*, revelan patrones naturales difíciles de reproducir y convierten esta superficie en otro pequeño punto de interés.\n\nArtemisa no busca imponerse mediante una ornamentación excesiva. Su carácter reside en la composición, en la riqueza de las maderas y en el diálogo entre las formas vegetales y los materiales que las rodean.\n\nUna guitarra en la que cada detalle contribuye a una misma identidad estética. Una interpretación personal de la belleza de la materia y de las posibilidades expresivas de la artesanía.",
-  "portada": true,
   "video": "",
   "videoTitle": "",
-  "image": "assets/img/catalogo/artemisa-mxi0dtxs-1.webp",
+  "lema": "Corona de laurel y turquesa",
+  "resumen": "La Artemisa combina elegancia, comodidad y personalidad en una guitarra de sonido cálido y equilibrado, creada para emocionar.",
+  "portada": true,
+  "image": "assets/img/catalogo/artemisa-mxterk60-1.webp",
   "gallery": [
-   "assets/img/catalogo/artemisa-mxi0dtxs-1.webp",
-   "assets/img/catalogo/artemisa-mxi0dtxs-2.webp",
-   "assets/img/catalogo/artemisa-mxi0dtxs-3.webp",
-   "assets/img/catalogo/artemisa-mxi0dtxs-4.webp",
-   "assets/img/catalogo/artemisa-mxi0dtxs-5.webp"
+   "assets/img/catalogo/artemisa-mxterk60-1.webp",
+   "assets/img/catalogo/artemisa-mxterk60-2.webp",
+   "assets/img/catalogo/artemisa-mxterk60-3.webp",
+   "assets/img/catalogo/artemisa-mxterk60-4.webp",
+   "assets/img/catalogo/artemisa-mxterk60-5.webp",
+   "assets/img/catalogo/artemisa-mxterk60-6.webp",
+   "assets/img/catalogo/artemisa-mxterk60-7.webp",
+   "assets/img/catalogo/artemisa-mxterk60-8.webp"
   ],
-  "actualizado": "2026-12-12T18:44:11.478Z"
+  "actualizado": "2026-12-18T19:55:59.583Z"
  },
  {
   "slug": "green-skate",
