@@ -502,10 +502,14 @@
   "orden": 10,
   "publicado": true,
   "novedad": false,
-  "image": "assets/img/mentoria.png",
+  "descripcion": "",
+  "video": "",
+  "videoTitle": "",
+  "image": "assets/img/catalogo/mentoria-mxtf9bjr-1.webp",
   "gallery": [
-   "assets/img/mentoria.png"
+   "assets/img/catalogo/mentoria-mxtf9bjr-1.webp",
+   "assets/img/catalogo/mentoria-mxtf9bjr-2.webp"
   ],
-  "actualizado": "2026-12-05T18:59:55.658Z"
+  "actualizado": "2026-12-18T20:09:38.504Z"
  }
 ]
