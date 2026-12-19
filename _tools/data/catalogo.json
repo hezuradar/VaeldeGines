@@ -567,5 +567,59 @@
    "assets/img/catalogo/ukelele-tenor-mxtg4ofr-8.webp"
   ],
   "actualizado": "2026-12-18T20:34:12.256Z"
+ },
+ {
+  "slug": "guitarro-manchego",
+  "name": "Guitarro Manchego",
+  "cat": "folclore",
+  "label": "Instrumentos de folclore",
+  "price": 0,
+  "priceLabel": "Desde 0 €",
+  "mostrarPrecio": false,
+  "desc": "Guitarro manchego de cinco cuerdas construido con tapa de cedro, fondo y aros de granadillo mexicano con tira de palosanto de India, incorpora clavijeros mecánicos, puente elevado y un diapasón de ébano prolongado hasta la boca, con incrustación dorada de la cruz de Santiago.",
+  "subtitle": "La tradición de nuestros instrumentos, reinterpretada desde el diseño.",
+  "specs": [
+   {
+    "nombre": "Tapa",
+    "valor": "Cedro"
+   },
+   {
+    "nombre": "Fondo y aros",
+    "valor": "Granadillo mexicano"
+   },
+   {
+    "nombre": "Mástil",
+    "valor": "Álamo amarillo"
+   },
+   {
+    "nombre": "Diapasón",
+    "valor": "Ébano"
+   },
+   {
+    "nombre": "Acabado",
+    "valor": "Aceite Hidrofóbico"
+   },
+   {
+    "nombre": "Clavijeros",
+    "valor": "Mecánicos"
+   }
+  ],
+  "disponibilidad": "encargo",
+  "orden": 11,
+  "publicado": true,
+  "novedad": false,
+  "descripcion": "Este guitarro de cinco cuerdas nace de la reinterpretación de los modelos tradicionales de guitarro murciano, tomando sus proporciones y esencia como punto de partida para desarrollar una propuesta propia orientada al guitarro manchego.\n\nLa idea es conservar la identidad de un instrumento ligado a nuestra tradición musical, incorporando al mismo tiempo soluciones constructivas y estéticas que aporten una personalidad diferenciada.\n\nSu diseño combina elementos tradicionales con detalles poco habituales en este tipo de instrumentos. La incorporación de clavijeros mecánicos aporta una estética diferente a la pala, mientras que el diapasón elevado y alargado define una configuración particular de la tapa y refuerza el carácter propio de esta construcción.\n\nUno de los elementos más interesantes se encuentra en el diapasón. Realizado en ébano, incorpora una incrustación dorada de la cruz de Santiago que aporta un pequeño detalle ornamental cargado de identidad. Los trastes llegan hasta el número doce, pero el diapasón continúa su recorrido hasta la boca del instrumento. En este tramo, su altura disminuye progresivamente y sus cantos se redondean para conseguir una transición cómoda, evitando que sus bordes interfieran con los dedos durante la interpretación.\n\nLa selección de maderas busca un equilibrio entre riqueza visual y personalidad. La tapa de cedro se combina con fondo y aros de granadillo mexicano, cuya tonalidad y dibujo natural aportan profundidad al conjunto. En el fondo, una tira longitudinal de palosanto de India introduce un contraste de color y textura que divide y acompaña la composición de las vetas.\n\nEl mástil está construido en álamo amarillo, mientras que la pala recupera el protagonismo del granadillo mexicano. En este caso, se ha seleccionado una pieza con una veta especialmente rizada, cuyos patrones generan un llamativo efecto tridimensional que cambia con la incidencia de la luz.\n\nTodo el instrumento se remata con un acabado de aceite ultrahidrofóbico, que completa una propuesta en la que la selección de materiales y el cuidado de las superficies forman parte esencial del diseño.\n\nEste guitarro representa una manera de acercarse a los instrumentos tradicionales desde el conocimiento del oficio y la libertad de creación. Una construcción que toma como referencia nuestra herencia musical para explorar nuevas posibilidades, respetando su carácter y aportando soluciones propias.\n\nUna interpretación personal del guitarro manchego, donde tradición, ergonomía y diseño encuentran su propio equilibrio.",
+  "video": "",
+  "videoTitle": "",
+  "image": "assets/img/catalogo/guitarro-manchego-mxutb325-1.webp",
+  "gallery": [
+   "assets/img/catalogo/guitarro-manchego-mxutb325-1.webp",
+   "assets/img/catalogo/guitarro-manchego-mxutb325-2.webp",
+   "assets/img/catalogo/guitarro-manchego-mxutb325-3.webp",
+   "assets/img/catalogo/guitarro-manchego-mxutb325-4.webp",
+   "assets/img/catalogo/guitarro-manchego-mxutb325-5.webp",
+   "assets/img/catalogo/guitarro-manchego-mxutb325-6.webp"
+  ],
+  "actualizado": "2026-12-19T19:30:47.741Z"
  }
 ]
