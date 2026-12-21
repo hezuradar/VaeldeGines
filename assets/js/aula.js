@@ -10,7 +10,8 @@ import {
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { firebaseConfig } from './firebase-config.js';
-import { parseVideo, videoElement } from './video-embed.js';
+import { parseVideo } from './video-embed.js';
+import { createPlayer } from './aula-player.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const auth = getAuth(initializeApp(firebaseConfig));
@@ -117,13 +118,24 @@ function parrafos(texto) {
     .map((p) => el('p', { textContent: p }));
 }
 
+// Reproductor activo: se destruye al cambiar de lección o salir del curso (para el vídeo y sus temporizadores).
+let player = null;
+function vaciarReproductor(...contenido) {
+  if (player) { player.destroy(); player = null; }
+  $('[data-curso-player]').replaceChildren(...contenido);
+}
+
 function reproducir(cursoId, videos, index) {
   const v = videos[index];
   const video = parseVideo(v.url);
   const titulo = v.titulo || `Lección ${index + 1}`;
-  $('[data-curso-player]').replaceChildren(video
-    ? videoElement(video, titulo)
-    : el('p', { className: 'aula-player__error', textContent: 'Este vídeo no está disponible ahora mismo. Avisa al taller, por favor.' }));
+  if (video) {
+    vaciarReproductor();
+    player = createPlayer(video, titulo);
+    $('[data-curso-player]').append(player.element);
+  } else {
+    vaciarReproductor(el('p', { className: 'aula-player__error', textContent: 'Este vídeo no está disponible ahora mismo. Avisa al taller, por favor.' }));
+  }
   $('[data-curso-leccion]').textContent = `${index + 1}. ${titulo}`;
   $('[data-curso-texto]').replaceChildren(...parrafos(v.descripcion));
   marcarVisto(cursoId, index);
@@ -157,7 +169,7 @@ async function abrirCurso(cursoId) {
     status('');
     show('curso');
     if (!videos.length) {
-      $('[data-curso-player]').replaceChildren(el('p', { className: 'aula-player__error', textContent: 'Las lecciones de este curso se están preparando. Vuelve pronto.' }));
+      vaciarReproductor(el('p', { className: 'aula-player__error', textContent: 'Las lecciones de este curso se están preparando. Vuelve pronto.' }));
       $('[data-curso-leccion]').textContent = '';
       $('[data-curso-texto]').replaceChildren();
       $('[data-curso-lecciones]').replaceChildren();
@@ -177,7 +189,7 @@ function route() {
   if (!auth.currentUser) return;
   const match = location.hash.match(/^#curso\/([a-z0-9-]+)$/);
   if (match) { abrirCurso(match[1]); return; }
-  $('[data-curso-player]').replaceChildren();   // para el vídeo al volver
+  vaciarReproductor();   // para el vídeo al volver
   renderPerfil();
 }
 

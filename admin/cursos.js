@@ -12,7 +12,7 @@ import { parseVideo } from '../assets/js/video-embed.js';
 const $ = (id) => document.getElementById(id);
 const ID = /^[a-z0-9][a-z0-9-]{0,59}$/;
 const MAX_VIDEOS = 200;
-const TIPO_VIDEO = { youtube: 'YouTube', vimeo: 'Vimeo', drive: 'Google Drive', archivo: 'Archivo de vídeo' };
+const TIPO_VIDEO = { youtube: 'YouTube', vimeo: 'Vimeo', archivo: 'Archivo de vídeo' };
 
 let ctx = null;
 let items = [];
@@ -120,7 +120,7 @@ function videoRow(v, i) {
   const tipo = el('span', { className: 'cu-video__tipo' });
   const showTipo = () => {
     const parsed = parseVideo(url.value);
-    tipo.textContent = !url.value.trim() ? '' : (parsed ? `✓ ${TIPO_VIDEO[parsed.tipo]}` : 'Enlace no reconocido');
+    tipo.textContent = !url.value.trim() ? '' : (parsed ? `✓ ${TIPO_VIDEO[parsed.tipo]}` : (/drive\.google\./i.test(url.value) ? 'Google Drive no se admite: usa YouTube «no listado», Vimeo o un .mp4' : 'Enlace no reconocido'));
     tipo.classList.toggle('is-error', Boolean(url.value.trim()) && !parsed);
   };
   url.addEventListener('input', () => { videos[i] = { ...videos[i], url: url.value }; showTipo(); });

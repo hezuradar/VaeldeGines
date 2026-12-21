@@ -60,7 +60,7 @@ const buyModal = `
       </div>
       <div class="field">
         <label for="compra-telefono">Teléfono *</label>
-        <input id="compra-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="20" pattern="[0-9 +().-]{6,20}" required>
+        <input id="compra-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="20" pattern="[0-9 +\\(\\)\\.\\-]{6,20}" title="Solo números, espacios y los signos + ( ) . -" required>
       </div>
       <div class="field field--full">
         <label class="checkbox" for="compra-privacidad">

@@ -2696,3 +2696,75 @@ html:has(.buy-modal[open]) { overflow: hidden; }
 
 /* Insignia «Vendido» (catálogo, fichas y colección): sobria y sin latido, en nogal con texto crema */
 .product-badge--vendido { background: var(--walnut-deep); color: var(--cream); border: 1px solid var(--brass-light); animation: none; }
+
+/* ---------- Aula: reproductor propio (assets/js/aula-player.js) ---------- */
+.vp { position: absolute; inset: 0; overflow: hidden; background: #000; color: var(--cream); outline: none; user-select: none; -webkit-user-select: none; }
+.vp:focus-visible { box-shadow: inset 0 0 0 2px var(--brass-light); }
+.vp__stage, .vp__media, .vp__stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vp__media { object-fit: contain; background: #000; }
+/* Capa que tapa el vídeo incrustado: nada del proveedor (logo, título, enlaces) se puede pulsar */
+.vp__shield { position: absolute; inset: 0; z-index: 1; cursor: pointer; }
+.vp.is-paused .vp__shield { background: linear-gradient(180deg, rgba(36,26,19,.82) 0, rgba(36,26,19,.35) 28%, rgba(36,26,19,.35) 70%, rgba(36,26,19,.82) 100%); }
+/* Portada opaca antes de empezar y al terminar: oculta la miniatura y el título del proveedor */
+.vp__cover {
+  position: absolute; inset: 0; z-index: 2;
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  padding: 24px; text-align: center;
+  background: radial-gradient(ellipse at center, #3a2a1f 0%, var(--walnut-deep) 75%);
+}
+.vp.is-cover .vp__cover { display: flex; }
+.vp__title { max-width: 32ch; font-family: var(--serif); font-size: clamp(18px, 2.6vw, 26px); line-height: 1.25; color: var(--cream); margin: 0; }
+.vp__big {
+  width: 76px; height: 76px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid var(--brass-light);
+  background: rgba(255,253,248,.08); color: var(--cream); cursor: pointer;
+  transition: background var(--fast), transform var(--fast);
+}
+.vp__big svg { width: 30px; height: 30px; margin-left: 4px; }
+.vp__big:hover, .vp__big:focus-visible { background: var(--brass-ink); transform: scale(1.05); outline: none; }
+.vp.is-paused .vp__cover { display: flex; background: none; pointer-events: none; }
+.vp.is-paused .vp__cover .vp__big { pointer-events: auto; }
+.vp.is-paused .vp__title { display: none; }
+.vp__notice { position: absolute; inset: 0; z-index: 4; display: none; place-items: center; padding: 24px; margin: 0; text-align: center; background: var(--walnut-deep); color: var(--paper); }
+.vp.has-error .vp__notice { display: grid; }
+.vp.is-buffering .vp__shield::after {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px;
+  border: 2px solid rgba(255,253,248,.25); border-top-color: var(--brass-light); border-radius: 50%;
+  animation: vpSpin .8s linear infinite;
+}
+@keyframes vpSpin { to { transform: rotate(360deg); } }
+/* Barra de controles */
+.vp__bar {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+  display: flex; align-items: center; gap: 10px;
+  padding: 26px 14px 10px;
+  background: linear-gradient(180deg, transparent, rgba(20,14,10,.85));
+  transition: opacity .25s ease;
+}
+.vp.is-cover .vp__bar { opacity: 0; pointer-events: none; }
+.vp.is-idle .vp__bar { opacity: 0; }
+.vp.is-idle { cursor: none; }
+.vp.is-idle .vp__shield { cursor: none; }
+.vp__btn { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: none; color: var(--cream); cursor: pointer; border-radius: var(--radius); }
+.vp__btn svg { width: 22px; height: 22px; }
+.vp__btn:hover, .vp__btn:focus-visible { color: var(--brass-light); outline: none; background: rgba(255,253,248,.08); }
+.vp__time { flex: none; font-size: 12px; letter-spacing: .04em; font-variant-numeric: tabular-nums; color: rgba(255,253,248,.85); }
+.vp__seek, .vp__volume { -webkit-appearance: none; appearance: none; height: 24px; background: none; cursor: pointer; margin: 0; }
+.vp__seek { flex: 1; min-width: 60px; --vp-progress: 0%; }
+.vp__volume { flex: none; width: 76px; }
+.vp__seek::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--brass-light) var(--vp-progress), rgba(255,253,248,.28) var(--vp-progress)); }
+.vp__volume::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: rgba(255,253,248,.4); }
+.vp__seek::-moz-range-track, .vp__volume::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(255,253,248,.28); }
+.vp__seek::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--brass-light); }
+.vp__seek::-webkit-slider-thumb, .vp__volume::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--cream); border: 0; }
+.vp__seek::-moz-range-thumb, .vp__volume::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--cream); border: 0; }
+.vp__seek:focus-visible, .vp__volume:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+.vp.is-full { position: fixed; }
+@media (max-width: 520px) {
+  .vp__volume { display: none; }
+  .vp__bar { gap: 4px; padding: 22px 6px 6px; }
+  .vp__big { width: 64px; height: 64px; }
+}
+/* YouTube y Vimeo pintan su título arriba y su logotipo abajo: el marco se alarga por ambos lados y esas
+   franjas quedan fuera de la vista (el vídeo se ajusta al ancho, así que la imagen no se recorta). */
+.vp__stage iframe { inset: auto 0; top: -72px; height: calc(100% + 144px); }
