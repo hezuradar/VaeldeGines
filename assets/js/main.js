@@ -574,7 +574,7 @@
       } catch (error) {
         const reason = error && error.message ? String(error.message) : 'desconocido';
         buyNotice.classList.add('is-error');
-        buyNotice.textContent = 'No se ha podido enviar (' + reason + '). Escríbeme a luthier@vaeldegines.com o llama al +34 609 302 713.';
+        buyNotice.textContent = 'No se ha podido enviar (' + reason + '). Escríbeme a vaeldeginesweb@gmail.com o llama al +34 609 302 713.';
         buyNotice.focus();
       } finally {
         button.disabled = false;

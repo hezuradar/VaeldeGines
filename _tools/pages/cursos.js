@@ -2,7 +2,7 @@
 /* Página pública de cursos (cursos.html). Los datos salen de _tools/data/cursos.json (panel «Cursos»).
    El botón de cada curso abre una ventana con los datos del comprador, que llegan por correo al taller;
    si el curso tiene enlace de pago (Stripe, PayPal…), después se ofrece el pago. El acceso al aula lo activa el taller desde el panel. */
-const { SITE, contactUrl, icons, pageHero, ctaBand } = require('../layout');
+const { contactUrl, icons, pageHero, ctaBand } = require('../layout');
 const cursos = require('../data/cursos');
 
 const num = (i) => String(i + 1).padStart(2, '0');
@@ -37,7 +37,7 @@ const buyModal = `
     <p class="eyebrow"><span data-buy-accion>Solicitar</span> el curso</p>
     <h2 class="buy-modal__title" id="cursoCompraTitulo" data-buy-curso></h2>
     <p class="buy-modal__price">Precio: <strong data-buy-precio></strong></p>
-    <form class="form buy-modal__form" data-buy-form novalidate action="https://formsubmit.co/ajax/${SITE.email}" method="POST">
+    <form class="form buy-modal__form" data-buy-form novalidate action="https://formsubmit.co/ajax/vaeldeginesweb@gmail.com" method="POST">
       <p class="buy-modal__intro field--full">Déjame tus datos para preparar tu acceso al aula. Con ellos crearé tu usuario y te enviaré la contraseña por correo.</p>
       <input type="hidden" name="_subject" value="Solicitud de curso · Vael de Ginés">
       <input type="hidden" name="_captcha" value="false">
