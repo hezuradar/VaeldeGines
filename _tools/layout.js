@@ -75,7 +75,7 @@ function header(active = '') {
   <header class="site-header">
     <div class="container header__inner">
       <a class="brand" href="index.html" aria-label="Vael de Ginés, inicio">
-        <img class="brand__logo" src="assets/img/logo-emblema.png" alt="Vael de Ginés" width="54" height="54" sizes="108px" loading="eager">
+        <img class="brand__logo" src="assets/img/logo.png" alt="Vael de Ginés" width="62" height="44" sizes="124px" loading="eager">
         <span class="brand__meta">Los Alcázares · Murcia</span>
       </a>
 
@@ -101,7 +101,7 @@ function footer() {
       <div class="footer__top">
         <div class="footer__brand">
           <a href="index.html" aria-label="Vael de Ginés, inicio">
-            <img src="assets/img/logo.png" alt="Vael de Ginés" width="106" height="120" loading="lazy" sizes="212px">
+            <img src="assets/img/logo.png" alt="Vael de Ginés" width="76" height="54" loading="lazy" sizes="152px">
           </a>
           <p>Luthería artesanal en Los Alcázares (Murcia). Guitarras personalizadas e instrumentos de folclore construidos a mano, uno a uno.</p>
           <div class="footer__social">
