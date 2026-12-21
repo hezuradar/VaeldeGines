@@ -17,5 +17,22 @@
   "publicado": true,
   "actualizado": "2026-12-21T15:13:23.839Z",
   "imagen": "assets/img/cursos/construye-tu-primera-guitarra-mxxezyww-1.webp"
+ },
+ {
+  "id": "prueba-aula",
+  "titulo": "Curso de prueba (borrar)",
+  "subtitulo": "",
+  "descripcion": "",
+  "nivel": "",
+  "duracion": "",
+  "lecciones": 1,
+  "precio": null,
+  "precioTexto": "",
+  "enlacePago": "",
+  "incluye": [],
+  "orden": 1,
+  "publicado": false,
+  "actualizado": "2026-12-21T15:20:02.584Z",
+  "imagen": ""
  }
 ]
