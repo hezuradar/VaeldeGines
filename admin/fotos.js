@@ -1,6 +1,6 @@
 /* Fotos del catálogo: compresión en el navegador y subida como archivos al repositorio (assets/img/catalogo/).
    Mientras se edita, las fotos nuevas quedan «pendientes» en memoria (pending:<id>) y solo se suben al guardar. */
-import { putFile, deleteFile, rawUrl, PHOTO_DIR, BLOG_PHOTO_DIR, INSTRUMENT_PHOTO_DIR, SPONSOR_PHOTO_DIR } from './github.js';
+import { putFile, deleteFile, rawUrl, PHOTO_DIR, BLOG_PHOTO_DIR, INSTRUMENT_PHOTO_DIR, SPONSOR_PHOTO_DIR, CURSO_PHOTO_DIR } from './github.js';
 
 const MAX_SIDES = [1600, 1280, 1024];
 const QUALITIES = [0.82, 0.72, 0.6, 0.5];
@@ -75,7 +75,7 @@ export function photoUrl(ref) {
     const { mime, data } = pending.get(ref);
     return `data:${mime};base64,${data}`;
   }
-  if (isCatalogPhoto(ref) || isBlogPhoto(ref) || isInstrumentPhoto(ref) || isSponsorPhoto(ref)) return rawUrl(ref);   // recién subida: aún puede no estar en la web
+  if (isCatalogPhoto(ref) || isBlogPhoto(ref) || isInstrumentPhoto(ref) || isSponsorPhoto(ref) || isCatalogPhoto(ref, CURSO_PHOTO_DIR)) return rawUrl(ref);   // recién subida: aún puede no estar en la web
   return SITE_IMAGE.test(ref) ? `../${ref}` : '';
 }
 

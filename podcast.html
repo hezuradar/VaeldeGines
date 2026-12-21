@@ -16,12 +16,15 @@
   <meta property="og:image" content="https://vaeldegines.com/assets/img/hero-guitar.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#241a13">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=fcb78615">
+  <!-- Fuentes sin bloquear el pintado: se aplican al llegar (display=swap) -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/styles.css?v=78ab228a">
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   
 </head>
@@ -34,11 +37,11 @@
   <header class="site-header">
     <div class="container header__inner">
       <a class="brand" href="index.html" aria-label="Vael de Ginés, inicio">
-        <img decoding="async" loading="lazy" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/logo-sm.webp 800w, assets/img/logo-lg.webp 1600w" class="brand__logo" src="assets/img/logo-lg.webp" alt="Vael de Ginés" width="1600" height="1141">
+        <img class="brand__logo" src="assets/img/logo-emblema.png" alt="Vael de Ginés" width="54" height="54" sizes="108px" loading="eager">
         <span class="brand__meta">Los Alcázares · Murcia</span>
       </a>
 
-      <nav class="nav-desktop" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="guitarras.html">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="podcast.html" class="is-current" aria-current="page">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html">Tienda</a><a href="contacto.html">Contacto</a></nav>
+      <nav class="nav-desktop" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="guitarras.html">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="cursos.html">Cursos</a><a href="podcast.html" class="is-current" aria-current="page">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html">Tienda</a><a href="contacto.html">Contacto</a></nav>
 
       <div class="header__actions">
         <a class="icon-btn" href="tienda.html" aria-label="Ver el catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></a>
@@ -49,7 +52,7 @@
       </div>
     </div>
 
-    <nav class="nav" id="menu-principal" aria-label="Navegación móvil"><a href="index.html">Inicio</a><a href="guitarras.html">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="podcast.html" class="is-current" aria-current="page">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html">Tienda</a><a href="contacto.html">Contacto</a></nav>
+    <nav class="nav" id="menu-principal" aria-label="Navegación móvil"><a href="index.html">Inicio</a><a href="guitarras.html">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="cursos.html">Cursos</a><a href="podcast.html" class="is-current" aria-current="page">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html">Tienda</a><a href="contacto.html">Contacto</a></nav>
   </header>
 <main id="contenido">
 
@@ -71,7 +74,7 @@
       </div>
     </div>
     <div class="podcast-cover reveal" data-delay="1">
-      <img decoding="async" loading="lazy" src="assets/img/podcast-cover-lg.webp" alt="Portada del podcast La cabaña del luthier" width="500" height="500">
+      <img src="assets/img/podcast-cabana.jpg" alt="Ilustración de La cabaña del luthier: el luthier canta con un guitarro en las manos junto a una estufa de leña, en una cabaña de madera de noche" width="1600" height="1131">
     </div>
   </div>
 </section>
@@ -84,6 +87,19 @@
       <p class="text-muted measure">Si tu marca comparte los valores de la artesanía, la cultura musical o el cuidado del oficio, podemos colaborar para seguir produciendo «La cabaña del luthier». Busco patrocinadores que quieran formar parte de un proyecto honesto, cercano y con una comunidad que escucha con atención.</p>
     </div>
     <a class="btn" href="contacto.html?interes=Podcast&amp;asunto=Patrocinio%20del%20podcast">Hablemos de patrocinio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+  </div>
+  
+  <div class="container sponsors reveal" data-delay="1">
+    <p class="sponsors__title">Mecenas y patrocinadores del canal</p>
+    <div class="sponsors__viewport">
+      <ul class="sponsors__track" aria-label="Mecenas y patrocinadores">
+        <li class="sponsor"><a href="https://www.hezuradar.com/" target="_blank" rel="noopener sponsored"><img src="assets/img/patrocinadores/hezuradar-mxm0yuea-mxm0yuea-1.webp" alt="" width="96" height="96" sizes="64px" loading="eager"><span class="sponsor__text"><span class="sponsor__name">Hezuradar</span><span class="sponsor__type">Patrocinador</span></span></a></li>
+        <li class="sponsor"><a href="https://vaeldegines.com/" target="_blank" rel="noopener sponsored"><img src="assets/img/patrocinadores/vael-de-gines-mxm6jlj2-mxm6lmox-1.webp" alt="" width="96" height="96" sizes="64px" loading="eager"><span class="sponsor__text"><span class="sponsor__name">Vael de Gines</span><span class="sponsor__type">Patrocinador</span></span></a></li>
+        <li class="sponsor"><div><img src="assets/img/patrocinadores/ds-oil-cream-mxm81xjr-mxm81xjr-1.webp" alt="" width="96" height="96" sizes="64px" loading="eager"><span class="sponsor__text"><span class="sponsor__name">DS Oil cream</span><span class="sponsor__type">Patrocinador</span></span></div></li>
+        <li class="sponsor"><div><img src="assets/img/patrocinadores/viquez-guitars-mxm8d0ge-mxm8d0ge-1.webp" alt="" width="96" height="96" sizes="64px" loading="eager"><span class="sponsor__text"><span class="sponsor__name">Víquez Guitars</span><span class="sponsor__type">Mecenas</span></span></div></li>
+        <li class="sponsor"><div><img src="assets/img/patrocinadores/moreno-guitars-mxnsus5r-mxnsus5s-1.webp" alt="" width="96" height="96" sizes="64px" loading="eager"><span class="sponsor__text"><span class="sponsor__name">Moreno Guitars</span><span class="sponsor__type">Mecenas</span></span></div></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -99,7 +115,7 @@
     </div>
     <div class="split__media reveal" data-delay="1">
       <div class="split__frame">
-        <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/workshop-1-sm.webp 800w, assets/img/workshop-1-lg.webp 1030w" height="687" width="1030" src="assets/img/workshop-1-lg.webp" alt="Ginés Martínez trabajando en el taller mientras graba el podcast" loading="lazy">
+        <img src="assets/img/podcast-barniz.jpg" alt="Mano del luthier mojando un pincel en un bote de barniz, con una guitarra al fondo" loading="lazy">
       </div>
       <p class="split__caption">Grabado en el taller · Los Alcázares</p>
     </div>
@@ -129,7 +145,7 @@
       <div class="footer__top">
         <div class="footer__brand">
           <a href="index.html" aria-label="Vael de Ginés, inicio">
-            <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/logo-sm.webp 800w, assets/img/logo-lg.webp 1600w" src="assets/img/logo-lg.webp" alt="Vael de Ginés" width="1600" height="1141" loading="lazy">
+            <img decoding="async" srcset="assets/img/logo-sm.webp 800w, assets/img/logo-lg.webp 1600w" src="assets/img/logo-lg.webp" alt="Vael de Ginés" width="1600" height="1141" loading="lazy" sizes="212px">
           </a>
           <p>Luthería artesanal en Los Alcázares (Murcia). Guitarras personalizadas e instrumentos de folclore construidos a mano, uno a uno.</p>
           <div class="footer__social">
@@ -158,6 +174,7 @@
             <a href="luthier.html#proceso">Proceso artesanal</a>
             <a href="luthier.html#reconocimientos">Reconocimientos</a>
             <a href="mentoria.html">Mentoría</a>
+            <a href="cursos.html">Cursos en vídeo</a>
             <a href="podcast.html">La cabaña del luthier</a>
             <a href="blog.html">Blog</a>
           </div>
@@ -206,6 +223,6 @@
 </a>
 <script src="assets/js/analytics-config.js" defer></script>
 <script src="assets/js/analytics.js?v=17105f53" defer></script>
-<script src="assets/js/main.js?v=8c39e988" defer></script>
+<script src="assets/js/main.js?v=f05921d2" defer></script>
 </body>
 </html>

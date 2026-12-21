@@ -69,6 +69,7 @@ module.exports = `
             <option>Instrumento de folclore</option>
             <option>Maderas</option>
             <option>Mentoría</option>
+            <option>Cursos</option>
             <option>Podcast</option>
             <option>Visita al taller</option>
             <option>Otra consulta</option>

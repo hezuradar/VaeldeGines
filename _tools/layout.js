@@ -55,6 +55,7 @@ const navItems = [
   ['instrumentos.html', 'Instrumentos', 'instrumentos'],
   ['luthier.html', 'El taller', 'taller'],
   ['mentoria.html', 'Mentoría', 'mentoria'],
+  ['cursos.html', 'Cursos', 'cursos'],
   ['podcast.html', 'Podcast', 'podcast'],
   ['blog.html', 'Blog', 'blog'],
   ['tienda.html', 'Tienda', 'tienda'],
@@ -129,6 +130,7 @@ function footer() {
             <a href="luthier.html#proceso">Proceso artesanal</a>
             <a href="luthier.html#reconocimientos">Reconocimientos</a>
             <a href="mentoria.html">Mentoría</a>
+            <a href="cursos.html">Cursos en vídeo</a>
             <a href="podcast.html">La cabaña del luthier</a>
             <a href="blog.html">Blog</a>
           </div>
@@ -351,4 +353,4 @@ function postCard({ category, title, excerpt, img, alt, href, read }) {
   </article>`;
 }
 
-module.exports = { SITE, icons, header, footer, page, pageHero, ctaBand, guitarCard, postCard, readTime, waLink, absUrl, contactUrl };
+module.exports = { SITE, icons, header, footer, page, pageHero, ctaBand, guitarCard, postCard, readTime, waLink, absUrl, contactUrl, assetVersion };

@@ -64,6 +64,35 @@ service cloud.firestore {
       allow read, delete: if isAdmin();
     }
 
+    // Cursos en vídeo (sección «Cursos» del panel y aula.html).
+    // Ficha de cada alumno: la crea y edita solo el panel; cada alumno puede leer únicamente la suya.
+    // { nombre, email, telefono, notas, activo, accesos: { cursoId: { desde, hasta|null } }, creado, actualizado }
+    match /alumnos/{uid} {
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow write: if isAdmin();
+    }
+
+    // Vídeos de cada curso: { videos: [{ titulo, url, descripcion }], actualizado }.
+    // Solo los lee un alumno con la cuenta activa y acceso vigente a ese curso (sin fecha de fin o
+    // con fecha futura). Los enlaces de los vídeos nunca están en el repositorio público.
+    match /cursosContenido/{curso} {
+      allow read: if isAdmin() || tieneAcceso(curso);
+      allow write: if isAdmin();
+    }
+
+    function tieneAcceso(curso) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/alumnos/$(request.auth.uid))
+        && accesoVigente(get(/databases/$(database)/documents/alumnos/$(request.auth.uid)).data, curso);
+    }
+
+    function accesoVigente(alumno, curso) {
+      return alumno.get('activo', false) == true
+        && alumno.get('accesos', {}).keys().hasAny([curso])
+        && (alumno.accesos[curso].get('hasta', null) == null
+          || alumno.accesos[curso].hasta > request.time);
+    }
+
     // Todo lo demás (incluidas las antiguas colecciones instrumentos, fotos, sistema y admins) queda cerrado.
     match /{document=**} {
       allow read, write: if false;

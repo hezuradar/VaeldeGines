@@ -16,12 +16,15 @@
   <meta property="og:image" content="https://vaeldegines.com/assets/img/hero-guitar.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#241a13">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=fcb78615">
+  <!-- Fuentes sin bloquear el pintado: se aplican al llegar (display=swap) -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/styles.css?v=78ab228a">
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   
 </head>
@@ -34,11 +37,11 @@
   <header class="site-header">
     <div class="container header__inner">
       <a class="brand" href="index.html" aria-label="Vael de Ginés, inicio">
-        <img decoding="async" loading="lazy" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/logo-sm.webp 800w, assets/img/logo-lg.webp 1600w" class="brand__logo" src="assets/img/logo-lg.webp" alt="Vael de Ginés" width="1600" height="1141">
+        <img class="brand__logo" src="assets/img/logo-emblema.png" alt="Vael de Ginés" width="54" height="54" sizes="108px" loading="eager">
         <span class="brand__meta">Los Alcázares · Murcia</span>
       </a>
 
-      <nav class="nav-desktop" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="guitarras.html">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="podcast.html">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html" class="is-current" aria-current="page">Tienda</a><a href="contacto.html">Contacto</a></nav>
+      <nav class="nav-desktop" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="guitarras.html">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="cursos.html">Cursos</a><a href="podcast.html">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html" class="is-current" aria-current="page">Tienda</a><a href="contacto.html">Contacto</a></nav>
 
       <div class="header__actions">
         <a class="icon-btn" href="tienda.html" aria-label="Ver el catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></a>
@@ -49,7 +52,7 @@
       </div>
     </div>
 
-    <nav class="nav" id="menu-principal" aria-label="Navegación móvil"><a href="index.html">Inicio</a><a href="guitarras.html">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="podcast.html">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html" class="is-current" aria-current="page">Tienda</a><a href="contacto.html">Contacto</a></nav>
+    <nav class="nav" id="menu-principal" aria-label="Navegación móvil"><a href="index.html">Inicio</a><a href="guitarras.html">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="cursos.html">Cursos</a><a href="podcast.html">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html" class="is-current" aria-current="page">Tienda</a><a href="contacto.html">Contacto</a></nav>
   </header>
 <main id="contenido">
 
@@ -77,20 +80,21 @@
         <div class="filter-group">
           <h3>Categorías</h3>
           <div class="filter-list">
-            <button class="filter-btn is-active" type="button" data-filter="all">Todas las piezas <span>7</span></button>
-            <button class="filter-btn" type="button" data-filter="guitarras">Guitarras <span>4</span></button>
-            <button class="filter-btn" type="button" data-filter="folclore">Folclore <span>2</span></button>
+            <button class="filter-btn is-active" type="button" data-filter="all">Todas las piezas <span>12</span></button>
+            <button class="filter-btn" type="button" data-filter="guitarras">Guitarras <span>6</span></button>
+            <button class="filter-btn" type="button" data-filter="folclore">Folclore <span>3</span></button>
             <button class="filter-btn" type="button" data-filter="maderas">Maderas <span>0</span></button>
             <button class="filter-btn" type="button" data-filter="formacion">Formación <span>1</span></button>
             <button class="filter-btn" type="button" data-filter="accesorios">Accesorios <span>0</span></button>
-            <button class="filter-btn" type="button" data-filter="arte">Arte <span>0</span></button>
+            <button class="filter-btn" type="button" data-filter="arte">Arte <span>2</span></button>
           </div>
         </div>
         <div class="filter-group">
           <h3>Disponibilidad</h3>
           <div class="filter-list">
-            <span class="filter-btn" style="cursor:default">Por encargo <span>7</span></span>
-            <span class="filter-btn" style="cursor:default">Entrega inmediata <span>0</span></span>
+            <button class="filter-btn is-active" type="button" data-availability-filter="all">Todas <span>12</span></button>
+            <button class="filter-btn" type="button" data-availability-filter="encargo">Por encargo <span>7</span></button>
+            <button class="filter-btn" type="button" data-availability-filter="inmediata">Entrega inmediata <span>5</span></button>
           </div>
         </div>
         <div class="filter-group">
@@ -102,7 +106,7 @@
 
       <div>
         <div class="shop-toolbar">
-          <p><strong data-count>7</strong> piezas · Precios orientativos</p>
+          <p><strong data-count>12</strong> piezas · Precios orientativos</p>
           <label class="sr-only" for="sort">Ordenar por</label>
           <select class="select" id="sort" data-sort>
             <option value="name">Nombre A–Z</option>
@@ -112,10 +116,23 @@
         </div>
         <div class="product-grid">
           
-          <article class="product-card" data-category="guitarras" data-price="" data-name="Paloma">
+          <article class="product-card" data-category="guitarras" data-availability="inmediata" data-price="8000" data-name="Golden Whale">
+            <a class="product-card__media" href="producto-golden-whale.html" aria-label="Ver Golden Whale">
+              
+              <img src="assets/img/catalogo/golden-whale-mxtabggn-1.webp" alt="Golden Whale" loading="lazy">
+            </a>
+            <div class="product-card__body">
+              <span class="product-card__cat">Guitarras de autor</span>
+              <h3><a href="producto-golden-whale.html">Golden Whale</a></h3>
+              <p>Cedro canadiense · Malaysian blackwood · Ópalo y vidrio</p>
+              <div class="product-card__price"><strong>Desde 8.000 €</strong><span>Disponible</span></div>
+              <a class="product-card__cta" href="producto-golden-whale.html">Ver ficha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+          <article class="product-card" data-category="guitarras" data-availability="encargo" data-price="" data-name="Paloma">
             <a class="product-card__media" href="producto-paloma.html" aria-label="Ver Paloma">
               
-              <img decoding="async" height="1030" width="687" src="assets/img/guitar-paloma-lg.webp" alt="Paloma" loading="lazy">
+              <img src="assets/img/catalogo/paloma-mxta9scv-1.webp" alt="Paloma" loading="lazy">
             </a>
             <div class="product-card__body">
               <span class="product-card__cat">Guitarras de autor</span>
@@ -125,75 +142,101 @@
               <a class="product-card__cta" href="producto-paloma.html">Ver ficha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
             </div>
           </article>
-          <article class="product-card" data-category="guitarras" data-price="6200" data-name="Golden Whale">
-            <a class="product-card__media" href="producto-golden-whale.html" aria-label="Ver Golden Whale">
+          <article class="product-card" data-category="guitarras" data-availability="encargo" data-price="" data-name="Freyja">
+            <a class="product-card__media" href="producto-freya.html" aria-label="Ver Freyja">
               
-              <img decoding="async" height="1152" width="864" src="assets/img/guitar-golden-whale-lg.webp" alt="Golden Whale" loading="lazy">
+              <img src="assets/img/catalogo/freya-mxtdi2rx-1.webp" alt="Freyja" loading="lazy">
             </a>
             <div class="product-card__body">
               <span class="product-card__cat">Guitarras de autor</span>
-              <h3><a href="producto-golden-whale.html">Golden Whale</a></h3>
-              <p>Cedro canadiense · Koa hawaiana · pan de oro. Proyección armónica colosal.</p>
-              <div class="product-card__price"><strong>Desde 6.200 €</strong><span>Por encargo</span></div>
-              <a class="product-card__cta" href="producto-golden-whale.html">Ver ficha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-            </div>
-          </article>
-          <article class="product-card" data-category="guitarras" data-price="6200" data-name="Freya">
-            <a class="product-card__media" href="producto-freya.html" aria-label="Ver Freya">
-              
-              <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/guitar-freya-sm.webp 800w, assets/img/guitar-freya-lg.webp 1030w" height="687" width="1030" src="assets/img/guitar-freya-lg.webp" alt="Freya" loading="lazy">
-            </a>
-            <div class="product-card__body">
-              <span class="product-card__cat">Guitarras de autor</span>
-              <h3><a href="producto-freya.html">Freya</a></h3>
-              <p>Pícea de Sitka · Cocobolo. Graves majestuosos y nitidez lírica.</p>
-              <div class="product-card__price"><strong>Desde 6.200 €</strong><span>Por encargo</span></div>
+              <h3><a href="producto-freya.html">Freyja</a></h3>
+              <p>Abeto Sitka ·Pao Ferro. Graves majestuosos y nitidez lírica.</p>
+              <div class="product-card__price"><strong>Precio a consultar</strong><span>Por encargo</span></div>
               <a class="product-card__cta" href="producto-freya.html">Ver ficha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
             </div>
           </article>
-          <article class="product-card" data-category="guitarras" data-price="3500" data-name="Camino">
+          <article class="product-card" data-category="guitarras" data-availability="encargo" data-price="" data-name="Camino">
             <a class="product-card__media" href="producto-camino.html" aria-label="Ver Camino">
               
-              <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/guitar-camino-sm.webp 800w, assets/img/guitar-camino-lg.webp 1030w" height="687" width="1030" src="assets/img/guitar-camino-lg.webp" alt="Camino" loading="lazy">
+              <img src="assets/img/catalogo/camino-mxtdvelc-1.webp" alt="Camino" loading="lazy">
             </a>
             <div class="product-card__body">
               <span class="product-card__cat">Guitarras de autor</span>
               <h3><a href="producto-camino.html">Camino</a></h3>
-              <p>Abeto de los Alpes · barniz a la goma laca. Equilibrio y timbre orgánico.</p>
-              <div class="product-card__price"><strong>Desde 3.500 €</strong><span>Por encargo</span></div>
+              <p>Cedro canadiense · Macacauba y olivo .  Equilibrio y timbre.</p>
+              <div class="product-card__price"><strong>Precio a consultar</strong><span>Por encargo</span></div>
               <a class="product-card__cta" href="producto-camino.html">Ver ficha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
             </div>
           </article>
-          <article class="product-card" data-category="folclore" data-price="1800" data-name="Guitarro murciano">
-            <a class="product-card__media" href="producto-guitarro-murciano.html" aria-label="Ver Guitarro murciano">
+          <article class="product-card" data-category="guitarras" data-availability="encargo" data-price="" data-name="Artemisa">
+            <a class="product-card__media" href="producto-artemisa.html" aria-label="Ver Artemisa">
               
-              <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/folk-guitarro-sm.webp 800w, assets/img/folk-guitarro-lg.webp 1030w" height="686" width="1030" src="assets/img/folk-guitarro-lg.webp" alt="Guitarro murciano" loading="lazy">
+              <img src="assets/img/catalogo/artemisa-mxterk60-1.webp" alt="Artemisa" loading="lazy">
+            </a>
+            <div class="product-card__body">
+              <span class="product-card__cat">Guitarras de autor</span>
+              <h3><a href="producto-artemisa.html">Artemisa</a></h3>
+              <p>Su roseta, ornamentada con motivos vegetales y pequeños toques de color, aporta un carácter propio que conecta la naturaleza con el trabajo artesanal.</p>
+              <div class="product-card__price"><strong>Precio a consultar</strong><span>Por encargo</span></div>
+              <a class="product-card__cta" href="producto-artemisa.html">Ver ficha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+          <article class="product-card" data-category="guitarras" data-availability="encargo" data-price="" data-name="Green skate">
+            <a class="product-card__media" href="producto-green-skate.html" aria-label="Ver Green skate">
+              
+              <img src="assets/img/catalogo/green-skate-mxtbv816-1.webp" alt="Green skate" loading="lazy">
+            </a>
+            <div class="product-card__body">
+              <span class="product-card__cat">Guitarras de autor</span>
+              <h3><a href="producto-green-skate.html">Green skate</a></h3>
+              <p>Una guitarra con una personalidad muy particular. El verde de los aros, el fondo y la pala procede de las propias chapas utilizadas en la fabricación de estas tablas. En la pala se incorpora además su logotipo: la silueta de un skater realizando un salto.</p>
+              <div class="product-card__price"><strong>Precio a consultar</strong><span>Por encargo</span></div>
+              <a class="product-card__cta" href="producto-green-skate.html">Ver ficha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+          <article class="product-card" data-category="folclore" data-availability="inmediata" data-price="1600" data-name="Laúd de picos">
+            <a class="product-card__media" href="producto-laud-de-picos.html" aria-label="Ver Laúd de picos">
+              
+              <img src="assets/img/catalogo/laud-de-picos-mxtb4edq-1.webp" alt="Laúd de picos" loading="lazy">
             </a>
             <div class="product-card__body">
               <span class="product-card__cat">Instrumentos de folclore</span>
-              <h3><a href="producto-guitarro-murciano.html">Guitarro murciano</a></h3>
-              <p>Construcción artesanal · bajo encargo. Un instrumento ligado a la tradición murciana.</p>
-              <div class="product-card__price"><strong>Desde 1.800 €</strong><span>Por encargo</span></div>
-              <a class="product-card__cta" href="producto-guitarro-murciano.html">Ver ficha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+              <h3><a href="producto-laud-de-picos.html">Laúd de picos</a></h3>
+              <p>El diseño de este laúd parte de una idea clara: conservar la esencia de un instrumento tradicional y explorar nuevas posibilidades estéticas a través de sus formas.</p>
+              <div class="product-card__price"><strong>Desde 1600 €</strong><span>Disponible</span></div>
+              <a class="product-card__cta" href="producto-laud-de-picos.html">Ver ficha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
             </div>
           </article>
-          <article class="product-card" data-category="folclore" data-price="1600" data-name="Guitarro tenor">
-            <a class="product-card__media" href="producto-guitarro-tenor.html" aria-label="Ver Guitarro tenor">
+          <article class="product-card" data-category="arte" data-availability="inmediata" data-price="1450" data-name="Raíz de memoria">
+            <a class="product-card__media" href="producto-raiz-de-memoria.html" aria-label="Ver Raíz de memoria">
               
-              <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/guitarro-detail-sm.webp 800w, assets/img/guitarro-detail-lg.webp 1030w" height="687" width="1030" src="assets/img/guitarro-detail-lg.webp" alt="Guitarro tenor" loading="lazy">
+              <img src="assets/img/catalogo/raiz-de-memoria-mxt9hdao-1.webp" alt="Raíz de memoria" loading="lazy">
             </a>
             <div class="product-card__body">
-              <span class="product-card__cat">Instrumentos de folclore</span>
-              <h3><a href="producto-guitarro-tenor.html">Guitarro tenor</a></h3>
-              <p>Música popular · configuración a medida. Pensado para conjuntos y repertorio tradicional.</p>
-              <div class="product-card__price"><strong>Desde 1.600 €</strong><span>Por encargo</span></div>
-              <a class="product-card__cta" href="producto-guitarro-tenor.html">Ver ficha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+              <span class="product-card__cat">Arte</span>
+              <h3><a href="producto-raiz-de-memoria.html">Raíz de memoria</a></h3>
+              <p>Pieza escultórica única realizada a partir de la raíz de un jinjolero plantado por mi abuelo. Su veta natural, los contrastes entre duramen y capas exteriores y una roseta ornamental inspirada en la guitarra convierten esta madera en una obra donde se encuentran naturaleza, memoria familiar y artesanía.</p>
+              <div class="product-card__price"><strong>Desde 1.450 €</strong><span>Disponible</span></div>
+              <a class="product-card__cta" href="producto-raiz-de-memoria.html">Ver ficha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
             </div>
           </article>
-          <article class="product-card" data-category="formacion" data-price="45" data-name="Mentoría 1:1">
+          <article class="product-card" data-category="arte" data-availability="inmediata" data-price="1100" data-name="Lo que permanece">
+            <a class="product-card__media" href="producto-lo-que-permanece.html" aria-label="Ver Lo que permanece">
+              
+              <img src="assets/img/catalogo/lo-que-permanece-mxtatfx7-1.webp" alt="Lo que permanece" loading="lazy">
+            </a>
+            <div class="product-card__body">
+              <span class="product-card__cat">Arte</span>
+              <h3><a href="producto-lo-que-permanece.html">Lo que permanece</a></h3>
+              <p>Escultura realizada a partir del mástil recuperado de una guitarra destruida durante las inundaciones de Los Alcázares de 2019. Una composición que integra un fragmento de instrumento en una estructura escultórica de madera, convirtiendo la memoria y la transformación en el centro de la obra.</p>
+              <div class="product-card__price"><strong>Desde 1.100 €</strong><span>Disponible</span></div>
+              <a class="product-card__cta" href="producto-lo-que-permanece.html">Ver ficha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+          <article class="product-card" data-category="formacion" data-availability="encargo" data-price="45" data-name="Mentoría 1:1">
             <a class="product-card__media" href="producto-mentoria.html" aria-label="Ver Mentoría 1:1">
               
-              <img decoding="async" height="518" width="560" src="assets/img/mentoria-lg.webp" alt="Mentoría 1:1" loading="lazy">
+              <img src="assets/img/catalogo/mentoria-mxtf9bjr-1.webp" alt="Mentoría 1:1" loading="lazy">
             </a>
             <div class="product-card__body">
               <span class="product-card__cat">Mentoría</span>
@@ -203,7 +246,34 @@
               <a class="product-card__cta" href="producto-mentoria.html">Ver ficha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
             </div>
           </article>
+          <article class="product-card" data-category="folclore" data-availability="inmediata" data-price="1600" data-name="Ukelele Tenor">
+            <a class="product-card__media" href="producto-ukelele-tenor.html" aria-label="Ver Ukelele Tenor">
+              
+              <img src="assets/img/catalogo/ukelele-tenor-mxtg4ofr-1.webp" alt="Ukelele Tenor" loading="lazy">
+            </a>
+            <div class="product-card__body">
+              <span class="product-card__cat">Instrumentos de folclore</span>
+              <h3><a href="producto-ukelele-tenor.html">Ukelele Tenor</a></h3>
+              <p>Ukelele tenor construido mediante una cuidada combinación de maderas singulares. La raíz de secuoya de la tapa y el Monkey Pod con albura del fondo y los aros crean una composición de vetas y contrastes naturales, acompañada por detalles en olivo, bubinga, sicomoro y perfiles de amaranto con líneas verdes.</p>
+              <div class="product-card__price"><strong>1.600 €</strong><span>Disponible</span></div>
+              <a class="product-card__cta" href="producto-ukelele-tenor.html">Ver ficha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
+          <article class="product-card" data-category="folclore" data-availability="encargo" data-price="" data-name="Guitarro Manchego">
+            <a class="product-card__media" href="producto-guitarro-manchego.html" aria-label="Ver Guitarro Manchego">
+              
+              <img src="assets/img/catalogo/guitarro-manchego-mxutb325-1.webp" alt="Guitarro Manchego" loading="lazy">
+            </a>
+            <div class="product-card__body">
+              <span class="product-card__cat">Instrumentos de folclore</span>
+              <h3><a href="producto-guitarro-manchego.html">Guitarro Manchego</a></h3>
+              <p>Guitarro manchego de cinco cuerdas construido con tapa de cedro, fondo y aros de granadillo mexicano con tira de palosanto de India, incorpora clavijeros mecánicos, puente elevado y un diapasón de ébano prolongado hasta la boca, con incrustación dorada de la cruz de Santiago.</p>
+              <div class="product-card__price"><strong>Precio a consultar</strong><span>Por encargo</span></div>
+              <a class="product-card__cta" href="producto-guitarro-manchego.html">Ver ficha <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+            </div>
+          </article>
         </div>
+        <p class="shop-empty text-muted" data-empty hidden>No hay piezas con esos filtros ahora mismo. Prueba con otra combinación o <a class="link-arrow" href="contacto.html?interes=Otra%20consulta&amp;asunto=Pieza%20a%20medida">pídeme una a medida <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></p>
       </div>
     </div>
   </div>
@@ -241,7 +311,7 @@
   <div class="container">
     <div class="category-grid">
       <a class="category-card reveal" href="guitarras.html#coleccion">
-        <div><span class="category-card__num">01 — 4 piezas</span><h3>Guitarras de autor</h3><p>Cuatro instrumentos únicos, construidos a mano.</p></div>
+        <div><span class="category-card__num">01 — 6 piezas</span><h3>Guitarras de autor</h3><p>Seis instrumentos únicos, construidos a mano.</p></div>
         <div class="category-card__foot">Explorar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
       </a>
       <a class="category-card reveal" data-delay="1" href="instrumentos.html#catalogo">
@@ -292,7 +362,7 @@
       <div class="footer__top">
         <div class="footer__brand">
           <a href="index.html" aria-label="Vael de Ginés, inicio">
-            <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/logo-sm.webp 800w, assets/img/logo-lg.webp 1600w" src="assets/img/logo-lg.webp" alt="Vael de Ginés" width="1600" height="1141" loading="lazy">
+            <img decoding="async" srcset="assets/img/logo-sm.webp 800w, assets/img/logo-lg.webp 1600w" src="assets/img/logo-lg.webp" alt="Vael de Ginés" width="1600" height="1141" loading="lazy" sizes="212px">
           </a>
           <p>Luthería artesanal en Los Alcázares (Murcia). Guitarras personalizadas e instrumentos de folclore construidos a mano, uno a uno.</p>
           <div class="footer__social">
@@ -321,6 +391,7 @@
             <a href="luthier.html#proceso">Proceso artesanal</a>
             <a href="luthier.html#reconocimientos">Reconocimientos</a>
             <a href="mentoria.html">Mentoría</a>
+            <a href="cursos.html">Cursos en vídeo</a>
             <a href="podcast.html">La cabaña del luthier</a>
             <a href="blog.html">Blog</a>
           </div>
@@ -369,6 +440,6 @@
 </a>
 <script src="assets/js/analytics-config.js" defer></script>
 <script src="assets/js/analytics.js?v=17105f53" defer></script>
-<script src="assets/js/main.js?v=8c39e988" defer></script>
+<script src="assets/js/main.js?v=f05921d2" defer></script>
 </body>
 </html>

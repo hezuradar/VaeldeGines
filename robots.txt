@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /_tools/
 Disallow: /admin/
+Disallow: /aula.html
 
 Sitemap: https://vaeldegines.com/sitemap.xml

@@ -16,12 +16,15 @@
   <meta property="og:image" content="https://vaeldegines.com/assets/img/hero-guitar.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#241a13">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=fcb78615">
+  <!-- Fuentes sin bloquear el pintado: se aplican al llegar (display=swap) -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/styles.css?v=78ab228a">
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   
 </head>
@@ -34,11 +37,11 @@
   <header class="site-header">
     <div class="container header__inner">
       <a class="brand" href="index.html" aria-label="Vael de Ginés, inicio">
-        <img decoding="async" loading="lazy" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/logo-sm.webp 800w, assets/img/logo-lg.webp 1600w" class="brand__logo" src="assets/img/logo-lg.webp" alt="Vael de Ginés" width="1600" height="1141">
+        <img class="brand__logo" src="assets/img/logo-emblema.png" alt="Vael de Ginés" width="54" height="54" sizes="108px" loading="eager">
         <span class="brand__meta">Los Alcázares · Murcia</span>
       </a>
 
-      <nav class="nav-desktop" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="guitarras.html" class="is-current" aria-current="page">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="podcast.html">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html">Tienda</a><a href="contacto.html">Contacto</a></nav>
+      <nav class="nav-desktop" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="guitarras.html" class="is-current" aria-current="page">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="cursos.html">Cursos</a><a href="podcast.html">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html">Tienda</a><a href="contacto.html">Contacto</a></nav>
 
       <div class="header__actions">
         <a class="icon-btn" href="tienda.html" aria-label="Ver el catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></a>
@@ -49,7 +52,7 @@
       </div>
     </div>
 
-    <nav class="nav" id="menu-principal" aria-label="Navegación móvil"><a href="index.html">Inicio</a><a href="guitarras.html" class="is-current" aria-current="page">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="podcast.html">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html">Tienda</a><a href="contacto.html">Contacto</a></nav>
+    <nav class="nav" id="menu-principal" aria-label="Navegación móvil"><a href="index.html">Inicio</a><a href="guitarras.html" class="is-current" aria-current="page">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="cursos.html">Cursos</a><a href="podcast.html">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html">Tienda</a><a href="contacto.html">Contacto</a></nav>
   </header>
 <main id="contenido">
 
@@ -64,9 +67,9 @@
         <div class="page-hero__text">Construyo guitarras artesanales concebidas alrededor de tu forma de sentir, interpretar y entender la música. Cada instrumento es una creación única, desarrollada contigo y construida sin renunciar a ningún detalle.</div>
         <div class="page-hero__actions"><a class="btn" href="contacto.html?interes=Guitarra%20personalizada">Diseñemos tu guitarra <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a class="link-arrow" href="#coleccion">Descubre la colección <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
       </div>
-      <div class="page-hero__media page-hero__media--portrait">
-        <img decoding="async" src="assets/img/guitar-paloma-lg.webp" alt="Guitarra Paloma construida a mano por Vael de Ginés" width="687" height="1030" fetchpriority="high">
-        <span class="page-hero__caption">Paloma · Colección de autor</span>
+      <div class="page-hero__media page-hero__media--natural">
+        <img src="assets/img/guitarra-roseta-mariposas.jpg" alt="Detalle de guitarra de Vael de Ginés con incrustaciones de mariposas y flores" width="720" height="540" fetchpriority="high">
+        <span class="page-hero__caption">Ornamentación a mano · Colección de autor</span>
       </div>
     </div>
   </section>
@@ -138,7 +141,7 @@
     <div class="section-head">
       <div class="section-head__body">
         <p class="eyebrow">Vael de Ginés · Guitarras de autor</p>
-        <h2 class="h2">Cuatro obras maestras<br><em>esculpidas a mano.</em></h2>
+        <h2 class="h2">Seis obras maestras<br><em>esculpidas a mano.</em></h2>
         <p class="text-muted measure">Instrumentos de alma profunda que encarnan la excelencia del luthier y la herencia de maderas nobles seleccionadas pacientemente durante décadas.</p>
       </div>
       <a class="link-arrow" href="tienda.html">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
@@ -146,11 +149,25 @@
     <div class="collection-grid">
       
   <article class="guitar-card reveal">
-    <a class="guitar-card__media" href="producto-paloma.html" aria-label="Ver Paloma">
+    <a class="guitar-card__media" href="producto-golden-whale.html" aria-label="Ver Golden Whale">
       
       <span class="guitar-card__num">Nº 01</span>
+      <span class="guitar-card__tag">Maestría orgánica</span>
+      <img src="assets/img/catalogo/golden-whale-mxtabggn-1.webp" alt="Guitarra Golden Whale de Vael de Ginés" loading="lazy">
+    </a>
+    <div class="guitar-card__body">
+      <div class="guitar-card__title"><h3><a href="producto-golden-whale.html">Golden Whale</a></h3><span>Guitarra de autor</span></div>
+      <p class="guitar-card__desc">Una aparición entre el cielo y las profundidades. Proyección, armónica, cedro canadiense y malaysian blackwood .</p>
+      <a class="guitar-card__link" href="producto-golden-whale.html">Descubrir la pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>
+
+  <article class="guitar-card reveal">
+    <a class="guitar-card__media" href="producto-paloma.html" aria-label="Ver Paloma">
+      
+      <span class="guitar-card__num">Nº 02</span>
       <span class="guitar-card__tag">Pieza única</span>
-      <img decoding="async" height="1030" width="687" src="assets/img/guitar-paloma-lg.webp" alt="Guitarra Paloma de Vael de Ginés" loading="lazy">
+      <img src="assets/img/catalogo/paloma-mxta9scv-1.webp" alt="Guitarra Paloma de Vael de Ginés" loading="lazy">
     </a>
     <div class="guitar-card__body">
       <div class="guitar-card__title"><h3><a href="producto-paloma.html">Paloma</a></h3><span>Guitarra de autor</span></div>
@@ -160,29 +177,15 @@
   </article>
 
   <article class="guitar-card reveal">
-    <a class="guitar-card__media" href="producto-golden-whale.html" aria-label="Ver Golden Whale">
-      
-      <span class="guitar-card__num">Nº 02</span>
-      <span class="guitar-card__tag">Maestría orgánica</span>
-      <img decoding="async" height="1152" width="864" src="assets/img/guitar-golden-whale-lg.webp" alt="Guitarra Golden Whale de Vael de Ginés" loading="lazy">
-    </a>
-    <div class="guitar-card__body">
-      <div class="guitar-card__title"><h3><a href="producto-golden-whale.html">Golden Whale</a></h3><span>Guitarra de autor</span></div>
-      <p class="guitar-card__desc">Una oda a las profundidades del océano. Proyección armónica colosal, cedro canadiense, koa hawaiana y detalles en pan de oro.</p>
-      <a class="guitar-card__link" href="producto-golden-whale.html">Descubrir la pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-    </div>
-  </article>
-
-  <article class="guitar-card reveal">
-    <a class="guitar-card__media" href="producto-freya.html" aria-label="Ver Freya">
+    <a class="guitar-card__media" href="producto-freya.html" aria-label="Ver Freyja">
       
       <span class="guitar-card__num">Nº 03</span>
       <span class="guitar-card__tag">Templanza y tempestad</span>
-      <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/guitar-freya-sm.webp 800w, assets/img/guitar-freya-lg.webp 1030w" height="687" width="1030" src="assets/img/guitar-freya-lg.webp" alt="Guitarra Freya de Vael de Ginés" loading="lazy">
+      <img src="assets/img/catalogo/freya-mxtdi2rx-1.webp" alt="Guitarra Freyja de Vael de Ginés" loading="lazy">
     </a>
     <div class="guitar-card__body">
-      <div class="guitar-card__title"><h3><a href="producto-freya.html">Freya</a></h3><span>Guitarra de autor</span></div>
-      <p class="guitar-card__desc">Fuerza y belleza nórdica. Graves majestuosos y nitidez lírica, con pícea de Sitka y cocobolo de vetas espectaculares.</p>
+      <div class="guitar-card__title"><h3><a href="producto-freya.html">Freyja</a></h3><span>Guitarra de autor</span></div>
+      <p class="guitar-card__desc">Fuerza y belleza nórdica. Graves majestuosos y nitidez lírica, con abeto Sitka y Pao Ferro de vetas espectaculares.</p>
       <a class="guitar-card__link" href="producto-freya.html">Descubrir la pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
     </div>
   </article>
@@ -191,13 +194,41 @@
     <a class="guitar-card__media" href="producto-camino.html" aria-label="Ver Camino">
       
       <span class="guitar-card__num">Nº 04</span>
-      <span class="guitar-card__tag">Vínculo infinito</span>
-      <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/guitar-camino-sm.webp 800w, assets/img/guitar-camino-lg.webp 1030w" height="687" width="1030" src="assets/img/guitar-camino-lg.webp" alt="Guitarra Camino de Vael de Ginés" loading="lazy">
+      <span class="guitar-card__tag">El pan y el vino</span>
+      <img src="assets/img/catalogo/camino-mxtdvelc-1.webp" alt="Guitarra Camino de Vael de Ginés" loading="lazy">
     </a>
     <div class="guitar-card__body">
       <div class="guitar-card__title"><h3><a href="producto-camino.html">Camino</a></h3><span>Guitarra de autor</span></div>
-      <p class="guitar-card__desc">La compañera de viaje de los espíritus errantes. Equilibrio, nobleza y un timbre orgánico que madura con cada pulsación.</p>
+      <p class="guitar-card__desc">La compañera de viaje hacia la espiritualidad con el pan y el vino. Cedro canadiense y macacauba</p>
       <a class="guitar-card__link" href="producto-camino.html">Descubrir la pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>
+
+  <article class="guitar-card reveal">
+    <a class="guitar-card__media" href="producto-artemisa.html" aria-label="Ver Artemisa">
+      
+      <span class="guitar-card__num">Nº 05</span>
+      <span class="guitar-card__tag">Corona de laurel y turquesa</span>
+      <img src="assets/img/catalogo/artemisa-mxterk60-1.webp" alt="Guitarra Artemisa de Vael de Ginés" loading="lazy">
+    </a>
+    <div class="guitar-card__body">
+      <div class="guitar-card__title"><h3><a href="producto-artemisa.html">Artemisa</a></h3><span>Guitarra de autor</span></div>
+      <p class="guitar-card__desc">La Artemisa combina elegancia, comodidad y personalidad en una guitarra de sonido cálido y equilibrado, creada para emocionar.</p>
+      <a class="guitar-card__link" href="producto-artemisa.html">Descubrir la pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>
+
+  <article class="guitar-card reveal">
+    <a class="guitar-card__media" href="producto-green-skate.html" aria-label="Ver Green skate">
+      
+      <span class="guitar-card__num">Nº 06</span>
+      <span class="guitar-card__tag">Green Skate</span>
+      <img src="assets/img/catalogo/green-skate-mxtbv816-1.webp" alt="Guitarra Green skate de Vael de Ginés" loading="lazy">
+    </a>
+    <div class="guitar-card__body">
+      <div class="guitar-card__title"><h3><a href="producto-green-skate.html">Green skate</a></h3><span>Guitarra de autor</span></div>
+      <p class="guitar-card__desc">Una guitarra flamenca nacida del encuentro entre dos mundos: la tradición de la luthería y la cultura del skate.</p>
+      <a class="guitar-card__link" href="producto-green-skate.html">Descubrir la pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
     </div>
   </article>
     </div>
@@ -303,7 +334,7 @@
       <div class="footer__top">
         <div class="footer__brand">
           <a href="index.html" aria-label="Vael de Ginés, inicio">
-            <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/logo-sm.webp 800w, assets/img/logo-lg.webp 1600w" src="assets/img/logo-lg.webp" alt="Vael de Ginés" width="1600" height="1141" loading="lazy">
+            <img decoding="async" srcset="assets/img/logo-sm.webp 800w, assets/img/logo-lg.webp 1600w" src="assets/img/logo-lg.webp" alt="Vael de Ginés" width="1600" height="1141" loading="lazy" sizes="212px">
           </a>
           <p>Luthería artesanal en Los Alcázares (Murcia). Guitarras personalizadas e instrumentos de folclore construidos a mano, uno a uno.</p>
           <div class="footer__social">
@@ -332,6 +363,7 @@
             <a href="luthier.html#proceso">Proceso artesanal</a>
             <a href="luthier.html#reconocimientos">Reconocimientos</a>
             <a href="mentoria.html">Mentoría</a>
+            <a href="cursos.html">Cursos en vídeo</a>
             <a href="podcast.html">La cabaña del luthier</a>
             <a href="blog.html">Blog</a>
           </div>
@@ -380,6 +412,6 @@
 </a>
 <script src="assets/js/analytics-config.js" defer></script>
 <script src="assets/js/analytics.js?v=17105f53" defer></script>
-<script src="assets/js/main.js?v=8c39e988" defer></script>
+<script src="assets/js/main.js?v=f05921d2" defer></script>
 </body>
 </html>

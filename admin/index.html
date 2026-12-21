@@ -23,6 +23,7 @@
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="opiniones">Opiniones</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="patrocinadores">Patrocinadores</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="blog">Blog</button>
+      <button type="button" class="adm-btn adm-btn--ghost-light" data-section="cursos">Cursos</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="newsletter">Newsletter</button>
       <button type="button" class="adm-btn adm-btn--ghost-light" data-section="estadisticas">Estadísticas</button>
     </nav>
@@ -375,6 +376,47 @@
         </div>
         <div class="adm-empty adm-card" id="nlHistoryEmpty" hidden><p>Todavía no se ha enviado ninguna newsletter.</p></div>
         <div class="nl-history" id="nlHistory"></div>
+      </div>
+    </section>
+
+    <!-- Cursos en vídeo y alumnos -->
+    <section id="cursos" hidden>
+      <div class="adm-toolbar">
+        <div>
+          <p class="adm-eyebrow">Formación</p>
+          <h1>Cursos <em>y alumnos</em></h1>
+          <p class="adm-muted"><span id="cuCount">0</span> cursos · <span id="alCount">0</span> alumnos · aula privada: <a id="aulaLink" href="../aula.html" target="_blank" rel="noopener">aula.html</a></p>
+        </div>
+      </div>
+      <div class="nl-tabs" role="tablist" aria-label="Apartados de cursos">
+        <button type="button" role="tab" class="nl-tab is-active" data-cu-tab="cursos" aria-selected="true">Cursos</button>
+        <button type="button" role="tab" class="nl-tab" data-cu-tab="alumnos" aria-selected="false">Alumnos y accesos</button>
+      </div>
+
+      <div data-cu-panel="cursos">
+        <div class="adm-empty adm-card" id="cuEmpty" hidden>
+          <p>Todavía no hay cursos. Pulsa «Nuevo curso» para dar de alta el primero: su ficha aparecerá en la página «Cursos» de la web y sus vídeos solo los verán los alumnos con acceso.</p>
+        </div>
+        <div class="adm-grid-cards" id="cuGrid"></div>
+      </div>
+
+      <div data-cu-panel="alumnos" hidden>
+        <div class="adm-toolbar adm-toolbar--sub">
+          <p class="adm-muted">Cada alumno entra en el aula con su correo y su contraseña y ve solo los cursos que tenga activos.</p>
+          <div class="adm-toolbar__actions">
+            <input type="search" id="alSearch" placeholder="Buscar alumno…" aria-label="Buscar alumno">
+            <button type="button" class="adm-btn" id="alNew">+ Nuevo alumno</button>
+          </div>
+        </div>
+        <div class="adm-empty adm-card" id="alEmpty" hidden>
+          <p>Todavía no hay alumnos. Cuando alguien compre un curso, pulsa «Nuevo alumno», crea su cuenta y marca los cursos a los que tiene acceso.</p>
+        </div>
+        <div class="nl-table-wrap" id="alTableWrap" hidden>
+          <table class="nl-table">
+            <thead><tr><th>Alumno</th><th>Cursos</th><th>Estado</th><th>Alta</th><th><span class="sr-only">Acciones</span></th></tr></thead>
+            <tbody id="alBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -930,6 +972,178 @@
       <button type="button" class="adm-icon" data-inst-preview-close aria-label="Cerrar">×</button>
     </header>
     <iframe id="instPreviewFrame" title="Vista previa del instrumento" sandbox="allow-same-origin"></iframe>
+  </dialog>
+
+  <!-- Editor de cursos -->
+  <dialog class="adm-dialog adm-dialog--wide" id="cursoEditor" aria-labelledby="cursoEditorTitle">
+    <form id="cursoForm" novalidate>
+      <header class="adm-dialog__head">
+        <div>
+          <p class="adm-eyebrow" id="cursoEditorEyebrow">Nuevo curso</p>
+          <h2 id="cursoEditorTitle">Curso</h2>
+        </div>
+        <button type="button" class="adm-icon" data-close aria-label="Cerrar">×</button>
+      </header>
+      <div class="adm-editor">
+        <section class="adm-fields">
+          <div class="adm-grid">
+            <div class="adm-field adm-field--wide">
+              <label for="cu-titulo">Título del curso *</label>
+              <input id="cu-titulo" maxlength="90" required placeholder="Construye tu primera guitarra">
+            </div>
+            <div class="adm-field">
+              <label for="cu-id">Identificador <small>No se puede cambiar después</small></label>
+              <input id="cu-id" maxlength="60" pattern="[a-z0-9][a-z0-9-]*" spellcheck="false" autocomplete="off">
+            </div>
+            <div class="adm-field">
+              <label for="cu-orden">Orden en la página</label>
+              <input id="cu-orden" type="number" min="0" max="999" step="1" value="0">
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="cu-subtitulo">Subtítulo</label>
+              <input id="cu-subtitulo" maxlength="140" placeholder="De la elección de la madera al barniz final">
+            </div>
+            <div class="adm-field">
+              <label for="cu-nivel">Nivel</label>
+              <input id="cu-nivel" maxlength="40" list="cu-niveles" placeholder="Iniciación">
+              <datalist id="cu-niveles"><option value="Iniciación"><option value="Intermedio"><option value="Avanzado"><option value="Todos los niveles"></datalist>
+            </div>
+            <div class="adm-field">
+              <label for="cu-duracion">Duración</label>
+              <input id="cu-duracion" maxlength="40" placeholder="6 h de vídeo">
+            </div>
+            <div class="adm-field">
+              <label for="cu-precio">Precio (€)</label>
+              <input id="cu-precio" type="number" min="0" step="0.01" placeholder="120">
+            </div>
+            <div class="adm-field">
+              <label for="cu-precioTexto">Texto del precio <small>Opcional: sustituye al número</small></label>
+              <input id="cu-precioTexto" maxlength="40" placeholder="Desde 90 €">
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="cu-enlacePago">Enlace de compra <small>Stripe, PayPal… (https). Vacío = botón «Solicitar el curso» al formulario de contacto</small></label>
+              <input id="cu-enlacePago" type="url" maxlength="400" placeholder="https://buy.stripe.com/…" spellcheck="false">
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="cu-descripcion">Descripción <small>Párrafos separados por una línea en blanco</small></label>
+              <textarea id="cu-descripcion" maxlength="2000" rows="5"></textarea>
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="cu-incluye">Qué incluye <small>Una línea por punto</small></label>
+              <textarea id="cu-incluye" maxlength="1500" rows="4" placeholder="Acceso de por vida&#10;Planos en PDF"></textarea>
+            </div>
+            <div class="adm-field adm-field--wide">
+              <span class="adm-label">Foto del curso</span>
+              <div class="adm-cover" id="cu-cover"></div>
+              <input type="file" id="cu-foto" accept="image/*" hidden>
+            </div>
+            <fieldset class="adm-field adm-field--wide adm-specs cu-videos">
+              <legend>Lecciones en vídeo <small>Privadas: solo las ven los alumnos con acceso</small></legend>
+              <p class="adm-muted cu-help">Pega el enlace de cada vídeo: YouTube «no listado», Vimeo, Google Drive («cualquiera con el enlace») o un archivo .mp4. Los enlaces se guardan en Firestore, nunca en la web pública.</p>
+              <ol class="cu-video-list" id="cu-videos"></ol>
+              <button type="button" class="adm-btn adm-btn--ghost" id="cu-video-add">+ Añadir lección</button>
+            </fieldset>
+          </div>
+        </section>
+      </div>
+      <p class="adm-error" id="cursoError" role="alert"></p>
+      <footer class="adm-dialog__foot">
+        <button type="button" class="adm-btn adm-btn--danger-ghost" id="cu-delete" hidden>Borrar curso</button>
+        <span class="adm-spacer"></span>
+        <label class="adm-switch">
+          <input type="checkbox" id="cu-publicado" checked>
+          <span class="adm-switch__track" aria-hidden="true"></span>
+          Visible en la web
+        </label>
+        <button type="button" class="adm-btn adm-btn--ghost" data-close>Cancelar</button>
+        <button type="submit" class="adm-btn" id="cu-save">Guardar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Editor de alumnos -->
+  <dialog class="adm-dialog" id="alumnoEditor" aria-labelledby="alumnoEditorTitle">
+    <form id="alumnoForm" novalidate>
+      <header class="adm-dialog__head">
+        <div>
+          <p class="adm-eyebrow" id="alumnoEditorEyebrow">Nuevo alumno</p>
+          <h2 id="alumnoEditorTitle">Alumno</h2>
+        </div>
+        <button type="button" class="adm-icon" data-close aria-label="Cerrar">×</button>
+      </header>
+      <div class="adm-editor">
+        <section class="adm-fields">
+          <div class="adm-grid">
+            <div class="adm-field">
+              <label for="al-nombre">Nombre *</label>
+              <input id="al-nombre" maxlength="80" required autocomplete="off">
+            </div>
+            <div class="adm-field">
+              <label for="al-email">Correo (usuario) *</label>
+              <input id="al-email" type="email" maxlength="120" required autocomplete="off" spellcheck="false">
+            </div>
+            <div class="adm-field">
+              <label for="al-telefono">Teléfono</label>
+              <input id="al-telefono" type="tel" maxlength="30" autocomplete="off">
+            </div>
+            <div class="adm-field" id="al-password-field">
+              <label for="al-password">Contraseña inicial * <small>Mínimo 8 caracteres</small></label>
+              <div class="cu-inline">
+                <input id="al-password" type="text" minlength="8" maxlength="64" autocomplete="new-password" spellcheck="false">
+                <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="al-generar">Generar</button>
+              </div>
+            </div>
+            <div class="adm-field adm-field--wide">
+              <label for="al-notas">Notas internas <small>Pago, factura… (el alumno no las ve)</small></label>
+              <textarea id="al-notas" maxlength="1000" rows="2"></textarea>
+            </div>
+            <fieldset class="adm-field adm-field--wide adm-specs">
+              <legend>Acceso a los cursos <small>Fecha de fin opcional: vacía = sin caducidad</small></legend>
+              <div class="al-accesos" id="al-accesos"></div>
+            </fieldset>
+            <label class="al-check adm-field--wide" id="al-reset-wrap">
+              <input type="checkbox" id="al-reset">
+              Enviarle también un correo para que elija su propia contraseña
+            </label>
+            <div class="adm-field adm-field--wide al-tools" id="al-tools" hidden>
+              <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="al-send-reset">Enviar correo para cambiar la contraseña</button>
+              <button type="button" class="adm-btn adm-btn--ghost adm-btn--sm" id="al-copy-link">Copiar enlace del aula</button>
+            </div>
+          </div>
+        </section>
+      </div>
+      <p class="adm-error" id="alumnoError" role="alert"></p>
+      <footer class="adm-dialog__foot">
+        <button type="button" class="adm-btn adm-btn--danger-ghost" id="al-delete" hidden>Borrar ficha</button>
+        <span class="adm-spacer"></span>
+        <label class="adm-switch">
+          <input type="checkbox" id="al-activo" checked>
+          <span class="adm-switch__track" aria-hidden="true"></span>
+          Cuenta activa
+        </label>
+        <button type="button" class="adm-btn adm-btn--ghost" data-close>Cancelar</button>
+        <button type="submit" class="adm-btn" id="al-save">Guardar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Alumno creado: datos de acceso para enviarle -->
+  <dialog class="adm-dialog adm-dialog--small" id="alumnoCreado" aria-labelledby="alumnoCreadoTitle">
+    <form method="dialog">
+      <header class="adm-dialog__head">
+        <div>
+          <p class="adm-eyebrow">Cuenta creada</p>
+          <h2 id="alumnoCreadoTitle">Datos de acceso</h2>
+        </div>
+      </header>
+      <p class="adm-muted">Envíale estos datos al alumno (por correo o WhatsApp). La contraseña no se vuelve a mostrar.</p>
+      <textarea id="alumnoCreadoTexto" class="cu-credenciales" rows="10" readonly></textarea>
+      <footer class="adm-dialog__foot">
+        <span class="adm-spacer"></span>
+        <button type="button" class="adm-btn adm-btn--ghost" id="alumnoCreadoCopiar">Copiar</button>
+        <button type="submit" class="adm-btn" value="ok">Hecho</button>
+      </footer>
+    </form>
   </dialog>
 
   <!-- Confirmación de borrado -->

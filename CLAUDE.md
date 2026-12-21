@@ -30,6 +30,14 @@ Este documento describe **cómo está construida la web ahora**. Cualquier cambi
 - Los datos del bosque de Tree Nation de la sección «Compromiso» viven en `_tools/data/impacto.json` (`arboles`, `co2`, `actualizado`). `.github/workflows/impacto.yml` consulta cada 10 minutos la API pública `https://api.tree-nation.com/profiles/vael-de-gines` (cabecera `X-API-VERSION: 1`) mediante `_tools/update-impact.js` y hace commit solo si los valores cambian; ese push dispara `publicar.yml`. La API no envía cabeceras CORS, por eso no se llama desde el navegador.
 - Las **fichas de instrumentos de folclore** viven en `_tools/data/instrumentos.json` (sección «Instrumentos» del panel): `slug`, `name`, `subtitle`, `intro`, `body`, `features`, `specs`, `image`, `gallery`, `video` (YouTube), `order` y `published`. Cada ficha publicada genera `instrumento-<slug>.html` desde `_tools/pages/instrumento.js`; las fotos subidas desde el panel van a `assets/img/instrumentos/`. `instrumentos.html` lista las fichas publicadas y enlaza a cada una.
 
+- **Cursos en vídeo** (21/12/2026): menú «Cursos» (`cursos.html`) y aula privada `aula.html` (fuera del menú y del sitemap, `noindex`, `Disallow` en robots; solo se llega por enlace).
+  - Ficha pública de cada curso en `_tools/data/cursos.json` (sección «Cursos» del panel, `admin/cursos.js`): `{id, titulo, subtitulo, descripcion, nivel, duracion, lecciones, precio, precioTexto, enlacePago, incluye[], imagen, orden, publicado, actualizado}`. `_tools/data/cursos.js` la normaliza y escapa (`enlacePago` solo https; `module.exports` = publicados, `.all` = todos). Fotos en `assets/img/cursos/`. El `id` no cambia nunca (es la clave de los accesos).
+  - Compra: botón «Comprar el curso» con el `enlacePago` (Stripe/PayPal…); sin enlace, «Solicitar el curso» va a `contacto.html?interes=Cursos`. El acceso lo activa el taller a mano en el panel (no hay webhooks: el plan es gratuito).
+  - Vídeos **solo en Firestore** `cursosContenido/{id}` → `{videos:[{titulo, url, descripcion}], actualizado}`; nunca en el repositorio (es público). `assets/js/video-embed.js` (compartido por aula y panel) admite YouTube no listado, Vimeo, Google Drive y archivos .mp4/.webm por https.
+  - Alumnos en Firestore `alumnos/{uid}` → `{nombre, email, telefono, notas, activo, accesos:{cursoId:{desde, hasta|null}}, creado, actualizado}` (pestaña «Alumnos y accesos», `admin/alumnos.js`). La cuenta de Auth se crea desde el panel con una segunda instancia de Firebase en memoria (no cierra la sesión del admin); **requiere «Enable create (sign-up)» activado** en Firebase → Authentication → Settings. Borrar la ficha no borra la cuenta de Auth (se hace en la consola).
+  - Reglas: cada alumno solo lee su ficha; `cursosContenido` solo lo leen admins o alumnos con `activo == true` y acceso sin `hasta` o con `hasta` futuro (`tieneAcceso`). Escribir, solo el panel.
+  - `aula.html` (`_tools/pages/aula.js` + `assets/js/aula.js`, módulo ES): login, perfil con cursos activos/caducados, reproductor con lista de lecciones; progreso «visto» solo en `localStorage` (`vdg-aula-visto`). La configuración pública de Firebase la genera el build en `assets/js/firebase-config.js`.
+
 ## 3. Panel de administración y publicación
 
 - `/admin` son módulos ES: `admin.js`, `editor.js`, `github.js`, `fotos.js`, `publicar.js`, `admin.css`, `firebase-config.js` (generado).
@@ -77,6 +85,7 @@ Este documento describe **cómo está construida la web ahora**. Cualquier cambi
 - **Una sola web responsive**: NO existe carpeta `m/`, NO hay redirect por dispositivo ni botones de «versión móvil/escritorio». Las URL `m/*` redirigen 301 al mismo HTML.
 - Media queries existentes: `1180`, `1024`, `780`, `520`. En móvil (≤780): una columna, botones full-width, fichas de catálogo horizontales compactas.
 - Barra inferior móvil (`.mobile-tabbar`) con 5 items: **Inicio, Guitarras, Tienda, Folclore, Contacto**. «Blog» NO está en la barra (sustituido por Folclore). Si cambia la navegación, actualizar `navItems`, `tabItems` en `layout.js` y el `active` en `build.js`.
+- El menú principal (`navItems`) incluye «Cursos» tras «Mentoría» (21/12/2026); la barra inferior móvil no cambia. `aula.html` usa `active: 'cursos'`.
 - Cabecera fija oscura con menú plano, underline dorado en el activo, botón «Encargos», hamburguesa de 2 líneas y barra de progreso de lectura.
 
 ## 6. Imágenes

@@ -31,6 +31,11 @@
  },
  {
   "grupo": "Páginas de la web",
+  "titulo": "Cursos de luthería en vídeo",
+  "url": "cursos.html"
+ },
+ {
+  "grupo": "Páginas de la web",
   "titulo": "Mentoría y consultoría",
   "url": "mentoria.html"
  },
@@ -51,17 +56,17 @@
  },
  {
   "grupo": "Guitarras y productos",
-  "titulo": "Paloma · Guitarras de autor",
-  "url": "producto-paloma.html"
- },
- {
-  "grupo": "Guitarras y productos",
   "titulo": "Golden Whale · Guitarras de autor",
   "url": "producto-golden-whale.html"
  },
  {
   "grupo": "Guitarras y productos",
-  "titulo": "Freya · Guitarras de autor",
+  "titulo": "Paloma · Guitarras de autor",
+  "url": "producto-paloma.html"
+ },
+ {
+  "grupo": "Guitarras y productos",
+  "titulo": "Freyja · Guitarras de autor",
   "url": "producto-freya.html"
  },
  {
@@ -71,13 +76,28 @@
  },
  {
   "grupo": "Guitarras y productos",
-  "titulo": "Guitarro murciano · Instrumentos de folclore",
-  "url": "producto-guitarro-murciano.html"
+  "titulo": "Artemisa · Guitarras de autor",
+  "url": "producto-artemisa.html"
  },
  {
   "grupo": "Guitarras y productos",
-  "titulo": "Guitarro tenor · Instrumentos de folclore",
-  "url": "producto-guitarro-tenor.html"
+  "titulo": "Green skate · Guitarras de autor",
+  "url": "producto-green-skate.html"
+ },
+ {
+  "grupo": "Guitarras y productos",
+  "titulo": "Laúd de picos · Instrumentos de folclore",
+  "url": "producto-laud-de-picos.html"
+ },
+ {
+  "grupo": "Guitarras y productos",
+  "titulo": "Raíz de memoria · Arte",
+  "url": "producto-raiz-de-memoria.html"
+ },
+ {
+  "grupo": "Guitarras y productos",
+  "titulo": "Lo que permanece · Arte",
+  "url": "producto-lo-que-permanece.html"
  },
  {
   "grupo": "Guitarras y productos",
@@ -85,14 +105,19 @@
   "url": "producto-mentoria.html"
  },
  {
-  "grupo": "Instrumentos de folclore",
-  "titulo": "Guitarro murciano",
-  "url": "instrumento-guitarro-murciano.html"
+  "grupo": "Guitarras y productos",
+  "titulo": "Ukelele Tenor · Instrumentos de folclore",
+  "url": "producto-ukelele-tenor.html"
+ },
+ {
+  "grupo": "Guitarras y productos",
+  "titulo": "Guitarro Manchego · Instrumentos de folclore",
+  "url": "producto-guitarro-manchego.html"
  },
  {
   "grupo": "Instrumentos de folclore",
-  "titulo": "Guitarro de ocho cuerdas",
-  "url": "instrumento-guitarro-de-ocho-cuerdas.html"
+  "titulo": "Guitarro murciano",
+  "url": "instrumento-guitarro-murciano.html"
  },
  {
   "grupo": "Instrumentos de folclore",

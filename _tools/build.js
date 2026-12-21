@@ -177,6 +177,8 @@ const pages = [
   { file: 'luthier.html', active: 'taller', title: 'El taller y el luthier · Vael de Ginés', description: 'Conoce a Ginés Martínez, luthier artesanal en Los Alcázares (Murcia), su proceso de trabajo y sus reconocimientos.', body: require('./pages/luthier'), jsonLd: [business], priority: '0.8' },
   { file: 'tienda.html', active: 'tienda', title: 'Catálogo de instrumentos y maderas · Vael de Ginés', description: 'Catálogo del taller: guitarras de autor, instrumentos de folclore, maderas seleccionadas, libros y mentoría.', body: require('./pages/tienda'), priority: '0.8' },
   { file: 'blog.html', active: 'blog', title: 'Blog · Cuaderno del taller · Vael de Ginés', description: 'Artículos sobre maderas, luthería, guitarras artesanales y cuidados del instrumento, escritos desde el taller de Vael de Ginés.', body: require('./pages/blog'), priority: '0.7' },
+  { file: 'cursos.html', active: 'cursos', title: 'Cursos de luthería en vídeo · Vael de Ginés', description: 'Cursos en vídeo grabados en el taller: técnicas de construcción, maderas y acabados con Ginés Martínez. Míralos a tu ritmo desde tu aula.', body: require('./pages/cursos'), priority: '0.7' },
+  { file: 'aula.html', active: 'cursos', title: 'Aula de alumnos · Vael de Ginés', description: 'Acceso privado de los alumnos a los cursos en vídeo de Vael de Ginés.', body: require('./pages/aula'), noindex: true, sitemap: false },
   { file: 'mentoria.html', active: 'mentoria', title: 'Mentoría y consultoría · Vael de Ginés', description: 'Sesiones de mentoría 1:1 sobre luthería, artesanía y negocio. 45 € por sesión o 400 € el pack de diez.', body: require('./pages/mentoria'), priority: '0.7' },
   { file: 'podcast.html', active: 'podcast', title: 'La cabaña del luthier · Podcast · Vael de Ginés', description: 'Podcast de Vael de Ginés: conversaciones sobre luthería, artesanía y música con luthiers, músicos y artesanos.', body: require('./pages/podcast'), priority: '0.6' },
   { file: 'contacto.html', active: 'contacto', title: 'Contacto · Vael de Ginés', description: 'Escríbeme para hablar de tu guitarra personalizada, un instrumento de folclore o una visita al taller en Los Alcázares.', body: require('./pages/contacto'), jsonLd: [business], priority: '0.8' },
@@ -208,6 +210,8 @@ const write = (file, content) => fs.writeFileSync(path.join(root, file), content
 function writeAdminFiles() {
   const config = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'firebase-config.json'), 'utf8'));
   write('admin/firebase-config.js', `// Generado por _tools/build.js. Configuración pública (no es secreta).\nexport const firebaseConfig = ${JSON.stringify(config, null, 2)};\n`);
+  // Aula de alumnos: el módulo assets/js/aula.js importa la misma configuración pública.
+  write('assets/js/firebase-config.js', `// Generado por _tools/build.js. Configuración pública (no es secreta).\nexport const firebaseConfig = ${JSON.stringify(config, null, 2)};\n`);
   write('assets/js/analytics-config.js', `// Generado por _tools/build.js. Configuración pública para medir las visitas (no es secreta).\nwindow.VAEL_ANALYTICS = ${JSON.stringify({ projectId: config.projectId, apiKey: config.apiKey }, null, 2)};\n`);
   fs.rmSync(path.join(root, 'admin', 'catalogo-inicial.json'), { force: true });
   write('admin/paginas.json', `${JSON.stringify(linkTargets(), null, 1)}
@@ -277,7 +281,7 @@ ${pages.filter((p) => p.sitemap !== false).map((p) => `  <url><loc>${absUrl(p.fi
 </urlset>
 `;
 write('sitemap.xml', sitemap);
-write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /_tools/\nDisallow: /admin/\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /_tools/\nDisallow: /admin/\nDisallow: /aula.html\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 write('.htaccess', buildHtaccess(articles));
 write('firebase.json', `${JSON.stringify({ firestore: { rules: 'firestore.rules' } }, null, 2)}\n`);
 writeAdminFiles();

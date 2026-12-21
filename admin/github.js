@@ -9,10 +9,12 @@ export const TESTIMONIOS_PATH = '_tools/data/testimonios.json';
 export const BLOG_PATH = '_tools/data/blog-posts.json';
 export const INSTRUMENTOS_PATH = '_tools/data/instrumentos.json';
 export const PATROCINADORES_PATH = '_tools/data/patrocinadores.json';
+export const CURSOS_PATH = '_tools/data/cursos.json';
 export const PHOTO_DIR = 'assets/img/catalogo';
 export const BLOG_PHOTO_DIR = 'assets/img/blog';
 export const INSTRUMENT_PHOTO_DIR = 'assets/img/instrumentos';
 export const SPONSOR_PHOTO_DIR = 'assets/img/patrocinadores';
+export const CURSO_PHOTO_DIR = 'assets/img/cursos';
 const API = `https://api.github.com/repos/${REPO.owner}/${REPO.repo}`;
 const RAW = `https://raw.githubusercontent.com/${REPO.owner}/${REPO.repo}/${REPO.branch}`;
 

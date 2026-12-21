@@ -16,14 +16,17 @@
   <meta property="og:image" content="https://vaeldegines.com/assets/img/hero-guitar.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#241a13">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/img/logo.png">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=fcb78615">
+  <!-- Fuentes sin bloquear el pintado: se aplican al llegar (display=swap) -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap"></noscript>
+  <link rel="stylesheet" href="assets/css/styles.css?v=78ab228a">
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://vaeldegines.com/#taller","name":"Vael de Ginés","description":"Luthería artesanal: guitarras personalizadas e instrumentos de folclore construidos a mano.","url":"https://vaeldegines.com/","logo":"https://vaeldegines.com/assets/img/logo.png","image":"https://vaeldegines.com/assets/img/hero-guitar.jpg","telephone":"+34609302713","email":"luthier@vaeldegines.com","priceRange":"€€€","address":{"@type":"PostalAddress","addressLocality":"Los Alcázares","addressRegion":"Murcia","addressCountry":"ES"},"areaServed":"ES","founder":{"@type":"Person","name":"Ginés Martínez","jobTitle":"Luthier"},"sameAs":["https://www.instagram.com/vaeldegines/","https://www.facebook.com/Vaelluthier"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://vaeldegines.com/#taller","name":"Vael de Ginés","description":"Luthería artesanal: guitarras personalizadas e instrumentos de folclore construidos a mano.","url":"https://vaeldegines.com/","logo":"https://vaeldegines.com/assets/img/logo.png","image":"https://vaeldegines.com/assets/img/hero-guitar.jpg","telephone":"+34609302713","email":"luthier@vaeldegines.com","priceRange":"€€€","address":{"@type":"PostalAddress","streetAddress":"Calle Federico García Lorca, s/n","postalCode":"30710","addressLocality":"Los Alcázares","addressRegion":"Murcia","addressCountry":"ES"},"hasMap":"https://maps.google.com/?cid=5029485785094783545","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"13:30"}],"areaServed":"ES","founder":{"@type":"Person","name":"Ginés Martínez","jobTitle":"Luthier"},"sameAs":["https://www.instagram.com/vaeldegines/","https://www.facebook.com/Vaelluthier","https://www.instagram.com/vael_de_gines_luthier/","https://www.facebook.com/Vaeldegines","https://www.youtube.com/@vaeldegines","https://maps.google.com/?cid=5029485785094783545"]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://vaeldegines.com/#web","name":"Vael de Ginés","url":"https://vaeldegines.com/","inLanguage":"es-ES","publisher":{"@id":"https://vaeldegines.com/#taller"}}</script>
 </head>
 <body>
@@ -35,11 +38,11 @@
   <header class="site-header">
     <div class="container header__inner">
       <a class="brand" href="index.html" aria-label="Vael de Ginés, inicio">
-        <img decoding="async" loading="lazy" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/logo-sm.webp 800w, assets/img/logo-lg.webp 1600w" class="brand__logo" src="assets/img/logo-lg.webp" alt="Vael de Ginés" width="1600" height="1141">
+        <img class="brand__logo" src="assets/img/logo-emblema.png" alt="Vael de Ginés" width="54" height="54" sizes="108px" loading="eager">
         <span class="brand__meta">Los Alcázares · Murcia</span>
       </a>
 
-      <nav class="nav-desktop" aria-label="Navegación principal"><a href="index.html" class="is-current" aria-current="page">Inicio</a><a href="guitarras.html">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="podcast.html">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html">Tienda</a><a href="contacto.html">Contacto</a></nav>
+      <nav class="nav-desktop" aria-label="Navegación principal"><a href="index.html" class="is-current" aria-current="page">Inicio</a><a href="guitarras.html">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="cursos.html">Cursos</a><a href="podcast.html">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html">Tienda</a><a href="contacto.html">Contacto</a></nav>
 
       <div class="header__actions">
         <a class="icon-btn" href="tienda.html" aria-label="Ver el catálogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.2-4.2"/></svg></a>
@@ -50,7 +53,7 @@
       </div>
     </div>
 
-    <nav class="nav" id="menu-principal" aria-label="Navegación móvil"><a href="index.html" class="is-current" aria-current="page">Inicio</a><a href="guitarras.html">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="podcast.html">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html">Tienda</a><a href="contacto.html">Contacto</a></nav>
+    <nav class="nav" id="menu-principal" aria-label="Navegación móvil"><a href="index.html" class="is-current" aria-current="page">Inicio</a><a href="guitarras.html">Guitarras</a><a href="instrumentos.html">Instrumentos</a><a href="luthier.html">El taller</a><a href="mentoria.html">Mentoría</a><a href="cursos.html">Cursos</a><a href="podcast.html">Podcast</a><a href="blog.html">Blog</a><a href="tienda.html">Tienda</a><a href="contacto.html">Contacto</a></nav>
   </header>
 <main id="contenido">
 
@@ -119,14 +122,14 @@
     <div class="paths">
       <a class="path-card reveal" href="guitarras.html">
         <span class="path-card__index">01 — Guitarras</span>
-        <img decoding="async" height="1030" width="687" src="assets/img/guitar-paloma-lg.webp" alt="Guitarra Paloma de Vael de Ginés" loading="lazy">
+        <img src="assets/img/guitarra-roseta-mariposas.jpg" alt="Detalle de guitarra de Vael de Ginés con incrustaciones de mariposas y flores" loading="lazy">
         <h3>Guitarras personalizadas</h3>
         <p>Diseñadas junto a cada músico: maderas, proporciones, ergonomía y ornamentación pensadas para tu forma de tocar.</p>
         <span class="link-arrow">Descubre las guitarras <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
       </a>
       <a class="path-card reveal" data-delay="1" href="instrumentos.html">
         <span class="path-card__index">02 — Folclore</span>
-        <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/instrumentos-hero-sm.webp 800w, assets/img/instrumentos-hero-lg.webp 976w" height="1075" width="976" src="assets/img/instrumentos-hero-lg.webp" alt="Instrumento de folclore artesanal construido por Vael de Ginés" loading="lazy">
+        <img src="assets/img/instrumentos-bandurria.jpg" alt="Bandurria artesanal de Vael de Ginés en manos de una intérprete" loading="lazy">
         <h3>Instrumentos de folclore</h3>
         <p>Guitarros, laúdes y bandurrias construidos con respeto por la tradición y por la música para la que fueron concebidos.</p>
         <span class="link-arrow">Descubre los instrumentos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
@@ -141,33 +144,65 @@
       <p class="eyebrow">Compromiso con el medio ambiente</p>
       <h2 class="h2">Cada guitarra deja<br><em>una huella positiva.</em></h2>
       <p class="lead">La madera que uso tiene una segunda vida. Colaboro con Tree Nation para compensar la huella de carbono del taller y devolver al planeta parte de lo que recibe de él.</p>
-      <p class="text-muted measure">En el bosque de Vael de Ginés ya se han plantado <strong>130 árboles</strong> y se han capturado <strong>14,94 toneladas de CO₂</strong> en proyectos de reforestación en Tanzania, Madagascar y Senegal.</p>
+      <p class="text-muted measure">En el bosque de Vael de Ginés ya se han plantado <strong>132 árboles</strong> y se han capturado <strong>15,05 toneladas de CO₂</strong> en proyectos de reforestación en Tanzania, Madagascar y Senegal.</p>
       <a class="btn" href="https://tree-nation.com/es/perfil/impacto/vael-de-gines?code=64f099c2343b7&amp;version=v1&amp;utm_source=widget&amp;utm_medium=referral&amp;utm_campaign=net-zero-website&amp;utm_term=660287" target="_blank" rel="noopener"><img decoding="async" loading="lazy" src="assets/img/tree-nation-logo-lg.webp" alt="Tree Nation" width="640" height="147">Ver el bosque en Tree Nation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
     </div>
 
-    <div class="compromiso__visual reveal" data-delay="1">
-      <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/compromiso-sm.webp 800w, assets/img/compromiso-lg.webp 1264w" height="842" width="1264" src="assets/img/compromiso-lg.webp" alt="Manos sosteniendo tierra con una planta joven" loading="lazy">
-      <div class="compromiso__rings">
-        <div class="impact-ring impact-ring--green" data-value="14.94" data-decimals="2" data-percent="75">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <circle class="impact-ring__track" cx="60" cy="60" r="52"></circle>
-            <circle class="impact-ring__bar" cx="60" cy="60" r="52"></circle>
-          </svg>
-          <div class="impact-ring__label">
-            <strong data-count>14,94</strong>
-            <span>t CO₂ capturado</span>
-          </div>
+
+    <div class="compromiso__visual eco reveal" data-delay="1" data-eco>
+  <svg class="eco-symbols" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="eco-tree" viewBox="0 0 24 24"><path d="M12 2c3.6 0 6.4 2.9 6.4 6.3 0 1-.2 1.9-.6 2.7 1.3.9 2.2 2.4 2.2 4.1 0 2.8-2.3 5-5.1 5H13v2.4h-2V20H9.1C6.3 20 4 17.8 4 15c0-1.7.9-3.2 2.2-4.1-.4-.8-.6-1.7-.6-2.7C5.6 4.9 8.4 2 12 2z"/></symbol>
+    <symbol id="eco-cloud" viewBox="0 0 24 24"><path d="M7.4 19.5C4.4 19.5 2 17.2 2 14.3c0-2.6 1.9-4.7 4.4-5.1C7.3 6.2 9.9 4 13 4c3.6 0 6.5 2.8 6.7 6.3 1.4.7 2.3 2.2 2.3 3.8 0 2.9-2.4 5.4-5.3 5.4z"/></symbol>
+  </svg>
+      <figure class="eco-photo">
+        <div class="eco-photo__frame">
+          <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/compromiso-sm.webp 800w, assets/img/compromiso-lg.webp 1264w" height="842" width="1264" src="assets/img/compromiso-lg.webp" alt="Manos sosteniendo tierra con una planta joven" loading="lazy">
         </div>
-        <div class="impact-ring" data-value="130" data-decimals="0" data-percent="65">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <circle class="impact-ring__track" cx="60" cy="60" r="52"></circle>
-            <circle class="impact-ring__bar" cx="60" cy="60" r="52"></circle>
-          </svg>
-          <div class="impact-ring__label">
-            <strong data-count>130</strong>
-            <span>árboles plantados</span>
-          </div>
-        </div>
+        <figcaption class="eco-photo__tag">Bosque Vael de Ginés</figcaption>
+      </figure>
+
+      <div class="eco-stats">
+        <article class="eco-stat eco-stat--trees">
+          
+      <svg class="eco-branch" viewBox="0 0 120 150" aria-hidden="true">
+        <path class="eco-branch__stem" pathLength="1" data-from="0" data-to=".55" d="M62 148 C60 120 57 96 61 70 C64 48 59 30 61 8"/>
+        <path class="eco-branch__twig" pathLength="1" data-from=".22" data-to=".55" d="M60 104 C48 96 37 93 22 92"/>
+        <path class="eco-branch__twig" pathLength="1" data-from=".36" data-to=".7" d="M61 76 C73 66 86 62 101 61"/>
+        <path class="eco-branch__twig" pathLength="1" data-from=".5" data-to=".8" d="M61 44 C52 37 44 33 33 31"/>
+        <g transform="translate(22 92) rotate(196)"><g class="eco-sway"><path class="eco-leaf" data-at="0.5" d="M0 0 C5 -6 13 -7 19 0 C13 7 5 6 0 0Z"/></g></g>
+        <g transform="translate(34 94) rotate(160)"><g class="eco-sway"><path class="eco-leaf" data-at="0.44" d="M0 0 C5 -6 13 -7 19 0 C13 7 5 6 0 0Z"/></g></g>
+        <g transform="translate(46 97) rotate(215)"><g class="eco-sway"><path class="eco-leaf" data-at="0.4" d="M0 0 C5 -6 13 -7 19 0 C13 7 5 6 0 0Z"/></g></g>
+        <g transform="translate(101 61) rotate(-16)"><g class="eco-sway"><path class="eco-leaf" data-at="0.66" d="M0 0 C5 -6 13 -7 19 0 C13 7 5 6 0 0Z"/></g></g>
+        <g transform="translate(88 63) rotate(24)"><g class="eco-sway"><path class="eco-leaf" data-at="0.6" d="M0 0 C5 -6 13 -7 19 0 C13 7 5 6 0 0Z"/></g></g>
+        <g transform="translate(76 68) rotate(-40)"><g class="eco-sway"><path class="eco-leaf" data-at="0.55" d="M0 0 C5 -6 13 -7 19 0 C13 7 5 6 0 0Z"/></g></g>
+        <g transform="translate(33 31) rotate(200)"><g class="eco-sway"><path class="eco-leaf" data-at="0.78" d="M0 0 C5 -6 13 -7 19 0 C13 7 5 6 0 0Z"/></g></g>
+        <g transform="translate(45 35) rotate(230)"><g class="eco-sway"><path class="eco-leaf" data-at="0.72" d="M0 0 C5 -6 13 -7 19 0 C13 7 5 6 0 0Z"/></g></g>
+        <g transform="translate(61 8) rotate(-90)"><g class="eco-sway"><path class="eco-leaf" data-at="0.84" d="M0 0 C5 -6 13 -7 19 0 C13 7 5 6 0 0Z"/></g></g>
+        <g transform="translate(62 22) rotate(-30)"><g class="eco-sway"><path class="eco-leaf" data-at="0.76" d="M0 0 C5 -6 13 -7 19 0 C13 7 5 6 0 0Z"/></g></g>
+        <g transform="translate(60 22) rotate(210)"><g class="eco-sway"><path class="eco-leaf" data-at="0.8" d="M0 0 C5 -6 13 -7 19 0 C13 7 5 6 0 0Z"/></g></g>
+      </svg>
+          <p class="eco-stat__value"><strong data-eco-count data-value="132" data-decimals="0">132</strong><span>árboles plantados</span></p>
+          <div class="eco-chart" role="img" aria-label="132 árboles plantados; cada icono equivale a 5 árboles"><span class="eco-icon" style="--i:0;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:1;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:2;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:3;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:4;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:5;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:6;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:7;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:8;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:9;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:10;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:11;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:12;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:13;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:14;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:15;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:16;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:17;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:18;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:19;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:20;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:21;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:22;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:23;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:24;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:25;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span><span class="eco-icon" style="--i:26;--fill:0.4"><svg viewBox="0 0 24 24"><use href="#eco-tree"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-tree"></use></svg></span></div>
+          <p class="eco-chart__legend">Cada <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#eco-tree"></use></svg> = 5 árboles</p>
+        </article>
+
+        <article class="eco-stat eco-stat--co2">
+          
+      <svg class="eco-wind" viewBox="0 0 260 110" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" style="--d:0" d="M-10 34 C40 24 78 44 128 32 S196 16 226 28 c10 4 12 16 2 18 s-12 -8 -4 -12"/>
+        <path pathLength="1" style="--d:.12" d="M-10 58 C52 50 96 66 150 56 S220 44 270 54"/>
+        <path pathLength="1" style="--d:.24" d="M-10 80 C44 74 88 90 138 80 S192 66 212 76 c8 4 8 14 0 15 s-10 -6 -3 -10"/>
+        <path pathLength="1" style="--d:.34" d="M20 98 C70 92 120 104 180 96 S240 88 270 94"/>
+        <g class="eco-wind__leaves">
+          <path style="--d:.1;--y:30px" d="M0 0 C3 -4 8 -4 11 0 C8 4 3 4 0 0Z"/>
+          <path style="--d:.3;--y:62px" d="M0 0 C3 -4 8 -4 11 0 C8 4 3 4 0 0Z"/>
+          <path style="--d:.45;--y:84px" d="M0 0 C3 -4 8 -4 11 0 C8 4 3 4 0 0Z"/>
+        </g>
+      </svg>
+          <p class="eco-stat__value"><strong data-eco-count data-value="15.05" data-decimals="2">15,05</strong><span>t de CO₂ capturadas</span></p>
+          <div class="eco-chart" role="img" aria-label="15,05 toneladas de CO₂ capturadas; cada icono equivale a 1 tonelada"><span class="eco-icon" style="--i:0;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span><span class="eco-icon" style="--i:1;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span><span class="eco-icon" style="--i:2;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span><span class="eco-icon" style="--i:3;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span><span class="eco-icon" style="--i:4;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span><span class="eco-icon" style="--i:5;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span><span class="eco-icon" style="--i:6;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span><span class="eco-icon" style="--i:7;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span><span class="eco-icon" style="--i:8;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span><span class="eco-icon" style="--i:9;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span><span class="eco-icon" style="--i:10;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span><span class="eco-icon" style="--i:11;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span><span class="eco-icon" style="--i:12;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span><span class="eco-icon" style="--i:13;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span><span class="eco-icon" style="--i:14;--fill:1"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span><span class="eco-icon" style="--i:15;--fill:0.05"><svg viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg><svg class="eco-icon__on" viewBox="0 0 24 24"><use href="#eco-cloud"></use></svg></span></div>
+          <p class="eco-chart__legend">Cada <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#eco-cloud"></use></svg> = 1 tonelada</p>
+        </article>
       </div>
     </div>
   </div>
@@ -178,7 +213,7 @@
     <div class="section-head">
       <div class="section-head__body">
         <p class="eyebrow">Colección de autor</p>
-        <h2 class="h2">Cuatro instrumentos,<br><em>cuatro historias.</em></h2>
+        <h2 class="h2">Seis instrumentos,<br><em>seis historias.</em></h2>
         <p class="text-muted measure">Cada guitarra parte de una idea diferente. La combinación de materiales, el diseño ornamental y las decisiones de construcción dan lugar a instrumentos irrepetibles.</p>
       </div>
       <a class="link-arrow" href="guitarras.html#coleccion">Ver la colección completa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
@@ -186,11 +221,25 @@
     <div class="collection-grid">
       
   <article class="guitar-card reveal">
-    <a class="guitar-card__media" href="producto-paloma.html" aria-label="Ver Paloma">
+    <a class="guitar-card__media" href="producto-golden-whale.html" aria-label="Ver Golden Whale">
       
       <span class="guitar-card__num">Nº 01</span>
+      <span class="guitar-card__tag">Maestría orgánica</span>
+      <img src="assets/img/catalogo/golden-whale-mxtabggn-1.webp" alt="Guitarra Golden Whale de Vael de Ginés" loading="lazy">
+    </a>
+    <div class="guitar-card__body">
+      <div class="guitar-card__title"><h3><a href="producto-golden-whale.html">Golden Whale</a></h3><span>Guitarra de autor</span></div>
+      <p class="guitar-card__desc">Cedro canadiense · Malaysian blackwood · Ópalo y vidrio</p>
+      <a class="guitar-card__link" href="producto-golden-whale.html">Descubrir la pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>
+
+  <article class="guitar-card reveal">
+    <a class="guitar-card__media" href="producto-paloma.html" aria-label="Ver Paloma">
+      
+      <span class="guitar-card__num">Nº 02</span>
       <span class="guitar-card__tag">Pieza única</span>
-      <img decoding="async" height="1030" width="687" src="assets/img/guitar-paloma-lg.webp" alt="Guitarra Paloma de Vael de Ginés" loading="lazy">
+      <img src="assets/img/catalogo/paloma-mxta9scv-1.webp" alt="Guitarra Paloma de Vael de Ginés" loading="lazy">
     </a>
     <div class="guitar-card__body">
       <div class="guitar-card__title"><h3><a href="producto-paloma.html">Paloma</a></h3><span>Guitarra de autor</span></div>
@@ -200,29 +249,15 @@
   </article>
 
   <article class="guitar-card reveal">
-    <a class="guitar-card__media" href="producto-golden-whale.html" aria-label="Ver Golden Whale">
-      
-      <span class="guitar-card__num">Nº 02</span>
-      <span class="guitar-card__tag">Maestría orgánica</span>
-      <img decoding="async" height="1152" width="864" src="assets/img/guitar-golden-whale-lg.webp" alt="Guitarra Golden Whale de Vael de Ginés" loading="lazy">
-    </a>
-    <div class="guitar-card__body">
-      <div class="guitar-card__title"><h3><a href="producto-golden-whale.html">Golden Whale</a></h3><span>Guitarra de autor</span></div>
-      <p class="guitar-card__desc">Cedro canadiense · Koa hawaiana · pan de oro. Proyección armónica colosal.</p>
-      <a class="guitar-card__link" href="producto-golden-whale.html">Descubrir la pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-    </div>
-  </article>
-
-  <article class="guitar-card reveal">
-    <a class="guitar-card__media" href="producto-freya.html" aria-label="Ver Freya">
+    <a class="guitar-card__media" href="producto-freya.html" aria-label="Ver Freyja">
       
       <span class="guitar-card__num">Nº 03</span>
       <span class="guitar-card__tag">Templanza y tempestad</span>
-      <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/guitar-freya-sm.webp 800w, assets/img/guitar-freya-lg.webp 1030w" height="687" width="1030" src="assets/img/guitar-freya-lg.webp" alt="Guitarra Freya de Vael de Ginés" loading="lazy">
+      <img src="assets/img/catalogo/freya-mxtdi2rx-1.webp" alt="Guitarra Freyja de Vael de Ginés" loading="lazy">
     </a>
     <div class="guitar-card__body">
-      <div class="guitar-card__title"><h3><a href="producto-freya.html">Freya</a></h3><span>Guitarra de autor</span></div>
-      <p class="guitar-card__desc">Pícea de Sitka · Cocobolo. Graves majestuosos y nitidez lírica.</p>
+      <div class="guitar-card__title"><h3><a href="producto-freya.html">Freyja</a></h3><span>Guitarra de autor</span></div>
+      <p class="guitar-card__desc">Abeto Sitka ·Pao Ferro. Graves majestuosos y nitidez lírica.</p>
       <a class="guitar-card__link" href="producto-freya.html">Descubrir la pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
     </div>
   </article>
@@ -231,13 +266,41 @@
     <a class="guitar-card__media" href="producto-camino.html" aria-label="Ver Camino">
       
       <span class="guitar-card__num">Nº 04</span>
-      <span class="guitar-card__tag">Vínculo infinito</span>
-      <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/guitar-camino-sm.webp 800w, assets/img/guitar-camino-lg.webp 1030w" height="687" width="1030" src="assets/img/guitar-camino-lg.webp" alt="Guitarra Camino de Vael de Ginés" loading="lazy">
+      <span class="guitar-card__tag">El pan y el vino</span>
+      <img src="assets/img/catalogo/camino-mxtdvelc-1.webp" alt="Guitarra Camino de Vael de Ginés" loading="lazy">
     </a>
     <div class="guitar-card__body">
       <div class="guitar-card__title"><h3><a href="producto-camino.html">Camino</a></h3><span>Guitarra de autor</span></div>
-      <p class="guitar-card__desc">Abeto de los Alpes · barniz a la goma laca. Equilibrio y timbre orgánico.</p>
+      <p class="guitar-card__desc">Cedro canadiense · Macacauba y olivo .  Equilibrio y timbre.</p>
       <a class="guitar-card__link" href="producto-camino.html">Descubrir la pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>
+
+  <article class="guitar-card reveal">
+    <a class="guitar-card__media" href="producto-artemisa.html" aria-label="Ver Artemisa">
+      
+      <span class="guitar-card__num">Nº 05</span>
+      <span class="guitar-card__tag">Corona de laurel y turquesa</span>
+      <img src="assets/img/catalogo/artemisa-mxterk60-1.webp" alt="Guitarra Artemisa de Vael de Ginés" loading="lazy">
+    </a>
+    <div class="guitar-card__body">
+      <div class="guitar-card__title"><h3><a href="producto-artemisa.html">Artemisa</a></h3><span>Guitarra de autor</span></div>
+      <p class="guitar-card__desc">Su roseta, ornamentada con motivos vegetales y pequeños toques de color, aporta un carácter propio que conecta la naturaleza con el trabajo artesanal.</p>
+      <a class="guitar-card__link" href="producto-artemisa.html">Descubrir la pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+    </div>
+  </article>
+
+  <article class="guitar-card reveal">
+    <a class="guitar-card__media" href="producto-green-skate.html" aria-label="Ver Green skate">
+      
+      <span class="guitar-card__num">Nº 06</span>
+      <span class="guitar-card__tag">Green Skate</span>
+      <img src="assets/img/catalogo/green-skate-mxtbv816-1.webp" alt="Guitarra Green skate de Vael de Ginés" loading="lazy">
+    </a>
+    <div class="guitar-card__body">
+      <div class="guitar-card__title"><h3><a href="producto-green-skate.html">Green skate</a></h3><span>Guitarra de autor</span></div>
+      <p class="guitar-card__desc">Una guitarra con una personalidad muy particular. El verde de los aros, el fondo y la pala procede de las propias chapas utilizadas en la fabricación de estas tablas. En la pala se incorpora además su logotipo: la silueta de un skater realizando un salto.</p>
+      <a class="guitar-card__link" href="producto-green-skate.html">Descubrir la pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
     </div>
   </article>
     </div>
@@ -279,16 +342,20 @@
       <p class="text-muted">Combino técnicas tradicionales, trabajo manual y herramientas de precisión, incorporando la tecnología cuando permite mejorar el resultado. La madera, la acústica y el tiempo marcan el ritmo del taller.</p>
       <div class="credentials">
         <div class="credential">
-          <img decoding="async" height="248" width="248" src="assets/img/homofaber-lg.webp" alt="Sello Homo Faber" loading="lazy">
+          <img decoding="async" src="assets/img/homofaber-lg.webp" alt="" width="248" height="248" sizes="96px" loading="lazy">
           <div><strong>Homo Faber</strong><span>Member · España</span></div>
+        </div>
+        <div class="credential">
+          <img src="assets/img/sello-espana-artesana-icono.png" alt="" width="48" height="48" sizes="96px" loading="lazy">
+          <div><strong>España Artesana</strong><span>Artesanía certificada</span></div>
+        </div>
+        <div class="credential">
+          <img src="assets/img/sello-artesania-murcia-icono.png" alt="" width="48" height="48" sizes="96px" loading="lazy">
+          <div><strong>Artesanía Región de Murcia</strong><span>Sello de artesanía regional</span></div>
         </div>
         <div class="credential">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 7.5l4.5 4.5-4.5 4.5L7.5 12z" opacity=".45"/></svg>
           <div><strong>Premio Emprendimiento</strong><span>Reconocimiento local</span></div>
-        </div>
-        <div class="credential">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
-          <div><strong>España Artesana</strong><span>Artesanía certificada</span></div>
         </div>
       </div>
       <p style="margin-top:30px"><a class="link-arrow" href="luthier.html#reconocimientos">Conoce mi trabajo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></p>
@@ -440,7 +507,7 @@
       <div class="footer__top">
         <div class="footer__brand">
           <a href="index.html" aria-label="Vael de Ginés, inicio">
-            <img decoding="async" sizes="(max-width: 780px) 100vw, 50vw" srcset="assets/img/logo-sm.webp 800w, assets/img/logo-lg.webp 1600w" src="assets/img/logo-lg.webp" alt="Vael de Ginés" width="1600" height="1141" loading="lazy">
+            <img decoding="async" srcset="assets/img/logo-sm.webp 800w, assets/img/logo-lg.webp 1600w" src="assets/img/logo-lg.webp" alt="Vael de Ginés" width="1600" height="1141" loading="lazy" sizes="212px">
           </a>
           <p>Luthería artesanal en Los Alcázares (Murcia). Guitarras personalizadas e instrumentos de folclore construidos a mano, uno a uno.</p>
           <div class="footer__social">
@@ -469,6 +536,7 @@
             <a href="luthier.html#proceso">Proceso artesanal</a>
             <a href="luthier.html#reconocimientos">Reconocimientos</a>
             <a href="mentoria.html">Mentoría</a>
+            <a href="cursos.html">Cursos en vídeo</a>
             <a href="podcast.html">La cabaña del luthier</a>
             <a href="blog.html">Blog</a>
           </div>
@@ -517,6 +585,6 @@
 </a>
 <script src="assets/js/analytics-config.js" defer></script>
 <script src="assets/js/analytics.js?v=17105f53" defer></script>
-<script src="assets/js/main.js?v=8c39e988" defer></script>
+<script src="assets/js/main.js?v=f05921d2" defer></script>
 </body>
 </html>
