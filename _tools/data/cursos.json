@@ -1,1 +1,21 @@
-[]
+[
+ {
+  "id": "construye-tu-primera-guitarra",
+  "titulo": "Construye tu primera guitarra",
+  "subtitulo": "proceso completo",
+  "descripcion": "prueba",
+  "nivel": "Iniciación",
+  "duracion": "1",
+  "lecciones": 0,
+  "precio": null,
+  "precioTexto": "",
+  "enlacePago": "",
+  "incluye": [
+   "planos pfd"
+  ],
+  "orden": 0,
+  "publicado": true,
+  "actualizado": "2026-12-21T15:13:23.839Z",
+  "imagen": "assets/img/cursos/construye-tu-primera-guitarra-mxxezyww-1.webp"
+ }
+]
