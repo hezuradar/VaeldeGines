@@ -6,7 +6,7 @@
   "descripcion": "prueba",
   "nivel": "Iniciación",
   "duracion": "1",
-  "lecciones": 0,
+  "lecciones": 1,
   "precio": 120,
   "precioTexto": "",
   "enlacePago": "",
@@ -15,7 +15,7 @@
   ],
   "orden": 0,
   "publicado": true,
-  "actualizado": "2026-12-21T17:04:52.274Z",
+  "actualizado": "2026-12-21T17:09:57.094Z",
   "imagen": "assets/img/cursos/construye-tu-primera-guitarra-mxxezyww-1.webp"
  },
  {
