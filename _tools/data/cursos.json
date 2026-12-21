@@ -23,16 +23,16 @@
   "titulo": "Curso de prueba (borrar)",
   "subtitulo": "",
   "descripcion": "",
-  "nivel": "",
-  "duracion": "",
+  "nivel": "Intermedio",
+  "duracion": "1",
   "lecciones": 1,
-  "precio": null,
+  "precio": 90,
   "precioTexto": "",
   "enlacePago": "",
   "incluye": [],
   "orden": 1,
   "publicado": true,
-  "actualizado": "2026-12-21T16:42:45.373Z",
+  "actualizado": "2026-12-21T17:05:33.137Z",
   "imagen": ""
  }
 ]
