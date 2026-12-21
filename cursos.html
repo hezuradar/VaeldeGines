@@ -24,7 +24,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap"></noscript>
-  <link rel="stylesheet" href="assets/css/styles.css?v=78ab228a">
+  <link rel="stylesheet" href="assets/css/styles.css?v=cc93e25f">
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   
 </head>
@@ -82,12 +82,25 @@
         <h2 class="h2">Aprende <em>desde el banco de trabajo.</em></h2>
       </div>
     </div>
-    <div class="courses-empty reveal">
-      <p class="eyebrow eyebrow--center">Próximamente</p>
-      <h2 class="h2">Los primeros cursos <em>están en el banco de trabajo.</em></h2>
-      <p class="text-muted mx-auto measure">Suscríbete a la newsletter del taller (al pie de la página) y te aviso en cuanto estén listos.</p>
-      <a class="btn btn--outline" href="contacto.html?interes=Cursos&amp;asunto=Aviso%20de%20nuevos%20cursos">Quiero que me avises <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-    </div>
+    <div class="courses">
+    <article class="course reveal" id="curso-construye-tu-primera-guitarra">
+      <div class="course__media">
+        <img src="assets/img/cursos/construye-tu-primera-guitarra-mxxezyww-1.webp" alt="" width="720" height="540" loading="lazy">
+        <span class="course__num" aria-hidden="true">Curso 01</span>
+      </div>
+      <div class="course__body">
+        <p class="eyebrow">Iniciación</p>
+        <h2 class="course__title">Construye tu primera guitarra</h2>
+        <p class="course__subtitle">proceso completo</p>
+        <ul class="course__meta"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>1</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><path d="M12 7.5l4.5 4.5-4.5 4.5L7.5 12z" opacity=".45"/></svg><span>Iniciación</span></li></ul>
+        <p class="text-muted">prueba</p>
+        <ul class="course__includes"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>planos pfd</span></li></ul>
+        <div class="course__buy">
+          <div class="course__price"><span>Precio</span><strong>Precio a consultar</strong></div>
+          <div class="course__actions"><a class="btn" href="contacto.html?interes=Cursos&amp;asunto=Curso%20%C2%ABConstruye%20tu%20primera%20guitarra%C2%BB" data-curso-compra data-curso="construye-tu-primera-guitarra" data-titulo="Construye tu primera guitarra" data-precio="Precio a consultar">Solicitar el curso <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </div>
+    </article></div>
   </div>
 </section>
 
@@ -101,7 +114,7 @@
     </div>
     <ol class="course-steps">
       <li class="course-steps__item reveal" data-delay="0"><span class="course-steps__num" aria-hidden="true">01</span><h3>Elige tu curso</h3><p class="text-muted">Cada curso es un conjunto de lecciones en vídeo grabadas en el taller, a tu ritmo y sin horarios.</p></li>
-      <li class="course-steps__item reveal" data-delay="1"><span class="course-steps__num" aria-hidden="true">02</span><h3>Compra o solicítalo</h3><p class="text-muted">Paga con el enlace seguro del curso o escríbeme y te explico cómo hacerlo.</p></li>
+      <li class="course-steps__item reveal" data-delay="1"><span class="course-steps__num" aria-hidden="true">02</span><h3>Déjame tus datos</h3><p class="text-muted">Rellena el formulario del curso y, si tiene pago en línea, págalo con el enlace seguro. Si no, te escribo con los pasos.</p></li>
       <li class="course-steps__item reveal" data-delay="2"><span class="course-steps__num" aria-hidden="true">03</span><h3>Entra en tu aula</h3><p class="text-muted">Recibirás tu usuario y contraseña para ver los vídeos de tus cursos cuando quieras.</p></li>
     </ol>
   </div>
@@ -122,6 +135,59 @@
       </div>
     </div>
   </section>
+
+<dialog class="buy-modal" id="cursoCompra" aria-labelledby="cursoCompraTitulo">
+  <div class="buy-modal__inner">
+    <button type="button" class="buy-modal__close" data-buy-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="eyebrow"><span data-buy-accion>Solicitar</span> el curso</p>
+    <h2 class="buy-modal__title" id="cursoCompraTitulo" data-buy-curso></h2>
+    <p class="buy-modal__price">Precio: <strong data-buy-precio></strong></p>
+    <form class="form buy-modal__form" data-buy-form novalidate action="https://formsubmit.co/ajax/luthier@vaeldegines.com" method="POST">
+      <p class="buy-modal__intro field--full">Déjame tus datos para preparar tu acceso al aula. Con ellos crearé tu usuario y te enviaré la contraseña por correo.</p>
+      <input type="hidden" name="_subject" value="Solicitud de curso · Vael de Ginés">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="curso" value="">
+      <input type="hidden" name="cursoId" value="">
+      <input type="hidden" name="precio" value="">
+      <input class="form__hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field">
+        <label for="compra-nombre">Nombre *</label>
+        <input id="compra-nombre" name="nombre" type="text" autocomplete="given-name" maxlength="60" required>
+      </div>
+      <div class="field">
+        <label for="compra-apellidos">Apellidos *</label>
+        <input id="compra-apellidos" name="apellidos" type="text" autocomplete="family-name" maxlength="80" required>
+      </div>
+      <div class="field">
+        <label for="compra-email">Correo electrónico *</label>
+        <input id="compra-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="tu@correo.com" required>
+      </div>
+      <div class="field">
+        <label for="compra-telefono">Teléfono *</label>
+        <input id="compra-telefono" name="telefono" type="tel" autocomplete="tel" maxlength="20" pattern="[0-9 +().-]{6,20}" required>
+      </div>
+      <div class="field field--full">
+        <label class="checkbox" for="compra-privacidad">
+          <input id="compra-privacidad" name="privacidad" type="checkbox" required>
+          <span>He leído y acepto la <a href="legal.html#privacidad">política de privacidad</a> y el tratamiento de mis datos para gestionar el curso. *</span>
+        </label>
+      </div>
+      <div class="field--full buy-modal__actions">
+        <button class="btn" type="submit">Enviar mis datos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+        <button class="link-arrow" type="button" data-buy-close>Cancelar</button>
+      </div>
+      <div class="form__success" role="status" tabindex="-1"></div>
+    </form>
+    <div class="buy-modal__done" data-buy-done hidden>
+      <p class="buy-modal__ok" data-buy-done-text tabindex="-1"></p>
+      <div class="buy-modal__actions">
+        <a class="btn" data-buy-pay href="#" target="_blank" rel="noopener" hidden>Ir al pago seguro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+        <button class="link-arrow" type="button" data-buy-close>Cerrar</button>
+      </div>
+    </div>
+  </div>
+</dialog>
 
 </main>
 
@@ -208,6 +274,6 @@
 </a>
 <script src="assets/js/analytics-config.js" defer></script>
 <script src="assets/js/analytics.js?v=17105f53" defer></script>
-<script src="assets/js/main.js?v=f05921d2" defer></script>
+<script src="assets/js/main.js?v=fa205bfe" defer></script>
 </body>
 </html>

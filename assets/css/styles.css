@@ -2658,3 +2658,38 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   .aula { padding-top: 104px; }
   .aula-perfil__actions, .aula-perfil__actions .btn { width: 100%; }
 }
+
+/* ---------- Cursos: ventana de compra (datos del comprador) ---------- */
+html:has(.buy-modal[open]) { overflow: hidden; }
+.buy-modal {
+  width: min(640px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(36,26,19,.35);
+}
+.buy-modal::backdrop { background: rgba(36,26,19,.62); backdrop-filter: blur(2px); }
+.buy-modal__inner { position: relative; padding: 44px 44px 36px; }
+.buy-modal__close {
+  position: absolute; top: 12px; right: 12px;
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border: 0; background: none; color: var(--ink-2); cursor: pointer;
+}
+.buy-modal__close svg { width: 22px; height: 22px; }
+.buy-modal__close:hover, .buy-modal__close:focus-visible { color: var(--brass-ink); }
+.buy-modal__title { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 4vw, 38px); line-height: 1.1; margin: 6px 40px 10px 0; }
+.buy-modal__price { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+.buy-modal__price strong { color: var(--ink); font-weight: 500; }
+.buy-modal__intro { font-size: 14px; line-height: 1.6; color: var(--ink-2); margin: 0; }
+.buy-modal__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.buy-modal__actions .link-arrow { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
+.buy-modal__done { padding-top: 6px; }
+.buy-modal__ok { font-size: 15px; line-height: 1.65; color: var(--success); margin: 0 0 24px; outline: none; }
+@media (max-width: 520px) {
+  .buy-modal__inner { padding: 40px 20px 24px; }
+  .buy-modal__actions .btn { width: 100%; justify-content: center; }
+}

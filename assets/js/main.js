@@ -487,6 +487,102 @@
     });
   });
 
+  /* ---------- Cursos: ventana de compra (datos del comprador → correo del taller) ---------- */
+  const buyModal = $('#cursoCompra');
+  if (buyModal && typeof buyModal.showModal === 'function') {
+    const buyForm = $('[data-buy-form]', buyModal);
+    const buyNotice = $('.form__success', buyForm);
+    const buyDone = $('[data-buy-done]', buyModal);
+    const buyDoneText = $('[data-buy-done-text]', buyModal);
+    const buyPay = $('[data-buy-pay]', buyModal);
+    const buyField = (name) => buyForm.elements.namedItem(name);
+    const fillText = (sel, text) => $$(sel, buyModal).forEach((el) => { el.textContent = text; });
+    const safePay = (url) => {
+      try { return new URL(url).protocol === 'https:' ? url : ''; } catch (e) { return ''; }
+    };
+    let buyOpener = null;
+    let buyPayUrl = '';
+
+    const resetBuy = () => {
+      buyForm.reset();
+      buyForm.hidden = false;
+      buyForm.classList.remove('is-sent');
+      buyNotice.textContent = '';
+      buyNotice.classList.remove('is-error');
+      buyDone.hidden = true;
+      buyPay.hidden = true;
+    };
+
+    $$('[data-curso-compra]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const { curso = '', titulo = '', precio = '', pago = '' } = link.dataset;
+        buyOpener = link;
+        buyPayUrl = safePay(pago);
+        resetBuy();
+        buyField('curso').value = titulo;
+        buyField('cursoId').value = curso;
+        buyField('precio').value = precio;
+        buyField('_subject').value = 'Solicitud del curso «' + titulo + '» · Vael de Ginés';
+        fillText('[data-buy-curso]', titulo);
+        fillText('[data-buy-precio]', precio);
+        fillText('[data-buy-accion]', buyPayUrl ? 'Comprar' : 'Solicitar');
+        buyModal.showModal();
+        buyField('nombre').focus();
+      });
+    });
+
+    $$('[data-buy-close]', buyModal).forEach((btn) => btn.addEventListener('click', () => buyModal.close()));
+    // Clic fuera de la tarjeta (en el fondo oscuro) = cerrar.
+    buyModal.addEventListener('click', (e) => { if (e.target === buyModal) buyModal.close(); });
+    buyModal.addEventListener('close', () => { if (buyOpener) buyOpener.focus(); });
+
+    buyForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!buyForm.checkValidity()) {
+        buyForm.reportValidity();
+        return;
+      }
+      const button = $('button[type="submit"]', buyForm);
+      button.disabled = true;
+      button.setAttribute('aria-busy', 'true');
+      buyNotice.classList.remove('is-error');
+      buyNotice.textContent = 'Enviando…';
+      buyForm.classList.add('is-sent');
+      try {
+        const response = await fetch(buyForm.action, {
+          method: 'POST',
+          body: new FormData(buyForm),
+          headers: { Accept: 'application/json' }
+        });
+        const raw = await response.text();
+        let data = {};
+        try { data = JSON.parse(raw); } catch (err) { /* respuesta no JSON */ }
+        if (!response.ok) throw new Error(data.error || data.message || ('HTTP ' + response.status));
+        if (data.success === 'false' || data.error) throw new Error(data.error || data.message || 'No se pudo enviar');
+        const nombre = buyField('nombre').value.trim();
+        buyForm.hidden = true;
+        buyDone.hidden = false;
+        if (buyPayUrl) {
+          buyPay.href = buyPayUrl;
+          buyPay.hidden = false;
+          buyDoneText.textContent = 'Gracias, ' + nombre + '. He recibido tus datos. Completa ahora el pago y, en cuanto lo reciba, te enviaré por correo tu usuario y contraseña del aula.';
+        } else {
+          buyDoneText.textContent = 'Gracias, ' + nombre + '. He recibido tu solicitud. Te escribiré en 24–48 h laborables con los pasos para el pago y tus datos de acceso al aula.';
+        }
+        buyDoneText.focus();
+      } catch (error) {
+        const reason = error && error.message ? String(error.message) : 'desconocido';
+        buyNotice.classList.add('is-error');
+        buyNotice.textContent = 'No se ha podido enviar (' + reason + '). Escríbeme a luthier@vaeldegines.com o llama al +34 609 302 713.';
+        buyNotice.focus();
+      } finally {
+        button.disabled = false;
+        button.removeAttribute('aria-busy');
+      }
+    });
+  }
+
   /* ---------- Newsletter: alta directa en Firestore ---------- */
   let dbPromise = null;
   const newsletterDb = () => {
