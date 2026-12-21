@@ -7,15 +7,15 @@
   "nivel": "Iniciación",
   "duracion": "1",
   "lecciones": 0,
-  "precio": null,
+  "precio": 120,
   "precioTexto": "",
   "enlacePago": "",
   "incluye": [
-   "planos pfd"
+   "planos pdf"
   ],
   "orden": 0,
   "publicado": true,
-  "actualizado": "2026-12-21T15:13:23.839Z",
+  "actualizado": "2026-12-21T17:04:52.274Z",
   "imagen": "assets/img/cursos/construye-tu-primera-guitarra-mxxezyww-1.webp"
  },
  {
