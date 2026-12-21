@@ -30,6 +30,7 @@ const db = getFirestore(app);
 const tokenDoc = doc(db, 'adminConfig', 'github');
 
 const CAT_NAME = { guitarras: 'Guitarras', folclore: 'Folclore', maderas: 'Maderas', formacion: 'Formación', accesorios: 'Accesorios', arte: 'Arte' };
+const DISP_NAME = { encargo: 'Por encargo', inmediata: 'Entrega inmediata', vendido: 'Vendido' };
 const sections = ['login', 'denied', 'connect', 'catalog', 'instrumentos', 'opiniones', 'patrocinadores', 'blog', 'cursos', 'newsletter', 'estadisticas'];
 const $ = (id) => document.getElementById(id);
 
@@ -249,7 +250,7 @@ function card(p) {
       el('h3', { textContent: p.name }),
       el('p', { className: 'adm-tile__price', textContent: p.mostrarPrecio === false
         ? `Precio oculto (${p.priceLabel || formatPrice(p.price)})` : (p.priceLabel || formatPrice(p.price)) }),
-      el('p', { className: 'adm-muted adm-tile__meta', textContent: `${p.disponibilidad === 'inmediata' ? 'Entrega inmediata' : 'Por encargo'} · Orden ${p.orden ?? 0}${p.video ? ' · Con vídeo' : ''}` })
+      el('p', { className: 'adm-muted adm-tile__meta', textContent: `${DISP_NAME[p.disponibilidad] || 'Por encargo'} · Orden ${p.orden ?? 0}${p.video ? ' · Con vídeo' : ''}` })
     ]),
     el('footer', { className: 'adm-tile__foot' }, [sw, el('span', { className: 'adm-spacer' }), remove, edit])
   ]);

@@ -4,8 +4,9 @@ const products = require('../data/catalog');
 const { enLetras, capitalizar } = products;
 const fileOf = (p) => `producto-${p.slug}.html`;
 const countCat = (cat) => products.filter((p) => p.cat === cat).length;
-/** Disponibilidad tal como se ve en la tarjeta: «Disponible» (inmediata) o «Por encargo» (todo lo demás). */
-const availabilityOf = (p) => (p.disponibilidad === 'inmediata' ? 'inmediata' : 'encargo');
+/** Disponibilidad tal como se ve en la tarjeta: «Disponible» (inmediata), «Vendido» o «Por encargo» (todo lo demás). */
+const availabilityOf = (p) => (['inmediata', 'vendido'].includes(p.disponibilidad) ? p.disponibilidad : 'encargo');
+const AVAILABILITY_LABEL = { inmediata: 'Disponible', vendido: 'Vendido', encargo: 'Por encargo' };
 const countDisp = (d) => products.filter((p) => availabilityOf(p) === d).length;
 
 module.exports = `
@@ -48,6 +49,7 @@ module.exports = `
             <button class="filter-btn is-active" type="button" data-availability-filter="all">Todas <span>${products.length}</span></button>
             <button class="filter-btn" type="button" data-availability-filter="encargo">Por encargo <span>${countDisp('encargo')}</span></button>
             <button class="filter-btn" type="button" data-availability-filter="inmediata">Entrega inmediata <span>${countDisp('inmediata')}</span></button>
+            ${countDisp('vendido') ? `<button class="filter-btn" type="button" data-availability-filter="vendido">Vendidas <span>${countDisp('vendido')}</span></button>` : ''}
           </div>
         </div>
         <div class="filter-group">
@@ -71,14 +73,14 @@ module.exports = `
           ${products.map((p) => `
           <article class="product-card" data-category="${p.cat}" data-availability="${availabilityOf(p)}" data-price="${p.mostrarPrecio ? p.price : ''}" data-name="${p.name}">
             <a class="product-card__media" href="${fileOf(p)}" aria-label="Ver ${p.name}">
-              ${p.novedad ? '<span class="product-badge product-badge--sm">Novedad</span>' : ''}
+              ${p.disponibilidad === 'vendido' ? '<span class="product-badge product-badge--sm product-badge--vendido">Vendido</span>' : (p.novedad ? '<span class="product-badge product-badge--sm">Novedad</span>' : '')}
               <img src="${p.image}" alt="${p.name}" loading="lazy">
             </a>
             <div class="product-card__body">
               <span class="product-card__cat">${p.label}</span>
               <h3><a href="${fileOf(p)}">${p.name}</a></h3>
               <p>${p.desc}</p>
-              <div class="product-card__price"><strong>${p.priceLabel}</strong><span>${p.disponibilidad === 'inmediata' ? 'Disponible' : 'Por encargo'}</span></div>
+              <div class="product-card__price"><strong>${p.priceLabel}</strong><span>${AVAILABILITY_LABEL[availabilityOf(p)]}</span></div>
               <a class="product-card__cta" href="${fileOf(p)}">Ver ficha ${icons.arrow}</a>
             </div>
           </article>`).join('')}

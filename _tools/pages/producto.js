@@ -49,6 +49,7 @@ const INSTRUMENT_CATS = new Set(['guitarras', 'folclore']);
 
 module.exports = function productPage(p) {
   const isMentoria = p.slug === 'mentoria';
+  const vendido = p.disponibilidad === 'vendido';
   const videoHead = VIDEO_HEAD[INSTRUMENT_CATS.has(p.cat) ? 'instrumento' : 'pieza'];
   const related = relatedOf(p);
   const thumbs = p.gallery.map((src, i) => `
@@ -71,7 +72,7 @@ module.exports = function productPage(p) {
       <div class="gallery__thumbs">${thumbs}
       </div>
       <div class="gallery__main">
-        ${p.novedad ? '<span class="product-badge">Novedad</span>' : ''}
+        ${vendido ? '<span class="product-badge product-badge--vendido">Vendido</span>' : (p.novedad ? '<span class="product-badge">Novedad</span>' : '')}
         <span class="guitar-card__tag">${p.label}</span>
         <img src="${p.gallery[0]}" alt="${p.name} de Vael de Ginés" width="690" height="863" fetchpriority="high">
       </div>
@@ -84,7 +85,7 @@ module.exports = function productPage(p) {
       ${isMentoria ? mentoriaOptions : `
       <div class="product__price">
         <strong>${p.priceLabel}</strong>
-        <span>${p.mostrarPrecio ? 'IVA incluido · Por encargo' : 'Te lo detallo sin compromiso · Por encargo'}</span>
+        <span>${vendido ? 'Pieza vendida' : (p.mostrarPrecio ? 'IVA incluido · Por encargo' : 'Te lo detallo sin compromiso · Por encargo')}</span>
       </div>`}
       ${isMentoria ? '' : `
       <p class="product__desc">${p.desc}</p>
@@ -93,10 +94,15 @@ module.exports = function productPage(p) {
       </dl>`}
       ${isMentoria ? '' : `
       <div class="product__actions">
-        <a class="btn btn--block" href="${contactUrl(interestOf(p), p.name)}">Solicitar ${p.name} ${icons.arrow}</a>
-        <a class="btn btn--outline btn--block" href="${waLink(`Hola, me interesa ${p.name} (${p.label}). ¿Podemos hablar?`)}" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+        ${vendido
+          ? `<a class="btn btn--block" href="${contactUrl(interestOf(p), `Una pieza como ${p.name}`)}">Encargar una pieza similar ${icons.arrow}</a>
+        <a class="btn btn--outline btn--block" href="${waLink(`Hola, he visto ${p.name} (vendida). ¿Podrías construirme una similar?`)}" target="_blank" rel="noopener">Preguntar por WhatsApp</a>`
+          : `<a class="btn btn--block" href="${contactUrl(interestOf(p), p.name)}">Solicitar ${p.name} ${icons.arrow}</a>
+        <a class="btn btn--outline btn--block" href="${waLink(`Hola, me interesa ${p.name} (${p.label}). ¿Podemos hablar?`)}" target="_blank" rel="noopener">Preguntar por WhatsApp</a>`}
       </div>
-      <p class="product__note">${icons.clock}<span>Construcción y disponibilidad por encargo. Te confirmaré plazos y condiciones antes de iniciar el proyecto.</span></p>`}
+      <p class="product__note">${icons.clock}<span>${vendido
+        ? 'Esta pieza ya tiene dueño. Si te gusta, puedo construirte una similar por encargo: cada instrumento es único.'
+        : 'Construcción y disponibilidad por encargo. Te confirmaré plazos y condiciones antes de iniciar el proyecto.'}</span></p>`}
     </div>
   </div>
 

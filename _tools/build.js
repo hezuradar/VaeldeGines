@@ -79,7 +79,7 @@ const AVAILABILITY = { guitarras: 'MadeToOrder', folclore: 'MadeToOrder', formac
 const hasPrice = (p) => Boolean(p.mostrarPrecio) && p.price !== undefined && p.price !== null && p.price !== '';
 
 function productSchema(p) {
-  const availability = AVAILABILITY[p.cat];
+  const availability = p.disponibilidad === 'vendido' ? 'SoldOut' : AVAILABILITY[p.cat];
   return {
     '@type': 'Product',
     name: p.name,

@@ -82,7 +82,8 @@ function normalize(raw, index) {
     video: videoId ? String(raw.video) : '',
     videoId,
     videoTitle: escapeHtml(raw.videoTitle),
-    disponibilidad: raw.disponibilidad === 'inmediata' ? 'inmediata' : (raw.disponibilidad || CATEGORIES[cat].disponibilidad),
+    // «vendido»: la pieza sigue en el catálogo con la insignia «Vendido» y sin compra.
+    disponibilidad: ['encargo', 'inmediata', 'vendido'].includes(raw.disponibilidad) ? raw.disponibilidad : CATEGORIES[cat].disponibilidad,
     orden: Number.isFinite(Number(raw.orden)) ? Number(raw.orden) : index,
     publicado: raw.publicado !== false,
     portada: raw.portada !== false,   // colección de autor de la portada (sin dato: sí)

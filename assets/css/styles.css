@@ -2693,3 +2693,6 @@ html:has(.buy-modal[open]) { overflow: hidden; }
   .buy-modal__inner { padding: 40px 20px 24px; }
   .buy-modal__actions .btn { width: 100%; justify-content: center; }
 }
+
+/* Insignia «Vendido» (catálogo, fichas y colección): sobria y sin latido, en nogal con texto crema */
+.product-badge--vendido { background: var(--walnut-deep); color: var(--cream); border: 1px solid var(--brass-light); animation: none; }

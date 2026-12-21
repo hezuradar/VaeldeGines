@@ -4,7 +4,7 @@ const { guitarrasDeAutor, enLetras, capitalizar } = require('../data/catalog');
 const nGuitarras = guitarrasDeAutor.length;
 const tarjetasColeccion = (descOf) => guitarrasDeAutor.map((p, i) => guitarCard({
   num: String(i + 1).padStart(2, '0'), name: p.name, tag: p.lema, desc: descOf(p),
-  img: p.image, alt: `Guitarra ${p.name} de Vael de Ginés`, slug: p.slug
+  img: p.image, alt: `Guitarra ${p.name} de Vael de Ginés`, slug: p.slug, vendido: p.disponibilidad === 'vendido'
 })).join('\n');
 
 module.exports = `
