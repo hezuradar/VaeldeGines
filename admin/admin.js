@@ -23,6 +23,7 @@ import { initNewsletter, refreshNewsletter } from './newsletter.js';
 import { initEstadisticas, refreshEstadisticas } from './estadisticas.js';
 import { initCursos, refreshCursos } from './cursos.js';
 import { initAlumnos, refreshAlumnos } from './alumnos.js';
+import { initResenas, refreshResenas } from './resenas.js';
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -145,7 +146,7 @@ $('admNav').querySelectorAll('[data-section]').forEach((b) => {
     }
     if (b.dataset.section === 'cursos') {
       // Primero los cursos: la lista de alumnos muestra sus títulos.
-      refreshCursos().then(refreshAlumnos).catch((error) => setStatus(friendlyError(error), 'error'));
+      refreshCursos().then(refreshAlumnos).then(refreshResenas).catch((error) => setStatus(friendlyError(error), 'error'));
     }
     if (b.dataset.section === 'newsletter') {
       refreshNewsletter().catch((error) => setStatus(friendlyError(error), 'error'));
@@ -362,3 +363,4 @@ initCursos({
 });
 
 initAlumnos({ db, auth, friendlyError, setStatus });
+initResenas({ db, friendlyError, setStatus });

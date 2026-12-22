@@ -87,6 +87,48 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Reseñas de los cursos: una por alumno y curso, con id «{cursoId}__{uid}».
+    // { cursoId, uid, nombre, estrellas: 1-5, texto, fecha, visible }
+    // Solo la escribe un alumno con acceso vigente al curso; cualquiera lee las visibles (cursos.html);
+    // el alumno lee, cambia y borra la suya (sin poder volver a mostrar una que el taller ocultó);
+    // el panel lee todas, las oculta o muestra y las borra.
+    match /resenas/{resena} {
+      allow read: if isAdmin() || resource.data.visible == true || esSuya(resena);
+      allow create: if resenaValida(resena) && request.resource.data.visible == true;
+      allow update: if (resenaValida(resena) && request.resource.data.visible == resource.data.visible)
+        || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visible'])
+          && request.resource.data.visible is bool);
+      allow delete: if isAdmin() || esSuya(resena);
+    }
+
+    // Ajustes públicos de la página de cursos: { resenas: bool } muestra u oculta las reseñas en cursos.html.
+    match /ajustes/cursos {
+      allow read: if true;
+      allow write: if isAdmin()
+        && request.resource.data.keys().hasOnly(['resenas', 'actualizado'])
+        && request.resource.data.resenas is bool;
+    }
+
+    function esSuya(resena) {
+      return request.auth != null && resena.matches('^[a-z0-9-]+__' + request.auth.uid + '$');
+    }
+
+    function resenaValida(resena) {
+      let d = request.resource.data;
+      return request.auth != null
+        && d.keys().hasOnly(['cursoId', 'uid', 'nombre', 'estrellas', 'texto', 'fecha', 'visible'])
+        && d.keys().hasAll(['cursoId', 'uid', 'nombre', 'estrellas', 'texto', 'fecha', 'visible'])
+        && d.uid == request.auth.uid
+        && d.cursoId is string
+        && resena == d.cursoId + '__' + request.auth.uid
+        && d.estrellas is int && d.estrellas >= 1 && d.estrellas <= 5
+        && d.nombre is string && d.nombre.size() >= 1 && d.nombre.size() <= 60
+        && d.texto is string && d.texto.size() >= 1 && d.texto.size() <= 1000
+        && d.fecha == request.time
+        && d.visible is bool
+        && tieneAcceso(d.cursoId);
+    }
+
     function tieneAcceso(curso) {
       return request.auth != null
         && exists(/databases/$(database)/documents/alumnos/$(request.auth.uid))

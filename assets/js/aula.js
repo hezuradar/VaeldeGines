@@ -14,6 +14,7 @@ import { firebaseConfig } from './firebase-config.js';
 import { parseVideo } from './video-embed.js';
 import { createPlayer } from './aula-player.js';
 import { leerDocumentos, descargarDocumento, formatoTamano, extension } from './curso-docs.js';
+import { initResena } from './aula-resena.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const auth = getAuth(initializeApp(firebaseConfig));
@@ -52,6 +53,8 @@ function friendlyError(error) {
   if (/unavailable|network/.test(code)) return 'Sin conexión. Comprueba tu red e inténtalo de nuevo.';
   return 'Ha ocurrido un error inesperado. Inténtalo de nuevo.';
 }
+
+const resena = initResena({ db, auth, friendlyError });
 
 /* ---------- Progreso (solo en este navegador) ---------- */
 
@@ -202,6 +205,7 @@ async function abrirCurso(cursoId) {
     $('[data-curso-titulo]').textContent = acceso.curso.titulo;
     $('[data-curso-subtitulo]').textContent = acceso.curso.subtitulo || '';
     pintarDocumentos(cursoId, leerDocumentos(snap.exists() ? snap.data() : null));
+    resena.abrir(cursoId, alumno && alumno.nombre);
     status('');
     show('curso');
     if (!videos.length) {

@@ -4,7 +4,7 @@
    si el curso tiene enlace de pago (Stripe, PayPal…), después se ofrece el pago. El acceso al aula lo activa el taller desde el panel. */
 const fs = require('fs');
 const path = require('path');
-const { contactUrl, icons, pageHero, ctaBand } = require('../layout');
+const { contactUrl, icons, pageHero, ctaBand, assetVersion } = require('../layout');
 const cursos = require('../data/cursos');
 
 const num = (i) => String(i + 1).padStart(2, '0');
@@ -83,8 +83,10 @@ const buyModal = `
   </div>
 </dialog>`;
 
+// Bajo cada ficha, las reseñas de los alumnos: las pinta assets/js/cursos-resenas.js si el panel las tiene activadas.
 function course(c, i) {
   return `
+    <div class="course-block">
     <article class="course reveal${i % 2 ? ' course--flip' : ''}" id="curso-${c.id}">
       <div class="course__media">
         <img src="${c.imagen}" alt="" width="720" height="540" loading="lazy">
@@ -102,7 +104,9 @@ function course(c, i) {
           <div class="course__actions">${actions(c)}</div>
         </div>
       </div>
-    </article>`;
+    </article>
+    <section class="course-reviews" data-course-reviews="${c.id}" data-course-title="${c.titulo}" aria-label="Valoraciones del curso ${c.titulo}" hidden></section>
+    </div>`;
 }
 
 const steps = [
@@ -164,4 +168,5 @@ ${ctaBand({
   secondary: `<a class="btn btn--ghost-light" href="${contactUrl('Cursos')}">Escríbeme</a>`
 })}
 ${cursos.length ? buyModal : ''}
+${cursos.length ? `<script src="assets/js/cursos-resenas.js?v=${assetVersion('assets/js/cursos-resenas.js')}" defer></script>` : ''}
 `;

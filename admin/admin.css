@@ -696,6 +696,10 @@ textarea { resize: vertical; }
 .cu-doc__meta { font-size: 12px; overflow-wrap: anywhere; }
 .cu-doc__tools { display: flex; gap: 4px; align-items: center; }
 .cu-doc__tools .adm-btn--ghost { min-width: 34px; padding: 5px 8px; }
+.re-ajuste { margin-bottom: 16px; padding: 16px 20px; }
+.re-stars { color: var(--brass-ink); letter-spacing: 1px; white-space: nowrap; }
+.re-texto { max-width: 46ch; white-space: pre-line; overflow-wrap: anywhere; }
+.nl-table tr.is-muted td { opacity: .6; }
 .cu-inline { display: flex; gap: 8px; }
 .cu-inline input { flex: 1; min-width: 0; }
 .cu-credenciales { width: 100%; margin-top: 12px; font: 13px/1.5 ui-monospace, Consolas, monospace; resize: vertical; }

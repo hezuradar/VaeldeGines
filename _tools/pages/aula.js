@@ -70,6 +70,30 @@ module.exports = () => `
             <h2 class="aula__subtitle" id="aula-docs-titulo">Documentación del curso</h2>
             <ul class="aula-docs__list" data-curso-docs></ul>
           </section>
+          <section class="aula-resena" aria-labelledby="aula-resena-titulo">
+            <h2 class="aula__subtitle" id="aula-resena-titulo">Tu valoración del curso</h2>
+            <p class="text-muted aula-resena__intro">¿Qué te está pareciendo? Tu opinión puede aparecer en la página de cursos con el nombre que elijas.</p>
+            <form class="aula-resena__form" data-resena-form novalidate>
+              <fieldset class="stars-input">
+                <legend>Puntuación</legend>
+                <div class="stars-input__group"><input type="radio" id="resena-e5" name="estrellas" value="5"><label for="resena-e5" title="5 de 5"><span aria-hidden="true">★</span><span class="sr-only">5 estrellas</span></label><input type="radio" id="resena-e4" name="estrellas" value="4"><label for="resena-e4" title="4 de 5"><span aria-hidden="true">★</span><span class="sr-only">4 estrellas</span></label><input type="radio" id="resena-e3" name="estrellas" value="3"><label for="resena-e3" title="3 de 5"><span aria-hidden="true">★</span><span class="sr-only">3 estrellas</span></label><input type="radio" id="resena-e2" name="estrellas" value="2"><label for="resena-e2" title="2 de 5"><span aria-hidden="true">★</span><span class="sr-only">2 estrellas</span></label><input type="radio" id="resena-e1" name="estrellas" value="1"><label for="resena-e1" title="1 de 5"><span aria-hidden="true">★</span><span class="sr-only">1 estrella</span></label></div><span class="stars-input__nota" data-resena-nota></span>
+              </fieldset>
+              <div class="field">
+                <label for="resena-nombre">Nombre que se mostrará</label>
+                <input id="resena-nombre" type="text" maxlength="60" autocomplete="off" required>
+              </div>
+              <div class="field">
+                <label for="resena-texto">Tu opinión</label>
+                <textarea id="resena-texto" rows="4" maxlength="1000" required></textarea>
+                <small class="aula-resena__cuenta" data-resena-cuenta aria-live="off">0/1000</small>
+              </div>
+              <div class="aula-resena__actions">
+                <button class="btn btn--sm" type="submit" data-resena-enviar>Publicar mi valoración</button>
+                <button class="aula__link" type="button" data-resena-borrar hidden>Borrar mi valoración</button>
+              </div>
+              <p class="aula-resena__estado" data-resena-estado role="status" aria-live="polite"></p>
+            </form>
+          </section>
         </div>
         <aside class="aula-curso__lista" aria-labelledby="aula-lecciones-titulo">
           <h2 class="aula__subtitle" id="aula-lecciones-titulo">Lecciones <span data-curso-progreso></span></h2>

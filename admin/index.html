@@ -391,6 +391,7 @@
       <div class="nl-tabs" role="tablist" aria-label="Apartados de cursos">
         <button type="button" role="tab" class="nl-tab is-active" data-cu-tab="cursos" aria-selected="true">Cursos</button>
         <button type="button" role="tab" class="nl-tab" data-cu-tab="alumnos" aria-selected="false">Alumnos y accesos</button>
+        <button type="button" role="tab" class="nl-tab" data-cu-tab="resenas" aria-selected="false">Reseñas <span class="adm-muted">(<span id="reCount">0</span>)</span></button>
       </div>
 
       <div data-cu-panel="cursos">
@@ -415,6 +416,32 @@
           <table class="nl-table">
             <thead><tr><th>Alumno</th><th>Cursos</th><th>Estado</th><th>Alta</th><th><span class="sr-only">Acciones</span></th></tr></thead>
             <tbody id="alBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div data-cu-panel="resenas" hidden>
+        <div class="adm-card re-ajuste">
+          <label class="adm-switch">
+            <input type="checkbox" id="reActivo">
+            <span class="adm-switch__track" aria-hidden="true"></span>
+            Mostrar las reseñas en la página de cursos <small>(media de estrellas, número de valoraciones y carrusel de opiniones bajo cada curso; el cambio se ve al momento, sin publicar)</small>
+          </label>
+        </div>
+        <div class="adm-toolbar adm-toolbar--sub">
+          <p class="adm-muted">Los alumnos valoran cada curso desde el aula. <span id="reResumen"></span></p>
+          <div class="adm-toolbar__actions">
+            <select id="reCurso" aria-label="Filtrar por curso"><option value="">Todos los cursos</option></select>
+            <button type="button" class="adm-btn adm-btn--ghost" id="reRefresh">Actualizar</button>
+          </div>
+        </div>
+        <div class="adm-empty adm-card" id="reEmpty" hidden>
+          <p>Todavía no hay reseñas. Los alumnos con acceso a un curso pueden valorarlo desde el aula, debajo de las lecciones.</p>
+        </div>
+        <div class="nl-table-wrap" id="reTableWrap" hidden>
+          <table class="nl-table">
+            <thead><tr><th>Alumno y curso</th><th>Estrellas</th><th>Opinión</th><th>Fecha</th><th>Estado</th><th><span class="sr-only">Acciones</span></th></tr></thead>
+            <tbody id="reBody"></tbody>
           </table>
         </div>
       </div>
