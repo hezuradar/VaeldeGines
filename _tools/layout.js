@@ -75,7 +75,7 @@ function header(active = '') {
   <header class="site-header">
     <div class="container header__inner">
       <a class="brand" href="index.html" aria-label="Vael de Ginés, inicio">
-        <img class="brand__logo" src="assets/img/logo.png" alt="Vael de Ginés" width="62" height="44" sizes="124px" loading="eager">
+        <img class="brand__logo" src="assets/img/logo-claro.png" alt="Vael de Ginés" width="97" height="60" sizes="194px" loading="eager">
         <span class="brand__meta">Los Alcázares · Murcia</span>
       </a>
 
@@ -101,7 +101,7 @@ function footer() {
       <div class="footer__top">
         <div class="footer__brand">
           <a href="index.html" aria-label="Vael de Ginés, inicio">
-            <img src="assets/img/logo.png" alt="Vael de Ginés" width="76" height="54" loading="lazy" sizes="152px">
+            <img src="assets/img/logo-claro.png" alt="Vael de Ginés" width="162" height="100" loading="lazy" sizes="324px">
           </a>
           <p>Luthería artesanal en Los Alcázares (Murcia). Guitarras personalizadas e instrumentos de folclore construidos a mano, uno a uno.</p>
           <div class="footer__social">
@@ -227,8 +227,8 @@ function page({ file, title, description, active = '', body, bodyClass = '', ima
   <meta property="og:image" content="${imageUrl}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#241a13">
-  <link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="64x64">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="icon" href="assets/img/favicon.png?v=4" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Fuentes sin bloquear el pintado: se aplican al llegar (display=swap) -->

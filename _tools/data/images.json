@@ -668,10 +668,12 @@
  },
  "assets/img/logo.png": {
   "w": 1600,
-  "h": 1141,
+  "h": 988,
   "lg": "assets/img/logo-lg.webp",
   "sm": "assets/img/logo-sm.webp",
-  "smw": 800
+  "smw": 800,
+  "xs": "assets/img/logo-xs.webp",
+  "xsw": 400
  },
  "assets/img/luthier-portrait.jpg": {
   "w": 1030,
@@ -810,5 +812,23 @@
   "lg": "assets/img/workshop-3-lg.webp",
   "sm": "assets/img/workshop-3-sm.webp",
   "smw": 800
+ },
+ "assets/img/logo-claro.png": {
+  "w": 1600,
+  "h": 988,
+  "lg": "assets/img/logo-claro-lg.webp",
+  "sm": "assets/img/logo-claro-sm.webp",
+  "smw": 800,
+  "xs": "assets/img/logo-claro-xs.webp",
+  "xsw": 400
+ },
+ "assets/img/logo-emblema.png": {
+  "w": 1124,
+  "h": 1320,
+  "lg": "assets/img/logo-emblema-lg.webp",
+  "sm": "assets/img/logo-emblema-sm.webp",
+  "smw": 800,
+  "xs": "assets/img/logo-emblema-xs.webp",
+  "xsw": 400
  }
 }

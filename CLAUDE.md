@@ -82,6 +82,8 @@ Este documento describe **cómo está construida la web ahora**. Cualquier cambi
 - La portada usa `.hero.hero--overlay`: foto de guitarras desenfocada de fondo, texto encima y degradado crema. **No hay etiqueta «Nº 01 Paloma» en el hero**.
 - Sello lateral fijo de Homo Faber (`.hf-tab`) y botón flotante de WhatsApp (`.wa-float`) los inyecta `layout.js` en todas las páginas; no duplicarlos en las plantillas.
 
+- **Logotipo** (22/12/2026): V caligráfica con «VAEL DE GINÉS» debajo, en los colores de la web y con fondo transparente. Sobre fondos oscuros (cabecera, pie, panel, correos) `assets/img/logo-claro.png` (V `--brass-light`, nombre `--paper`); sobre fondos claros y en los datos estructurados `assets/img/logo.png` (V `--brass`, nombre `--ink`); solo la V, `logo-emblema.png`. No llevan filtros CSS. Iconos: `favicon.ico`, `favicon.png`, `favicon.svg`, `apple-touch-icon.png`. Correos: `assets/email/logo.png` y `emblema.png`. Al sustituir un icono o un logo de correo hay que subir su `?v=`.
+
 ## 5. Responsive y navegación
 
 - **Una sola web responsive**: NO existe carpeta `m/`, NO hay redirect por dispositivo ni botones de «versión móvil/escritorio». Las URL `m/*` redirigen 301 al mismo HTML.
