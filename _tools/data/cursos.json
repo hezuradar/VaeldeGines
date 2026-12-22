@@ -1,24 +1,5 @@
 [
  {
-  "id": "construye-tu-primera-guitarra",
-  "titulo": "Construye tu primera guitarra",
-  "subtitulo": "proceso completo",
-  "descripcion": "prueba",
-  "nivel": "Iniciación",
-  "duracion": "1",
-  "lecciones": 1,
-  "precio": 120,
-  "precioTexto": "",
-  "enlacePago": "",
-  "incluye": [
-   "planos pdf"
-  ],
-  "orden": 0,
-  "publicado": true,
-  "actualizado": "2026-12-22T15:29:05.377Z",
-  "imagen": "assets/img/cursos/construye-tu-primera-guitarra-mxxezyww-1.webp"
- },
- {
   "id": "barnizado-guitarras-aceite",
   "titulo": "El Arte del Barnizado al Aceite",
   "subtitulo": "Aprende paso a paso a conseguir acabados al aceite elegantes y profesionales, respetando la belleza natural de la madera.",
@@ -61,5 +42,24 @@
   "publicado": true,
   "actualizado": "2026-12-22T15:53:08.475Z",
   "imagen": ""
+ },
+ {
+  "id": "construye-tu-primera-guitarra",
+  "titulo": "Construye tu primera guitarra",
+  "subtitulo": "proceso completo",
+  "descripcion": "prueba",
+  "nivel": "Iniciación",
+  "duracion": "1",
+  "lecciones": 1,
+  "precio": 120,
+  "precioTexto": "",
+  "enlacePago": "",
+  "incluye": [
+   "planos pdf"
+  ],
+  "orden": 3,
+  "publicado": true,
+  "actualizado": "2026-12-22T19:18:02.248Z",
+  "imagen": "assets/img/cursos/construye-tu-primera-guitarra-mxxezyww-1.webp"
  }
 ]
