@@ -160,15 +160,12 @@
     <p class="eyebrow"><span data-buy-accion>Solicitar</span> el curso</p>
     <h2 class="buy-modal__title" id="cursoCompraTitulo" data-buy-curso></h2>
     <p class="buy-modal__price">Precio: <strong data-buy-precio></strong></p>
-    <form class="form buy-modal__form" data-buy-form novalidate action="https://formsubmit.co/ajax/vaeldeginesweb@gmail.com" method="POST">
+    <form class="form buy-modal__form" data-buy-form novalidate data-endpoint="https://script.google.com/macros/s/AKfycbznRldCiGzm_f0CoQHd1WLEHFua835MIfFMKmTEnXLRaPAoEifAS-hLbmuInEPS8h2s/exec">
       <p class="buy-modal__intro field--full">Déjame tus datos para preparar tu acceso al aula. Con ellos crearé tu usuario y te enviaré la contraseña por correo.</p>
-      <input type="hidden" name="_subject" value="Solicitud de curso · Vael de Ginés">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
       <input type="hidden" name="curso" value="">
       <input type="hidden" name="cursoId" value="">
       <input type="hidden" name="precio" value="">
-      <input class="form__hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="form__hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field">
         <label for="compra-nombre">Nombre *</label>
         <input id="compra-nombre" name="nombre" type="text" autocomplete="given-name" maxlength="60" required>
@@ -198,11 +195,7 @@
       <div class="form__success" role="status" tabindex="-1"></div>
     </form>
     <div class="buy-modal__done" data-buy-done hidden>
-      <p class="buy-modal__ok" data-buy-done-text tabindex="-1"></p>
-      <div class="buy-modal__actions">
-        <a class="btn" data-buy-pay href="#" target="_blank" rel="noopener" hidden>Ir al pago seguro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
-        <button class="link-arrow" type="button" data-buy-close>Cerrar</button>
-      </div>
+      <p class="buy-modal__ok" data-buy-done-text tabindex="-1">Tu solicitud se ha enviado correctamente.</p>
     </div>
   </div>
 </dialog>
@@ -292,6 +285,6 @@
 </a>
 <script src="assets/js/analytics-config.js" defer></script>
 <script src="assets/js/analytics.js?v=17105f53" defer></script>
-<script src="assets/js/main.js?v=4d0b5e7f" defer></script>
+<script src="assets/js/main.js?v=e621e749" defer></script>
 </body>
 </html>

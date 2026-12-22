@@ -2,6 +2,8 @@
 /* Página pública de cursos (cursos.html). Los datos salen de _tools/data/cursos.json (panel «Cursos»).
    El botón de cada curso abre una ventana con los datos del comprador, que llegan por correo al taller;
    si el curso tiene enlace de pago (Stripe, PayPal…), después se ofrece el pago. El acceso al aula lo activa el taller desde el panel. */
+const fs = require('fs');
+const path = require('path');
 const { contactUrl, icons, pageHero, ctaBand } = require('../layout');
 const cursos = require('../data/cursos');
 
@@ -27,8 +29,12 @@ function actions(c) {
   return `<a class="btn" href="${ask}" ${data}>Solicitar el curso ${icons.arrow}</a>`;
 }
 
-/* Ventana de compra: recoge los datos del comprador y los manda por correo al taller (FormSubmit,
-   igual que el formulario de contacto). Si el curso tiene enlace de pago, después se ofrece el pago. */
+/* Ventana de compra: recoge los datos del comprador y los manda al Apps Script de Gmail del taller
+   (acción «solicitudCurso», el mismo script que la newsletter y la baja), que los envía por correo.
+   Al terminar solo se muestra si el envío ha ido bien o no. */
+const mailer = fs.readFileSync(path.join(__dirname, '..', '..', 'admin', 'nl-mailer.js'), 'utf8')
+  .match(/MAILER_URL\s*=\s*'(https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec)'/);
+const MAILER_URL = mailer ? mailer[1] : '';
 const closeIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const buyModal = `
 <dialog class="buy-modal" id="cursoCompra" aria-labelledby="cursoCompraTitulo">
@@ -37,15 +43,12 @@ const buyModal = `
     <p class="eyebrow"><span data-buy-accion>Solicitar</span> el curso</p>
     <h2 class="buy-modal__title" id="cursoCompraTitulo" data-buy-curso></h2>
     <p class="buy-modal__price">Precio: <strong data-buy-precio></strong></p>
-    <form class="form buy-modal__form" data-buy-form novalidate action="https://formsubmit.co/ajax/vaeldeginesweb@gmail.com" method="POST">
+    <form class="form buy-modal__form" data-buy-form novalidate data-endpoint="${MAILER_URL}">
       <p class="buy-modal__intro field--full">Déjame tus datos para preparar tu acceso al aula. Con ellos crearé tu usuario y te enviaré la contraseña por correo.</p>
-      <input type="hidden" name="_subject" value="Solicitud de curso · Vael de Ginés">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
       <input type="hidden" name="curso" value="">
       <input type="hidden" name="cursoId" value="">
       <input type="hidden" name="precio" value="">
-      <input class="form__hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input class="form__hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="field">
         <label for="compra-nombre">Nombre *</label>
         <input id="compra-nombre" name="nombre" type="text" autocomplete="given-name" maxlength="60" required>
@@ -75,11 +78,7 @@ const buyModal = `
       <div class="form__success" role="status" tabindex="-1"></div>
     </form>
     <div class="buy-modal__done" data-buy-done hidden>
-      <p class="buy-modal__ok" data-buy-done-text tabindex="-1"></p>
-      <div class="buy-modal__actions">
-        <a class="btn" data-buy-pay href="#" target="_blank" rel="noopener" hidden>Ir al pago seguro ${icons.arrow}<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
-        <button class="link-arrow" type="button" data-buy-close>Cerrar</button>
-      </div>
+      <p class="buy-modal__ok" data-buy-done-text tabindex="-1">Tu solicitud se ha enviado correctamente.</p>
     </div>
   </div>
 </dialog>`;

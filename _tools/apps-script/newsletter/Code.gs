@@ -18,6 +18,11 @@
  * lista nunca se expone a la web. Responde siempre lo mismo, esté o no el correo en la lista,
  * para que nadie pueda averiguar quién está suscrito, y tiene topes diarios contra abusos.
  *
+ * Solicitud de curso (action "solicitudCurso", sin sesión): la ventana de compra de cursos.html
+ * manda los datos del comprador (nombre, apellidos, correo, teléfono y curso) y el script los
+ * envía por correo al taller (COURSE_TO), con el comprador como «responder a». Campo trampa y
+ * topes diarios contra abusos.
+ *
  * Instalación: CLAUDE.md, sección «Newsletter», o el aviso de la sección Newsletter del panel.
  */
 
@@ -30,14 +35,20 @@ const MAX_HTML = 100000;
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 const ID_RE = /^[A-Za-z0-9]{1,40}$/;
 const FIREBASE_PROJECT_ID = "vael-de-gines";
-// Topes diarios de bajas por correo (sin sesión): en total y por dirección.
-const DAILY_LIMITS = { baja: 60, bajaPorCorreo: 3 };
+// Topes diarios de las acciones sin sesión: en total y por dirección.
+const DAILY_LIMITS = { baja: 60, bajaPorCorreo: 3, curso: 40, cursoPorCorreo: 3 };
+const COURSE_TO = "vaeldeginesweb@gmail.com"; // adonde llegan las solicitudes de curso
+const LIMIT_MSG = {
+  baja: "Hoy no se pueden procesar más bajas. Escribe a luthier@vaeldegines.com y te daré de baja a mano.",
+  curso: "Hoy no se pueden enviar más solicitudes. Inténtalo mañana, por favor."
+};
 
 function doPost(e) {
   try {
     const body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
     // Lo único que se puede hacer sin sesión: darse de baja con el propio correo.
     if (body.action === "bajaEmail") return json_({ ok: true, ...bajaEmail_(body) });
+    if (body.action === "solicitudCurso") return json_({ ok: true, ...solicitudCurso_(body) });
     // Todo lo demás exige un administrador válido.
     verifyAdmin_(String(body.idToken || ""));
     if (body.action === "estado") return json_({ ok: true, ...estado_() });
@@ -121,14 +132,67 @@ function bajaEmail_(body) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    takeDailyQuota_("baja", DAILY_LIMITS.baja);
-    takeDailyQuota_("baja_" + Utilities.base64EncodeWebSafe(email).slice(0, 60), DAILY_LIMITS.bajaPorCorreo);
+    takeDailyQuota_("baja", DAILY_LIMITS.baja, LIMIT_MSG.baja);
+    takeDailyQuota_("baja_" + Utilities.base64EncodeWebSafe(email).slice(0, 60), DAILY_LIMITS.bajaPorCorreo, LIMIT_MSG.baja);
     const docs = findSubscriptions_(email);
     docs.forEach((name) => firestore_("https://firestore.googleapis.com/v1/" + name, "delete"));
     console.log("Baja por correo: " + docs.length + " suscripción(es) borrada(s).");
   } finally {
     lock.releaseLock();
   }
+  return {};
+}
+
+/* ---------- Solicitud de curso (ventana de compra de cursos.html) ---------- */
+
+function solicitudCurso_(body) {
+  // Campo trampa: solo lo rellenan los robots. Se responde igual sin enviar nada.
+  if (String(body.web || "").trim()) return {};
+  const datos = {
+    nombre: plain_(body.nombre, 60),
+    apellidos: plain_(body.apellidos, 80),
+    email: String(body.email || "").trim().toLowerCase(),
+    telefono: plain_(body.telefono, 20),
+    curso: plain_(body.curso, 120),
+    cursoId: plain_(body.cursoId, 60),
+    precio: plain_(body.precio, 40)
+  };
+  if (!datos.nombre || !datos.apellidos) throw publicErr_("Escribe tu nombre y tus apellidos.");
+  if (!EMAIL_RE.test(datos.email) || datos.email.length > 120) throw publicErr_("Escribe un correo electrónico válido.");
+  if (!/^[0-9 +().\-]{6,20}$/.test(datos.telefono)) throw publicErr_("Escribe un teléfono válido.");
+  if (!datos.curso) throw publicErr_("Falta el curso.");
+  if (body.privacidad !== true) throw publicErr_("Tienes que aceptar la política de privacidad.");
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    takeDailyQuota_("curso", DAILY_LIMITS.curso, LIMIT_MSG.curso);
+    takeDailyQuota_("curso_" + Utilities.base64EncodeWebSafe(datos.email).slice(0, 60), DAILY_LIMITS.cursoPorCorreo, LIMIT_MSG.curso);
+  } finally {
+    lock.releaseLock();
+  }
+  const filas = [
+    ["Curso", datos.curso + (datos.cursoId ? " (" + datos.cursoId + ")" : "")],
+    ["Precio", datos.precio || "—"],
+    ["Nombre", datos.nombre],
+    ["Apellidos", datos.apellidos],
+    ["Correo", datos.email],
+    ["Teléfono", datos.telefono],
+    ["Fecha", Utilities.formatDate(new Date(), "Europe/Madrid", "dd/MM/yyyy HH:mm")]
+  ];
+  const html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#1e1a16">'
+    + "<p>Nueva solicitud de curso desde la web:</p>"
+    + '<table cellpadding="8" cellspacing="0" style="border-collapse:collapse;border:1px solid #ded3c3">'
+    + filas.map((f) => '<tr><th align="left" style="background:#f1e9db;border:1px solid #ded3c3">' + escapeHtml_(f[0])
+      + '</th><td style="border:1px solid #ded3c3">' + escapeHtml_(f[1]) + "</td></tr>").join("")
+    + "</table><p>Responde a este correo para escribir directamente al comprador.</p></div>";
+  MailApp.sendEmail({
+    to: COURSE_TO,
+    subject: "Solicitud del curso «" + datos.curso + "» · Vael de Ginés",
+    body: filas.map((f) => f[0] + ": " + f[1]).join("\n"),
+    htmlBody: html,
+    name: SENDER_NAME,
+    replyTo: datos.email
+  });
   return {};
 }
 
@@ -163,12 +227,12 @@ function firestore_(url, method, payload) {
 }
 
 // Contador por día (hora de Madrid) en las propiedades del script; se llama con el bloqueo cogido.
-function takeDailyQuota_(kind, max) {
+function takeDailyQuota_(kind, max, message) {
   const props = PropertiesService.getScriptProperties();
   const day = Utilities.formatDate(new Date(), "Europe/Madrid", "yyyy-MM-dd");
   const key = "quota_" + kind + "_" + day;
   const used = Number(props.getProperty(key) || 0);
-  if (used >= max) throw publicErr_("Hoy no se pueden procesar más bajas. Escribe a luthier@vaeldegines.com y te daré de baja a mano.");
+  if (used >= max) throw publicErr_(message);
   props.setProperty(key, String(used + 1));
   props.getKeys().forEach((k) => {
     if (k.indexOf("quota_") === 0 && k.slice(-10) < day) props.deleteProperty(k);

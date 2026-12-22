@@ -487,21 +487,18 @@
     });
   });
 
-  /* ---------- Cursos: ventana de compra (datos del comprador → correo del taller) ---------- */
+  /* ---------- Cursos: ventana de compra (datos del comprador → Apps Script de Gmail del taller) ---------- */
   const buyModal = $('#cursoCompra');
   if (buyModal && typeof buyModal.showModal === 'function') {
     const buyForm = $('[data-buy-form]', buyModal);
     const buyNotice = $('.form__success', buyForm);
     const buyDone = $('[data-buy-done]', buyModal);
     const buyDoneText = $('[data-buy-done-text]', buyModal);
-    const buyPay = $('[data-buy-pay]', buyModal);
     const buyField = (name) => buyForm.elements.namedItem(name);
     const fillText = (sel, text) => $$(sel, buyModal).forEach((el) => { el.textContent = text; });
-    const safePay = (url) => {
-      try { return new URL(url).protocol === 'https:' ? url : ''; } catch (e) { return ''; }
-    };
+    const BUY_OK = 'Tu solicitud se ha enviado correctamente.';
+    const BUY_FAIL = 'No se ha podido enviar tu solicitud. Inténtalo de nuevo.';
     let buyOpener = null;
-    let buyPayUrl = '';
 
     const resetBuy = () => {
       buyForm.reset();
@@ -510,7 +507,6 @@
       buyNotice.textContent = '';
       buyNotice.classList.remove('is-error');
       buyDone.hidden = true;
-      buyPay.hidden = true;
     };
 
     $$('[data-curso-compra]').forEach((link) => {
@@ -518,15 +514,13 @@
         e.preventDefault();
         const { curso = '', titulo = '', precio = '', pago = '' } = link.dataset;
         buyOpener = link;
-        buyPayUrl = safePay(pago);
         resetBuy();
         buyField('curso').value = titulo;
         buyField('cursoId').value = curso;
         buyField('precio').value = precio;
-        buyField('_subject').value = 'Solicitud del curso «' + titulo + '» · Vael de Ginés';
         fillText('[data-buy-curso]', titulo);
         fillText('[data-buy-precio]', precio);
-        fillText('[data-buy-accion]', buyPayUrl ? 'Comprar' : 'Solicitar');
+        fillText('[data-buy-accion]', pago ? 'Comprar' : 'Solicitar');
         buyModal.showModal();
         buyField('nombre').focus();
       });
@@ -549,32 +543,36 @@
       buyNotice.classList.remove('is-error');
       buyNotice.textContent = 'Enviando…';
       buyForm.classList.add('is-sent');
+      const value = (name) => String(buyField(name).value || '').trim();
       try {
-        const response = await fetch(buyForm.action, {
+        const endpoint = buyForm.dataset.endpoint || '';
+        if (!/^https:\/\/script\.google\.com\//.test(endpoint)) throw new Error('sin servicio de correo');
+        // text/plain: petición «simple», sin preflight CORS (Apps Script no lo admite).
+        const response = await fetch(endpoint, {
           method: 'POST',
-          body: new FormData(buyForm),
-          headers: { Accept: 'application/json' }
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'solicitudCurso',
+            nombre: value('nombre'),
+            apellidos: value('apellidos'),
+            email: value('email'),
+            telefono: value('telefono'),
+            curso: value('curso'),
+            cursoId: value('cursoId'),
+            precio: value('precio'),
+            privacidad: buyField('privacidad').checked,
+            web: value('web')
+          })
         });
-        const raw = await response.text();
-        let data = {};
-        try { data = JSON.parse(raw); } catch (err) { /* respuesta no JSON */ }
-        if (!response.ok) throw new Error(data.error || data.message || ('HTTP ' + response.status));
-        if (data.success === 'false' || data.error) throw new Error(data.error || data.message || 'No se pudo enviar');
-        const nombre = buyField('nombre').value.trim();
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.ok) throw new Error(data.error || ('HTTP ' + response.status));
         buyForm.hidden = true;
         buyDone.hidden = false;
-        if (buyPayUrl) {
-          buyPay.href = buyPayUrl;
-          buyPay.hidden = false;
-          buyDoneText.textContent = 'Gracias, ' + nombre + '. He recibido tus datos. Completa ahora el pago y, en cuanto lo reciba, te enviaré por correo tu usuario y contraseña del aula.';
-        } else {
-          buyDoneText.textContent = 'Gracias, ' + nombre + '. He recibido tu solicitud. Te escribiré en 24–48 h laborables con los pasos para el pago y tus datos de acceso al aula.';
-        }
+        buyDoneText.textContent = BUY_OK;
         buyDoneText.focus();
       } catch (error) {
-        const reason = error && error.message ? String(error.message) : 'desconocido';
         buyNotice.classList.add('is-error');
-        buyNotice.textContent = 'No se ha podido enviar (' + reason + '). Escríbeme a vaeldeginesweb@gmail.com o llama al +34 609 302 713.';
+        buyNotice.textContent = BUY_FAIL;
         buyNotice.focus();
       } finally {
         button.disabled = false;
