@@ -1,7 +1,8 @@
 /* Aula de alumnos (aula.html). Módulo ES independiente de main.js.
    - Inicio de sesión con Firebase Authentication (las cuentas las crea el taller desde /admin).
    - Ficha del alumno: Firestore alumnos/{uid} → { nombre, email, activo, accesos: { cursoId: { desde, hasta|null } } }.
-   - Vídeos: Firestore cursosContenido/{cursoId} → { videos: [{ titulo, url, descripcion }] }.
+   - Vídeos: Firestore cursosContenido/{cursoId} → { videos: [{ titulo, url, descripcion }], documentos: […] }.
+   - Documentación: se descarga por partes de cursosArchivos/{cursoId}/partes (curso-docs.js).
      Las reglas solo dejan leerlos con acceso vigente; si no, Firestore responde «permission-denied».
    - Las lecciones vistas se recuerdan solo en este navegador (localStorage), sin datos personales. */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
@@ -12,6 +13,7 @@ import { getFirestore, doc, getDoc } from 'https://www.gstatic.com/firebasejs/10
 import { firebaseConfig } from './firebase-config.js';
 import { parseVideo } from './video-embed.js';
 import { createPlayer } from './aula-player.js';
+import { leerDocumentos, descargarDocumento, formatoTamano, extension } from './curso-docs.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const auth = getAuth(initializeApp(firebaseConfig));
@@ -46,6 +48,7 @@ function friendlyError(error) {
   if (code.includes('user-disabled')) return 'Esta cuenta está desactivada. Escribe al taller para reactivarla.';
   if (code.includes('too-many-requests')) return 'Demasiados intentos. Espera unos minutos y vuelve a probar.';
   if (code.includes('permission-denied')) return 'No tienes acceso a este contenido.';
+  if (code.includes('not-found')) return 'Este documento no está disponible ahora mismo. Avisa al taller, por favor.';
   if (/unavailable|network/.test(code)) return 'Sin conexión. Comprueba tu red e inténtalo de nuevo.';
   return 'Ha ocurrido un error inesperado. Inténtalo de nuevo.';
 }
@@ -157,6 +160,38 @@ function pintarLecciones(cursoId, videos, actual) {
   }));
 }
 
+async function descargar(cursoId, d, boton) {
+  const texto = boton.querySelector('.aula-doc__accion');
+  boton.disabled = true;
+  status(`Preparando «${d.titulo}»…`);
+  try {
+    await descargarDocumento(db, cursoId, d, (n, total) => { if (total > 1) texto.textContent = `${Math.round((n / total) * 100)} %`; });
+    status('');
+  } catch (error) {
+    status(friendlyError(error), 'error');
+  } finally {
+    boton.disabled = false;
+    texto.textContent = 'Descargar';
+  }
+}
+
+function pintarDocumentos(cursoId, documentos) {
+  $('[data-curso-docs-wrap]').hidden = !documentos.length;
+  $('[data-curso-docs]').replaceChildren(...documentos.map((d) => {
+    const boton = el('button', { type: 'button', className: 'aula-doc' }, [
+      el('span', { className: 'aula-doc__ext', textContent: (extension(d.nombre) || 'doc').slice(0, 4), ariaHidden: 'true' }),
+      el('span', { className: 'aula-doc__info' }, [
+        el('span', { className: 'aula-doc__titulo', textContent: d.titulo }),
+        el('span', { className: 'aula-doc__meta', textContent: `${d.nombre} · ${formatoTamano(d.tamano)}` })
+      ]),
+      el('span', { className: 'aula-doc__accion', textContent: 'Descargar' })
+    ]);
+    boton.setAttribute('aria-label', `Descargar ${d.titulo} (${formatoTamano(d.tamano)})`);
+    boton.addEventListener('click', () => descargar(cursoId, d, boton));
+    return el('li', {}, [boton]);
+  }));
+}
+
 async function abrirCurso(cursoId) {
   const acceso = accesos.find((a) => a.id === cursoId && a.vigente);
   if (!acceso) { status('No tienes acceso activo a ese curso.', 'error'); location.hash = ''; return; }
@@ -166,6 +201,7 @@ async function abrirCurso(cursoId) {
     const videos = (snap.exists() && Array.isArray(snap.data().videos) ? snap.data().videos : []).filter((v) => v && v.url);
     $('[data-curso-titulo]').textContent = acceso.curso.titulo;
     $('[data-curso-subtitulo]').textContent = acceso.curso.subtitulo || '';
+    pintarDocumentos(cursoId, leerDocumentos(snap.exists() ? snap.data() : null));
     status('');
     show('curso');
     if (!videos.length) {

@@ -80,6 +80,13 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Documentación de cada curso (PDF, planos…) troceada en partes de ≤ 900 KB: { datos: Bytes }.
+    // La lista de documentos va en cursosContenido/{curso}.documentos. Mismo acceso que los vídeos.
+    match /cursosArchivos/{curso}/partes/{parte} {
+      allow read: if isAdmin() || tieneAcceso(curso);
+      allow write: if isAdmin();
+    }
+
     function tieneAcceso(curso) {
       return request.auth != null
         && exists(/databases/$(database)/documents/alumnos/$(request.auth.uid))

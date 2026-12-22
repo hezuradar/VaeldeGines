@@ -2,7 +2,7 @@
 /* Aula de alumnos (aula.html): página privada, fuera del menú y del sitemap (noindex).
    Solo se llega por enlace. El alumno entra con el usuario y la contraseña que le da el taller
    (Firebase Authentication); assets/js/aula.js lee su ficha (alumnos/{uid}) y los vídeos de
-   los cursos que tiene activos (cursosContenido/{id}). Las reglas de Firestore impiden ver
+   los cursos que tiene activos (cursosContenido/{id}), con su documentación descargable. Las reglas de Firestore impiden ver
    los vídeos de un curso sin acceso vigente. Aquí solo va la parte pública de cada curso. */
 const { icons, assetVersion } = require('../layout');
 const cursos = require('../data/cursos');
@@ -66,6 +66,10 @@ module.exports = () => `
           <div class="aula-player" data-curso-player></div>
           <h2 class="aula-curso__leccion" data-curso-leccion></h2>
           <div class="aula-curso__texto text-muted" data-curso-texto></div>
+          <section class="aula-docs" data-curso-docs-wrap aria-labelledby="aula-docs-titulo" hidden>
+            <h2 class="aula__subtitle" id="aula-docs-titulo">Documentación del curso</h2>
+            <ul class="aula-docs__list" data-curso-docs></ul>
+          </section>
         </div>
         <aside class="aula-curso__lista" aria-labelledby="aula-lecciones-titulo">
           <h2 class="aula__subtitle" id="aula-lecciones-titulo">Lecciones <span data-curso-progreso></span></h2>

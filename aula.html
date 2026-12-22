@@ -24,7 +24,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;family=Jost:wght@300;400;500;600&amp;display=swap"></noscript>
-  <link rel="stylesheet" href="assets/css/styles.css?v=e6ada4d3">
+  <link rel="stylesheet" href="assets/css/styles.css?v=f496b050">
   <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
   
 </head>
@@ -109,6 +109,10 @@
           <div class="aula-player" data-curso-player></div>
           <h2 class="aula-curso__leccion" data-curso-leccion></h2>
           <div class="aula-curso__texto text-muted" data-curso-texto></div>
+          <section class="aula-docs" data-curso-docs-wrap aria-labelledby="aula-docs-titulo" hidden>
+            <h2 class="aula__subtitle" id="aula-docs-titulo">Documentación del curso</h2>
+            <ul class="aula-docs__list" data-curso-docs></ul>
+          </section>
         </div>
         <aside class="aula-curso__lista" aria-labelledby="aula-lecciones-titulo">
           <h2 class="aula__subtitle" id="aula-lecciones-titulo">Lecciones <span data-curso-progreso></span></h2>
@@ -121,7 +125,7 @@
   </div>
 </section>
 <script type="application/json" id="aula-cursos">[{"id":"construye-tu-primera-guitarra","titulo":"Construye tu primera guitarra","subtitulo":"proceso completo","imagen":"assets/img/cursos/construye-tu-primera-guitarra-mxxezyww-1.webp","lecciones":1},{"id":"prueba-aula","titulo":"Curso de prueba (borrar)","subtitulo":"","imagen":"assets/img/craft-plane.jpg","lecciones":1}]</script>
-<script type="module" src="assets/js/aula.js?v=6f676632"></script>
+<script type="module" src="assets/js/aula.js?v=aeabbb8c"></script>
 
 </main>
 

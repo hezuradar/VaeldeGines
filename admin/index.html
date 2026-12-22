@@ -1044,6 +1044,13 @@
               <ol class="cu-video-list" id="cu-videos"></ol>
               <button type="button" class="adm-btn adm-btn--ghost" id="cu-video-add">+ Añadir lección</button>
             </fieldset>
+            <fieldset class="adm-field adm-field--wide adm-specs cu-docs">
+              <legend>Documentación <small>Privada: solo la descargan los alumnos con acceso</small></legend>
+              <p class="adm-muted cu-help">PDF, planos, hojas de cálculo, imágenes, ZIP… hasta 20 MB por archivo (no se admiten programas ni páginas web). Se guardan en Firestore, nunca en la web pública. Los archivos nuevos se suben al pulsar «Guardar».</p>
+              <ul class="cu-doc-list" id="cu-docs"></ul>
+              <button type="button" class="adm-btn adm-btn--ghost" id="cu-doc-add">+ Añadir documentos</button>
+              <input type="file" id="cu-doc-file" multiple hidden>
+            </fieldset>
           </div>
         </section>
       </div>

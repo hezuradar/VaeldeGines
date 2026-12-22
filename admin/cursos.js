@@ -1,13 +1,16 @@
 /* Cursos en vídeo: alta, edición y borrado.
    - Ficha pública (título, precio, enlace de compra, foto…) en _tools/data/cursos.json, como el resto
      de la web: cada cambio es un commit y «Publicar web» regenera cursos.html.
-   - Lecciones (enlaces de los vídeos) en Firestore cursosContenido/{id}: nunca en el repositorio,
-     que es público. Solo las leen los administradores y los alumnos con acceso vigente.
+   - Lecciones (enlaces de los vídeos) y lista de documentos en Firestore cursosContenido/{id}: nunca
+     en el repositorio, que es público. Solo las leen los administradores y los alumnos con acceso vigente.
+   - Documentación (PDF, planos…): curso-docs.js; los archivos van troceados en cursosArchivos/{id}/partes.
    El identificador de un curso no cambia: es la clave de los accesos de los alumnos. */
 import { doc, getDoc, setDoc, deleteDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 import { readText, putFile, toBase64, CURSOS_PATH, CURSO_PHOTO_DIR } from './github.js';
 import { addPendingPhoto, photoUrl, commitPhotos, discardPending, deleteCatalogPhotos, isPending } from './fotos.js';
 import { parseVideo } from '../assets/js/video-embed.js';
+import { leerDocumentos } from '../assets/js/curso-docs.js';
+import { initDocs, abrirDocs, validarDocs, subirDocs, borrarQuitados, borrarTodos } from './curso-docs.js';
 
 const $ = (id) => document.getElementById(id);
 const ID = /^[a-z0-9][a-z0-9-]{0,59}$/;
@@ -177,6 +180,7 @@ async function open(item) {
   $('cursoError').textContent = '';
   renderCover();
   renderVideos();
+  abrirDocs(item ? item.id : null, item ? null : []);
   $('cursoEditor').showModal();
   $('cu-titulo').focus();
   if (!item) return;
@@ -187,9 +191,11 @@ async function open(item) {
     if (currentId !== item.id) return;
     videos = snap.exists() && Array.isArray(snap.data().videos) ? snap.data().videos : [];
     renderVideos();
+    abrirDocs(item.id, leerDocumentos(snap.exists() ? snap.data() : null));
   } catch (error) {
-    $('cursoError').textContent = `No se han podido cargar las lecciones: ${ctx.friendlyError(error)}`;
+    $('cursoError').textContent = `No se han podido cargar las lecciones y los documentos: ${ctx.friendlyError(error)}`;
     $('cu-videos').replaceChildren();
+    $('cu-docs').replaceChildren();
   }
 }
 
@@ -206,7 +212,8 @@ function readForm() {
     .map((v) => ({ titulo: String(v.titulo || '').trim().slice(0, 120), url: String(v.url || '').trim(), descripcion: String(v.descripcion || '').trim().slice(0, 2000) }))
     .filter((v) => v.url || v.titulo);
   const mala = lecciones.findIndex((v) => !parseVideo(v.url));
-  if (mala >= 0) throw new Error(`La lección ${mala + 1} no tiene un enlace de vídeo válido (YouTube, Vimeo, Google Drive o .mp4 con https).`);
+  if (mala >= 0) throw new Error(`La lección ${mala + 1} no tiene un enlace de vídeo válido (YouTube, Vimeo o .mp4 con https).`);
+  validarDocs();
   const precio = Number($('cu-precio').value);
   return {
     lecciones,
@@ -250,8 +257,11 @@ async function save(e) {
   $('cu-save').textContent = 'Guardando…';
   try {
     const [foto] = imagen ? await commitPhotos(curso.id, [imagen], CURSO_PHOTO_DIR) : [''];
-    // Primero las lecciones (privadas) y después la ficha pública, que dispara la publicación.
-    await setDoc(doc(ctx.db, 'cursosContenido', curso.id), { videos: lecciones, actualizado: serverTimestamp() });
+    // Primero los documentos y las lecciones (privados) y después la ficha pública, que dispara la publicación.
+    const documentos = await subirDocs(curso.id, (n, total) => { $('cu-save').textContent = `Subiendo documentos ${n}/${total}…`; });
+    $('cu-save').textContent = 'Guardando…';
+    await setDoc(doc(ctx.db, 'cursosContenido', curso.id), { videos: lecciones, documentos, actualizado: serverTimestamp() });
+    await borrarQuitados(curso.id);
     const record = { ...curso, imagen: foto || '' };
     await updateCursos((latest) => (latest.some((c) => c.id === record.id)
       ? latest.map((c) => (c.id === record.id ? record : c))
@@ -272,9 +282,11 @@ async function save(e) {
 }
 
 async function del(c) {
-  if (!window.confirm(`¿Borrar el curso «${c.titulo}»? Sus lecciones dejarán de verse en el aula de todos los alumnos.`)) return;
+  if (!window.confirm(`¿Borrar el curso «${c.titulo}»? Sus lecciones y documentos dejarán de verse en el aula de todos los alumnos.`)) return;
   try {
     await updateCursos((latest) => latest.filter((x) => x.id !== c.id), `Panel: borra el curso ${c.titulo}`);
+    const contenido = await getDoc(doc(ctx.db, 'cursosContenido', c.id));
+    await borrarTodos(c.id, leerDocumentos(contenido.exists() ? contenido.data() : null));
     await deleteDoc(doc(ctx.db, 'cursosContenido', c.id));
     await deleteCatalogPhotos([c.imagen].filter(Boolean), c.id, CURSO_PHOTO_DIR).catch(() => {});
     if ($('cursoEditor').open) $('cursoEditor').close();
@@ -296,6 +308,7 @@ function selectTab(name) {
 
 export function initCursos(context) {
   ctx = context;
+  initDocs(context);
   $('aulaLink').href = new URL('../aula.html', window.location.href).href;
   document.querySelectorAll('[data-cu-tab]').forEach((t) => t.addEventListener('click', () => selectTab(t.dataset.cuTab)));
   $('cursoForm').addEventListener('submit', save);

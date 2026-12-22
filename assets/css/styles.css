@@ -2640,6 +2640,17 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 .aula-player__error { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--paper); }
 .aula-curso__leccion { font-family: var(--serif); font-weight: 500; font-size: 1.7rem; margin: 24px 0 10px; }
 .aula-curso__texto p { margin-bottom: 12px; line-height: 1.75; max-width: 70ch; }
+.aula-docs { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+.aula-docs__list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.aula-doc { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 64px; padding: 12px 16px; background: var(--cream); border: 1px solid var(--line); text-align: left; color: var(--ink); cursor: pointer; transition: background var(--fast), border-color var(--fast); }
+.aula-doc:hover { background: var(--paper-warm); border-color: var(--brass); }
+.aula-doc:focus-visible { outline: 2px solid var(--brass-ink); outline-offset: 2px; }
+.aula-doc:disabled { cursor: progress; opacity: .75; }
+.aula-doc__ext { flex: none; display: grid; place-items: center; width: 44px; height: 44px; background: var(--ink); color: var(--brass-light); font: 600 11px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.aula-doc__info { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.aula-doc__titulo { font-size: 15px; font-weight: 500; }
+.aula-doc__meta { font-size: 12.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+.aula-doc__accion { flex: none; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brass-ink); }
 .aula-curso__lista { position: sticky; top: 100px; padding: 24px; background: var(--cream); border: 1px solid var(--line); }
 .aula-curso__lista ol { display: grid; gap: 4px; max-height: 60vh; overflow-y: auto; }
 .aula-leccion { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 48px; padding: 10px 12px; background: none; border: 0; border-left: 2px solid transparent; text-align: left; font-size: 13.5px; color: var(--ink-2); cursor: pointer; transition: background var(--fast), border-color var(--fast); }

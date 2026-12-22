@@ -688,6 +688,14 @@ textarea { resize: vertical; }
 .cu-video__tipo.is-error { color: var(--danger); }
 .cu-video__tools { display: flex; flex-direction: column; gap: 4px; }
 .cu-video__tools .adm-btn { min-width: 34px; padding: 5px 8px; }
+.cu-doc-list { display: grid; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+.cu-doc { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+.cu-doc.is-pending { border-style: dashed; }
+.cu-doc__ext { display: grid; place-items: center; height: 46px; border-radius: 4px; background: var(--brass-ink); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.cu-doc__info { display: grid; gap: 4px; min-width: 0; }
+.cu-doc__meta { font-size: 12px; overflow-wrap: anywhere; }
+.cu-doc__tools { display: flex; gap: 4px; align-items: center; }
+.cu-doc__tools .adm-btn--ghost { min-width: 34px; padding: 5px 8px; }
 .cu-inline { display: flex; gap: 8px; }
 .cu-inline input { flex: 1; min-width: 0; }
 .cu-credenciales { width: 100%; margin-top: 12px; font: 13px/1.5 ui-monospace, Consolas, monospace; resize: vertical; }
@@ -704,6 +712,8 @@ textarea { resize: vertical; }
   .cu-video__fields { grid-template-columns: 1fr; }
   .cu-video__tipo { grid-column: 1; }
   .cu-video__tools { flex-direction: row; }
+  .cu-doc { grid-template-columns: 40px minmax(0, 1fr); }
+  .cu-doc__tools { grid-column: 1 / -1; justify-content: flex-end; }
 }
 .al-chips .nl-tag { margin-left: 0; font-size: 11px; letter-spacing: .02em; text-transform: none; }
 #cursoEditor .adm-editor, #alumnoEditor .adm-editor { grid-template-columns: 1fr; }
