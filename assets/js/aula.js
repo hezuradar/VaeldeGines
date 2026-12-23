@@ -15,6 +15,9 @@ import { parseVideo } from './video-embed.js';
 import { createPlayer } from './aula-player.js';
 import { leerDocumentos, descargarDocumento, formatoTamano, extension } from './curso-docs.js';
 import { initResena } from './aula-resena.js';
+import { initBloqueo } from './aula-bloqueo.js';
+
+initBloqueo();
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const auth = getAuth(initializeApp(firebaseConfig));
