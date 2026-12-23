@@ -299,7 +299,7 @@
     "valor": "Ébano"
    }
   ],
-  "disponibilidad": "encargo",
+  "disponibilidad": "vendido",
   "orden": 6,
   "publicado": true,
   "novedad": false,
@@ -320,7 +320,7 @@
    "assets/img/catalogo/green-skate-mxtbv816-7.webp",
    "assets/img/catalogo/green-skate-mxtbv816-8.webp"
   ],
-  "actualizado": "2026-12-18T18:34:52.197Z"
+  "actualizado": "2026-12-23T16:10:37.282Z"
  },
  {
   "slug": "laud-de-picos",
