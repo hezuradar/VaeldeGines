@@ -248,7 +248,7 @@
     "valor": "Goma laca"
    }
   ],
-  "disponibilidad": "encargo",
+  "disponibilidad": "vendido",
   "orden": 5,
   "publicado": true,
   "novedad": false,
@@ -269,7 +269,7 @@
    "assets/img/catalogo/artemisa-mxterk60-7.webp",
    "assets/img/catalogo/artemisa-mxterk60-8.webp"
   ],
-  "actualizado": "2026-12-18T19:55:59.583Z"
+  "actualizado": "2026-12-23T16:09:36.237Z"
  },
  {
   "slug": "green-skate",
