@@ -130,8 +130,8 @@ ${pageHero({
   title: 'El oficio del luthier,<br><em>lección a lección.</em>',
   text: '<p>Cursos grabados en el taller de Los Alcázares: técnicas de construcción, maderas, acabados y todo lo que he aprendido en más de diez años de oficio. Míralos a tu ritmo, tantas veces como quieras.</p>',
   actions: `<a class="btn" href="#cursos">Ver los cursos ${icons.arrow}</a><a class="link-arrow" href="#como-funciona">Cómo funciona ${icons.arrow}</a>`,
-  image: 'assets/img/craft-hands.jpg',
-  alt: 'Manos del luthier trabajando la madera de una guitarra en el taller',
+  image: 'assets/img/cursos-hero.jpg',
+  alt: 'Pared de herramientas del taller de Vael de Ginés: martillos, cepillos de luthier y la placa de madera con el logotipo',
   caption: 'Formación · Con Ginés Martínez'
 })}
 
