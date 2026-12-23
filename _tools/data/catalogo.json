@@ -138,7 +138,7 @@
     "valor": "Goma laca"
    }
   ],
-  "disponibilidad": "encargo",
+  "disponibilidad": "vendido",
   "orden": 2,
   "publicado": true,
   "novedad": false,
@@ -160,7 +160,7 @@
    "assets/img/catalogo/freya-mxtdi2rx-8.webp",
    "assets/img/catalogo/freya-mxtdi2rx-9.webp"
   ],
-  "actualizado": "2026-12-18T19:20:40.581Z"
+  "actualizado": "2026-12-23T15:50:21.912Z"
  },
  {
   "slug": "camino",
