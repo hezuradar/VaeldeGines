@@ -194,7 +194,7 @@
     "valor": "Goma laca a muñequilla"
    }
   ],
-  "disponibilidad": "encargo",
+  "disponibilidad": "vendido",
   "orden": 3,
   "publicado": true,
   "novedad": false,
@@ -214,7 +214,7 @@
    "assets/img/catalogo/camino-mxtdvelc-6.webp",
    "assets/img/catalogo/camino-mxtdvelc-7.webp"
   ],
-  "actualizado": "2026-12-18T19:30:58.396Z"
+  "actualizado": "2026-12-23T15:56:57.190Z"
  },
  {
   "slug": "artemisa",
