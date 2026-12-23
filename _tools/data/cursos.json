@@ -25,22 +25,5 @@
   "publicado": true,
   "actualizado": "2026-12-22T20:33:42.771Z",
   "imagen": "assets/img/cursos/barnizado-guitarras-aceite-mxz3hyvi-1.webp"
- },
- {
-  "id": "prueba-aula",
-  "titulo": "Curso de prueba (borrar)",
-  "subtitulo": "",
-  "descripcion": "",
-  "nivel": "Intermedio",
-  "duracion": "1",
-  "lecciones": 1,
-  "precio": 90,
-  "precioTexto": "",
-  "enlacePago": "",
-  "incluye": [],
-  "orden": 1,
-  "publicado": true,
-  "actualizado": "2026-12-22T15:53:08.475Z",
-  "imagen": ""
  }
 ]
