@@ -16,6 +16,7 @@ import { createPlayer } from './aula-player.js';
 import { leerDocumentos, descargarDocumento, formatoTamano, extension } from './curso-docs.js';
 import { initResena } from './aula-resena.js';
 import { initBloqueo } from './aula-bloqueo.js';
+import { crearCentinela } from './aula-centinela.js';
 
 initBloqueo();
 
@@ -134,13 +135,33 @@ function vaciarReproductor(...contenido) {
   $('[data-curso-player]').replaceChildren(...contenido);
 }
 
-function reproducir(cursoId, videos, index) {
+// Con las herramientas del navegador abiertas no hay vídeo en la página: al cerrarlas vuelve por donde iba.
+const AVISO_HERRAMIENTAS = 'Cierra las herramientas del navegador para seguir viendo la lección.';
+let leccion = null;           // { cursoId, videos, index, desde } de la lección abierta
+let cursoEnEspera = false;    // se intentó abrir un curso con las herramientas abiertas
+const centinela = crearCentinela((abiertas) => {
+  if (abiertas) {
+    if (!leccion) return;
+    if (player) leccion = { ...leccion, desde: player.time() };
+    mostrarAvisoHerramientas();
+  } else if (cursoEnEspera) route();
+  else if (leccion) reproducir(leccion.cursoId, leccion.videos, leccion.index, leccion.desde);
+});
+
+function mostrarAvisoHerramientas() {
+  vaciarReproductor(el('p', { className: 'aula-player__error', textContent: AVISO_HERRAMIENTAS }));
+}
+
+function reproducir(cursoId, videos, index, desde = 0) {
+  leccion = { cursoId, videos, index, desde };
   const v = videos[index];
   const video = parseVideo(v.url);
   const titulo = v.titulo || `Lección ${index + 1}`;
-  if (video) {
+  if (centinela.abiertas()) {
+    mostrarAvisoHerramientas();
+  } else if (video) {
     vaciarReproductor();
-    player = createPlayer(video, titulo);
+    player = createPlayer(video, titulo, desde);
     $('[data-curso-player]').append(player.element);
   } else {
     vaciarReproductor(el('p', { className: 'aula-player__error', textContent: 'Este vídeo no está disponible ahora mismo. Avisa al taller, por favor.' }));
@@ -202,6 +223,13 @@ async function abrirCurso(cursoId) {
   const acceso = accesos.find((a) => a.id === cursoId && a.vigente);
   if (!acceso) { status('No tienes acceso activo a ese curso.', 'error'); location.hash = ''; return; }
   status('Cargando el curso…');
+  await centinela.lista;
+  if (centinela.abiertas()) {   // ni siquiera se piden los enlaces
+    cursoEnEspera = true;
+    renderPerfil();
+    status(AVISO_HERRAMIENTAS, 'error');
+    return;
+  }
   try {
     const snap = await getDoc(doc(db, 'cursosContenido', cursoId));
     const videos = (snap.exists() && Array.isArray(snap.data().videos) ? snap.data().videos : []).filter((v) => v && v.url);
@@ -212,6 +240,7 @@ async function abrirCurso(cursoId) {
     status('');
     show('curso');
     if (!videos.length) {
+      leccion = null;
       vaciarReproductor(el('p', { className: 'aula-player__error', textContent: 'Las lecciones de este curso se están preparando. Vuelve pronto.' }));
       $('[data-curso-leccion]').textContent = '';
       $('[data-curso-texto]').replaceChildren();
@@ -229,9 +258,11 @@ async function abrirCurso(cursoId) {
 }
 
 function route() {
+  cursoEnEspera = false;
   if (!auth.currentUser) return;
   const match = location.hash.match(/^#curso\/([a-z0-9-]+)$/);
   if (match) { abrirCurso(match[1]); return; }
+  leccion = null;
   vaciarReproductor();   // para el vídeo al volver
   renderPerfil();
 }
@@ -241,6 +272,9 @@ function route() {
 onAuthStateChanged(auth, async (user) => {
   alumno = null;
   accesos = [];
+  leccion = null;
+  cursoEnEspera = false;
+  vaciarReproductor();
   if (!user) { show('login'); return; }
   show('cargando');
   try {

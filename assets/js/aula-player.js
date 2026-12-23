@@ -209,9 +209,10 @@ function buildUi(title) {
  * Crea el reproductor del aula para un vídeo ya validado con parseVideo().
  * @param {{tipo: string, id?: string, hash?: string, src?: string}} video
  * @param {string} title Título de la lección (accesible y en la portada).
- * @returns {{element: HTMLElement, destroy: () => void}}
+ * @param {number} [desde] Segundo en el que empieza al pulsar reproducir.
+ * @returns {{element: HTMLElement, time: () => number, destroy: () => void}}
  */
-export function createPlayer(video, title) {
+export function createPlayer(video, title, desde = 0) {
   const ui = buildUi(title);
   const { root } = ui;
   const canFull = Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
@@ -219,6 +220,7 @@ export function createPlayer(video, title) {
 
   let state = 'cover';      // cover | playing | paused | buffering | ended
   let started = false;
+  let pendiente = desde;    // salto al punto guardado, en la primera reproducción
   let seeking = false;
   let muted = false;
   let timer = 0;
@@ -242,7 +244,10 @@ export function createPlayer(video, title) {
 
   const setState = (value) => {
     state = value;
-    if (value === 'playing') started = true;
+    if (value === 'playing') {
+      started = true;
+      if (pendiente > 0) { engine.seek(pendiente); pendiente = 0; }
+    }
     if (value === 'ended') started = false;
     const playing = value === 'playing' || value === 'buffering';
     root.classList.toggle('is-cover', !started);
@@ -344,6 +349,7 @@ export function createPlayer(video, title) {
 
   return {
     element: root,
+    time: () => pendiente || engine.time(),
     destroy: () => {
       clearInterval(timer);
       clearTimeout(hideTimer);
