@@ -629,7 +629,7 @@
   "label": "Instrumentos de folclore",
   "price": 0,
   "priceLabel": "Desde 0 €",
-  "mostrarPrecio": true,
+  "mostrarPrecio": false,
   "desc": "",
   "subtitle": "",
   "specs": [
@@ -674,6 +674,6 @@
    "assets/img/catalogo/guitarro-tenor-my7okxdw-9.webp",
    "assets/img/catalogo/guitarro-tenor-my7okxdw-10.webp"
   ],
-  "actualizado": "2026-12-28T19:39:35.843Z"
+  "actualizado": "2026-12-28T19:40:54.187Z"
  }
 ]
