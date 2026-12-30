@@ -630,8 +630,8 @@
   "price": 0,
   "priceLabel": "Desde 0 €",
   "mostrarPrecio": false,
-  "desc": "",
-  "subtitle": "",
+  "desc": "Guitarro tenor de inspiración valenciana, construido con olivo, pino y jinjolero. Una combinación de maderas de gran personalidad que une la estética tradicional con un sonido potente, limpio y lleno de matices.",
+  "subtitle": "La esencia del Campo de Requena en un instrumento de carácter propio.",
   "specs": [
    {
     "nombre": "Tapa",
@@ -658,7 +658,7 @@
   "orden": 12,
   "publicado": true,
   "novedad": false,
-  "descripcion": "",
+  "descripcion": "Este guitarro tenor toma como referencia los instrumentos tradicionales del Campo de Requena, una expresión singular de la cultura musical valenciana. Su construcción busca conservar el carácter de estos instrumentos populares, incorporando una cuidada selección de maderas que le confieren una identidad visual y sonora propia.\n\nLos fondos y aros de olivo muestran unas vetas y tonalidades naturales que hacen de cada instrumento una pieza única. La tapa de pino aporta sencillez y equilibrio al conjunto, mientras que el mástil, también de pino, está terminado siguiendo la técnica tradicional de pintura con almagra.\n\nUno de sus rasgos más distintivos es el uso de jinjolero en el diapasón y la pala. Sus tonalidades cálidas, entre rojos y amarillos, aportan un contraste muy particular con los matices del olivo y evocan la estética de los instrumentos tradicionales de la zona.\n\nEl acabado al aceite ultra hidrofóbico protege la madera y realza su belleza natural, respetando la textura y personalidad de cada material.\n\nEl resultado es un guitarro tenor con una estética muy característica y una voz propia: potente, limpia y con todo el carácter de la tradición valenciana.",
   "video": "",
   "videoTitle": "",
   "image": "assets/img/catalogo/guitarro-tenor-my7okxdw-1.webp",
@@ -674,6 +674,6 @@
    "assets/img/catalogo/guitarro-tenor-my7okxdw-9.webp",
    "assets/img/catalogo/guitarro-tenor-my7okxdw-10.webp"
   ],
-  "actualizado": "2026-12-28T19:40:54.187Z"
+  "actualizado": "2026-12-30T18:56:03.648Z"
  }
 ]
