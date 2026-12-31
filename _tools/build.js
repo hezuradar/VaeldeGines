@@ -14,7 +14,7 @@ const instruments = require('./data/instruments');
 const { fileOf: instrumentFile } = instruments;
 const { CATEGORIES } = products;
 const { optimizeImages } = require('./images');
-const { buildHtaccess, buildRedirectStubs } = require('./redirects');
+const { buildHtaccess, buildRedirectStubs, stubHtml, MENTORIA } = require('./redirects');
 
 // Ruta en la que se sirve la web: «/» con dominio propio, «/VaeldeGines/» en hezuradar.github.io.
 const SITE_BASE = `${(process.env.SITE_BASE || '').replace(/\/+$/, '')}/`;
@@ -177,9 +177,8 @@ const pages = [
   { file: 'luthier.html', active: 'taller', title: 'El taller y el luthier · Vael de Ginés', description: 'Conoce a Ginés Martínez, luthier artesanal en Los Alcázares (Murcia), su proceso de trabajo y sus reconocimientos.', body: require('./pages/luthier'), jsonLd: [business], priority: '0.8' },
   { file: 'tienda.html', active: 'tienda', title: 'Catálogo de instrumentos y maderas · Vael de Ginés', description: 'Catálogo del taller: guitarras de autor, instrumentos de folclore, maderas seleccionadas, libros y mentoría.', body: require('./pages/tienda'), priority: '0.8' },
   { file: 'blog.html', active: 'blog', title: 'Blog · Cuaderno del taller · Vael de Ginés', description: 'Artículos sobre maderas, luthería, guitarras artesanales y cuidados del instrumento, escritos desde el taller de Vael de Ginés.', body: require('./pages/blog'), priority: '0.7' },
-  { file: 'cursos.html', active: 'cursos', title: 'Cursos de luthería en vídeo · Vael de Ginés', description: 'Cursos en vídeo grabados en el taller: técnicas de construcción, maderas y acabados con Ginés Martínez. Míralos a tu ritmo desde tu aula.', body: require('./pages/cursos'), priority: '0.7' },
+  { file: 'cursos.html', active: 'cursos', title: 'Cursos y mentoría de luthería · Vael de Ginés', description: 'Cursos de luthería en vídeo grabados en el taller y mentoría 1:1 por videoconferencia con Ginés Martínez: 45 € la sesión o 400 € el pack de diez.', body: require('./pages/cursos'), priority: '0.7' },
   { file: 'aula.html', active: 'cursos', title: 'Aula de alumnos · Vael de Ginés', description: 'Acceso privado de los alumnos a los cursos en vídeo de Vael de Ginés.', body: require('./pages/aula'), noindex: true, sitemap: false },
-  { file: 'mentoria.html', active: 'mentoria', title: 'Mentoría y consultoría · Vael de Ginés', description: 'Sesiones de mentoría 1:1 sobre luthería, artesanía y negocio. 45 € por sesión o 400 € el pack de diez.', body: require('./pages/mentoria'), priority: '0.7' },
   { file: 'podcast.html', active: 'podcast', title: 'La cabaña del luthier · Podcast · Vael de Ginés', description: 'Podcast de Vael de Ginés: conversaciones sobre luthería, artesanía y música con luthiers, músicos y artesanos.', body: require('./pages/podcast'), priority: '0.6' },
   { file: 'contacto.html', active: 'contacto', title: 'Contacto · Vael de Ginés', description: 'Escríbeme para hablar de tu guitarra personalizada, un instrumento de folclore o una visita al taller en Los Alcázares.', body: require('./pages/contacto'), jsonLd: [business], priority: '0.8' },
   { file: 'legal.html', active: 'legal', title: 'Aviso legal, privacidad y cookies · Vael de Ginés', description: 'Información legal, política de privacidad, cookies y condiciones de devolución y garantía de Vael de Ginés.', body: require('./pages/legal'), priority: '0.2' },
@@ -194,7 +193,7 @@ const pages = [
 
   ...products.map((p) => ({
     file: productFile(p),
-    active: p.slug === 'mentoria' ? 'mentoria' : (p.cat === 'guitarras' ? 'guitarras' : 'tienda'),
+    active: p.slug === 'mentoria' ? 'cursos' : (p.cat === 'guitarras' ? 'guitarras' : 'tienda'),
     title: titleFor(`${p.name} · ${p.label}`), description: describe(`${p.name}: ${p.desc} ${p.subtitle}`),
     body: productPage(p), image: p.image, type: 'product', priority: '0.8',
     waText: `Hola, me interesa ${p.name} (${p.label}). ¿Podemos hablar?`,
@@ -229,6 +228,7 @@ function linkTargets() {
   const listed = pages.filter((p) => p.sitemap !== false);
   return [
     ...listed.filter((p) => !p.type).map((p) => ({ grupo: 'Páginas de la web', titulo: p.file === 'index.html' ? 'Inicio' : short(p.title), url: p.file })),
+    { grupo: 'Páginas de la web', titulo: 'Mentoría y consultoría', url: MENTORIA },
     ...products.map((p) => ({ grupo: 'Guitarras y productos', titulo: `${plain(p.name)} · ${plain(p.label)}`, url: productFile(p) })),
     ...instruments.map((i) => ({ grupo: 'Instrumentos de folclore', titulo: plain(i.name), url: instrumentFile(i) })),
     ...articles.map((a) => ({ grupo: 'Blog', titulo: plain(a.title), url: a.file })),
@@ -285,6 +285,7 @@ write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /_tools/\nDisallow: /adm
 write('.htaccess', buildHtaccess(articles));
 write('firebase.json', `${JSON.stringify({ firestore: { rules: 'firestore.rules' } }, null, 2)}\n`);
 writeAdminFiles();
+write('mentoria.html', stubHtml('mentoria.html', MENTORIA));
 // Solo al publicar en GitHub Pages (en local no hacen falta y llenarían el repositorio de carpetas).
 if (process.env.GENERAR_REDIRECCIONES === '1') {
   writeRedirectStubs();

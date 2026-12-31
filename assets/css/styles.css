@@ -626,6 +626,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
   text-transform: uppercase;
   color: var(--muted);
 }
+.section--dark .split__caption { color: rgba(248,244,236,.68); }
 .split__body .h2 { margin-bottom: 22px; }
 .split__body p + p { margin-top: 16px; }
 .split__signature {

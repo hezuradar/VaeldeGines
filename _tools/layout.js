@@ -54,8 +54,7 @@ const navItems = [
   ['guitarras.html', 'Guitarras', 'guitarras'],
   ['instrumentos.html', 'Instrumentos', 'instrumentos'],
   ['luthier.html', 'El taller', 'taller'],
-  ['mentoria.html', 'Mentoría', 'mentoria'],
-  ['cursos.html', 'Cursos', 'cursos'],
+  ['cursos.html', 'Cursos / Mentoría', 'cursos'],
   ['podcast.html', 'Podcast', 'podcast'],
   ['blog.html', 'Blog', 'blog'],
   ['tienda.html', 'Tienda', 'tienda'],
@@ -129,8 +128,8 @@ function footer() {
             <a href="luthier.html">Sobre el luthier</a>
             <a href="luthier.html#proceso">Proceso artesanal</a>
             <a href="luthier.html#reconocimientos">Reconocimientos</a>
-            <a href="mentoria.html">Mentoría</a>
             <a href="cursos.html">Cursos en vídeo</a>
+            <a href="cursos.html#mentoria">Mentoría</a>
             <a href="podcast.html">La cabaña del luthier</a>
             <a href="blog.html">Blog</a>
           </div>

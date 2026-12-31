@@ -1,11 +1,12 @@
 'use strict';
-/* Página pública de cursos (cursos.html). Los datos salen de _tools/data/cursos.json (panel «Cursos»).
+/* Página «Cursos y mentoría» (cursos.html): primero los cursos y después la mentoría (pages/mentoria.js). Los datos salen de _tools/data/cursos.json (panel «Cursos»).
    El botón de cada curso abre una ventana con los datos del comprador, que llegan por correo al taller;
    si el curso tiene enlace de pago (Stripe, PayPal…), después se ofrece el pago. El acceso al aula lo activa el taller desde el panel. */
 const fs = require('fs');
 const path = require('path');
-const { contactUrl, icons, pageHero, ctaBand, assetVersion } = require('../layout');
+const { contactUrl, icons, pageHero, assetVersion } = require('../layout');
 const cursos = require('../data/cursos');
+const mentoria = require('./mentoria');
 
 const num = (i) => String(i + 1).padStart(2, '0');
 
@@ -126,14 +127,25 @@ const list = cursos.length
 
 module.exports = `
 ${pageHero({
-  eyebrow: 'Cursos en vídeo',
+  eyebrow: 'Cursos y mentoría',
   title: 'El oficio del luthier,<br><em>lección a lección.</em>',
-  text: '<p>Cursos grabados en el taller de Los Alcázares: técnicas de construcción, maderas, acabados y todo lo que he aprendido en más de diez años de oficio. Míralos a tu ritmo, tantas veces como quieras.</p>',
-  actions: `<a class="btn" href="#cursos">Ver los cursos ${icons.arrow}</a><a class="link-arrow" href="#como-funciona">Cómo funciona ${icons.arrow}</a>`,
+  text: '<p>Cursos grabados en el taller de Los Alcázares: técnicas de construcción, maderas, acabados y todo lo que he aprendido en más de diez años de oficio. Míralos a tu ritmo, tantas veces como quieras. Y si prefieres resolver tus dudas en directo, tienes la mentoría 1:1 por videoconferencia.</p>',
+  actions: `<a class="btn" href="#cursos">Ver los cursos ${icons.arrow}</a><a class="link-arrow" href="#mentoria">Ver la mentoría ${icons.arrow}</a>`,
   image: 'assets/img/cursos-hero.jpg',
   alt: 'Pared de herramientas del taller de Vael de Ginés: martillos, cepillos de luthier y la placa de madera con el logotipo',
   caption: 'Formación · Con Ginés Martínez'
 })}
+
+<nav class="subnav" data-subnav aria-label="Secciones de cursos y mentoría">
+  <div class="container subnav__inner">
+    <a href="#cursos">Cursos</a>
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#mentoria">Mentoría</a>
+    <a href="#sesiones">Las sesiones</a>
+    <a href="#reserva">Precios y reserva</a>
+    <a href="#preguntas">Preguntas</a>
+  </div>
+</nav>
 
 <section class="section" id="cursos">
   <div class="container">
@@ -161,12 +173,7 @@ ${pageHero({
   </div>
 </section>
 
-${ctaBand({
-  title: '¿Buscas algo más personal?',
-  text: 'Si prefieres resolver dudas en directo, la mentoría 1:1 por videoconferencia es tu sitio.',
-  primary: `<a class="btn btn--light" href="mentoria.html">Ver la mentoría ${icons.arrow}</a>`,
-  secondary: `<a class="btn btn--ghost-light" href="${contactUrl('Cursos')}">Escríbeme</a>`
-})}
+${mentoria}
 ${cursos.length ? buyModal : ''}
 ${cursos.length ? `<script src="assets/js/cursos-resenas.js?v=${assetVersion('assets/js/cursos-resenas.js')}" defer></script>` : ''}
 `;

@@ -1,22 +1,28 @@
 'use strict';
-const { contactUrl, icons, pageHero, ctaBand } = require('../layout');
+/* Bloque de mentoría de la página «Cursos y mentoría» (cursos.html#mentoria); lo inserta _tools/pages/cursos.js.
+   La antigua mentoria.html redirige aquí (_tools/redirects.js). */
+const { contactUrl, icons, ctaBand } = require('../layout');
 
 module.exports = `
-${pageHero({
-  eyebrow: 'Mentoría y consultoría',
-  title: 'Aprende el oficio<br><em>con quien lo vive.</em>',
-  text: '¿Quieres mejorar en el campo de la luthería o la artesanía? ¿No sabes por dónde empezar? ¿Te preguntas si es posible emprender y vivir de ello? Con más de 10 años de experiencia en el sector, pongo todo mi conocimiento a tu servicio.',
-  actions: `<a class="btn" href="#reserva">Reservar una sesión ${icons.arrow}</a><a class="link-arrow" href="#sesiones">Ver las modalidades ${icons.arrow}</a>`,
-  image: 'assets/img/mentoria.png',
-  alt: 'Ginés Martínez explicando la construcción de instrumentos en una demostración',
-  caption: 'Mentoría 1:1 · Con Ginés Martínez',
-  portrait: false
-})}
+<section class="section section--dark" id="mentoria">
+  <div class="container split split--media-right">
+    <div class="split__body reveal">
+      <p class="eyebrow">Mentoría y consultoría</p>
+      <h2 class="h2">Aprende el oficio<br><em>con quien lo vive.</em></h2>
+      <p>¿Quieres mejorar en el campo de la luthería o la artesanía? ¿No sabes por dónde empezar? ¿Te preguntas si es posible emprender y vivir de ello? Con más de 10 años de experiencia en el sector, pongo todo mi conocimiento a tu servicio.</p>
+      <div class="page-hero__actions"><a class="btn btn--light" href="#reserva">Reservar una sesión ${icons.arrow}</a><a class="btn btn--ghost-light" href="#sesiones">Cómo son las sesiones</a></div>
+    </div>
+    <div class="split__media split__media--wide reveal" data-delay="1">
+      <img src="assets/img/mentoria.png" alt="Ginés Martínez explicando la construcción de instrumentos en una demostración" loading="lazy">
+      <p class="split__caption">Mentoría 1:1 · Con Ginés Martínez</p>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="sesiones">
   <div class="container split">
     <div class="split__body reveal">
-      <p class="eyebrow">Cómo funciona</p>
+      <p class="eyebrow">Las sesiones</p>
       <h2 class="h2">Una hora para resolver<br><em>lo que te bloquea.</em></h2>
       <p class="lead">Las sesiones de mentoría y consultoría tienen una duración de 1 hora y se realizan a través de una plataforma de videoconferencia.</p>
       <p class="text-muted">Todas las sesiones podrán ser grabadas y, si lo deseas, se te enviará una copia del vídeo para que puedas verlo tantas veces como quieras.</p>
@@ -107,11 +113,11 @@ ${pageHero({
   </div>
 </section>
 
-<section class="section section--cream">
+<section class="section section--cream" id="preguntas">
   <div class="container">
     <div class="section-head section-head--center">
       <div class="section-head__body">
-        <p class="eyebrow eyebrow--center">Preguntas frecuentes</p>
+        <p class="eyebrow eyebrow--center">Preguntas sobre la mentoría</p>
         <h2 class="h2">Antes de <em>reservar.</em></h2>
       </div>
     </div>

@@ -87,7 +87,7 @@ ${ctaBand({
   title: '¿Tienes una historia<br><em>que contar?</em>',
   text: 'Si eres luthier, músico o artesano y crees que tu trabajo merece una conversación, escríbeme. El podcast también se construye con las propuestas de quien escucha.',
   primary: `<a class="btn btn--light" href="${contactUrl('Podcast', 'Propuesta de episodio')}">Proponer un episodio ${icons.arrow}</a>`,
-  secondary: `<a class="btn btn--ghost-light" href="mentoria.html">Conocer la mentoría</a>`,
+  secondary: `<a class="btn btn--ghost-light" href="cursos.html#mentoria">Conocer la mentoría</a>`,
   image: 'assets/img/workshop-3.jpg'
 })}
 `;

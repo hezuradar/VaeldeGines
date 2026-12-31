@@ -31,13 +31,8 @@
  },
  {
   "grupo": "Páginas de la web",
-  "titulo": "Cursos de luthería en vídeo",
+  "titulo": "Cursos y mentoría de luthería",
   "url": "cursos.html"
- },
- {
-  "grupo": "Páginas de la web",
-  "titulo": "Mentoría y consultoría",
-  "url": "mentoria.html"
  },
  {
   "grupo": "Páginas de la web",
@@ -53,6 +48,11 @@
   "grupo": "Páginas de la web",
   "titulo": "Aviso legal, privacidad y cookies",
   "url": "legal.html"
+ },
+ {
+  "grupo": "Páginas de la web",
+  "titulo": "Mentoría y consultoría",
+  "url": "cursos.html#mentoria"
  },
  {
   "grupo": "Guitarras y productos",

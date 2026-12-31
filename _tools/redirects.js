@@ -12,7 +12,7 @@ const STATIC_REDIRECTS = [
   ['guitarra-artesanal-murcia/?', 'guitarras.html'],
   ['guitarras-de-luthier-murcia/?', 'guitarras.html'],
   ['instrumentos-de-folclore/?', 'instrumentos.html'],
-  ['mentoria/?', 'mentoria.html'],
+  ['mentoria(\\.html|/)?', 'cursos.html#mentoria'],
   ['podcast/?', 'podcast.html'],
   ['la-cabana-del-luthier[^/]*/?', 'podcast.html'],
   ['tienda/?', 'tienda.html'],
@@ -96,13 +96,17 @@ ExpiresByType image/svg+xml "access plus 1 year"
 // Categorías del antiguo blog de WordPress (vaeldegines.com/category/<nombre>/).
 const WP_CATEGORIES = ['cnc', 'guitarra', 'guitarras-artesanales', 'herramientas', 'libros', 'luthier', 'maderas', 'materiales', 'ukelele', 'violin'];
 
+// La mentoría se unió a la página de cursos: mentoria.html se conserva como redirección.
+const MENTORIA = 'cursos.html#mentoria';
+const PAGE_STUBS = [['mentoria.html', MENTORIA], ['m/mentoria.html', MENTORIA]];
+
 // Mismas equivalencias que STATIC_REDIRECTS, pero como direcciones concretas.
 const STUB_DIRS = [
   ['blog', 'blog.html'], ['blog/page/2', 'blog.html'], ['blog/page/3', 'blog.html'],
   ...WP_CATEGORIES.map((c) => [`category/${c}`, 'blog.html']),
   ['guitarras-personalizadas', 'guitarras.html'], ['guitarra-artesanal-murcia', 'guitarras.html'],
   ['guitarras-de-luthier-murcia', 'guitarras.html'], ['instrumentos-de-folclore', 'instrumentos.html'],
-  ['mentoria', 'mentoria.html'], ['podcast', 'podcast.html'],
+  ['mentoria', MENTORIA], ['podcast', 'podcast.html'],
   ['la-cabana-del-luthier-temporada-1-2', 'podcast.html'], ['la-cabana-del-luthier-temporada-2', 'podcast.html'],
   ['la-cabana-del-luthier-temporada-2-2', 'podcast.html'],
   ['tienda', 'tienda.html'], ['carrito', 'tienda.html'], ['finalizar-compra', 'tienda.html'],
@@ -142,6 +146,7 @@ function buildRedirectStubs(articles, pageFiles) {
   const entries = [
     ...STUB_DIRS.map(([dir, target]) => [`${dir}/index.html`, target]),
     ...articles.map((a) => [`${a.slug}/index.html`, a.file]),
+    ...PAGE_STUBS,
     ['articulo.html', 'blog-guitarra-clasica-vs-flamenca-luthier.html'],
     ['producto.html', 'producto-paloma.html'],
     ['m/index.html', 'index.html'],
@@ -150,4 +155,4 @@ function buildRedirectStubs(articles, pageFiles) {
   return entries.map(([file, target]) => ({ file, html: stubHtml(file, target) }));
 }
 
-module.exports = { buildHtaccess, buildRedirectStubs };
+module.exports = { buildHtaccess, buildRedirectStubs, stubHtml, MENTORIA };

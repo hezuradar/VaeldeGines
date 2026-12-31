@@ -95,7 +95,7 @@ function mapLink(href) {
       'guitarra-personalizada ': 'contacto.html',
       'instrumentos-de-folclore': 'instrumentos.html',
       'alguna-pregunta-aqui-el-formulario-de-contacto': 'contacto.html',
-      'mentoria': 'mentoria.html',
+      'mentoria': 'cursos.html#mentoria',
       'blog': 'blog.html',
       'tienda': 'tienda.html',
       'la-cabana-del-luthier-temporada-1-2': 'podcast.html',

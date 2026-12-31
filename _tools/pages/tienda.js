@@ -144,7 +144,7 @@ module.exports = `
         <div><span class="category-card__num">05 — Formación</span><h3>Libros y artículos</h3><p>Lecturas y recursos para luthiers y aficionados.</p></div>
         <div class="category-card__foot">Leer ${icons.arrow}</div>
       </a>
-      <a class="category-card reveal" data-delay="2" href="mentoria.html">
+      <a class="category-card reveal" data-delay="2" href="cursos.html#mentoria">
         <div><span class="category-card__num">06 — 1:1</span><h3>Mentoría</h3><p>Sesiones de consultoría sobre luthería y oficio.</p></div>
         <div class="category-card__foot">Reservar ${icons.arrow}</div>
       </a>
