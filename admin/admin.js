@@ -14,6 +14,7 @@ import { firebaseConfig } from './firebase-config.js';
 import { setToken, checkAccess, readText, putFile, toBase64, CATALOG_PATH, GitHubError } from './github.js';
 import { photoUrl, deleteCatalogPhotos } from './fotos.js';
 import { initEditor, openEditor, formatPrice } from './editor.js';
+import { initOrdenTienda, refreshOrdenTienda, ordenarComoTienda } from './orden-tienda.js';
 import { initPublish, refreshPublish } from './publicar.js';
 import { initTestimonios, refreshTestimonios } from './testimonios.js';
 import { initPatrocinadores, refreshPatrocinadores } from './patrocinadores.js';
@@ -184,6 +185,7 @@ async function loadCatalog() {
   setStatus('Cargando catálogo…');
   const file = await readText(CATALOG_PATH);
   items = (file ? JSON.parse(file.content) : []).sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0));
+  await refreshOrdenTienda();
   setStatus('');
   render();
   refreshPublish().catch(() => { /* el estado de publicación es informativo */ });
@@ -210,7 +212,7 @@ async function savePiece(piece) {
 
 function render() {
   const term = $('search').value.trim().toLowerCase();
-  const visible = items
+  const visible = ordenarComoTienda(items)
     .filter((p) => filterCat === 'all' || p.cat === filterCat)
     .filter((p) => !term || `${p.name} ${p.slug} ${p.label}`.toLowerCase().includes(term));
   $('count').textContent = String(items.length);
@@ -319,6 +321,12 @@ initEditor({
 });
 
 initPublish();
+
+initOrdenTienda({
+  friendlyError,
+  setStatus,
+  onSaved: (message) => { setStatus(message, 'ok'); render(); refreshPublish().catch(() => {}); }
+});
 
 initTestimonios({
   friendlyError,

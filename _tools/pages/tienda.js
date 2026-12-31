@@ -2,6 +2,7 @@
 const { icons, ctaBand, contactUrl } = require('../layout');
 const products = require('../data/catalog');
 const { enLetras, capitalizar } = products;
+const { ordenarTienda } = require('../data/tienda');
 const fileOf = (p) => `producto-${p.slug}.html`;
 const countCat = (cat) => products.filter((p) => p.cat === cat).length;
 /** Disponibilidad tal como se ve en la tarjeta: «Disponible» (inmediata), «Vendido» o «Por encargo» (todo lo demás). */
@@ -64,13 +65,14 @@ module.exports = `
           <p><strong data-count>${products.length}</strong> piezas · Precios orientativos</p>
           <label class="sr-only" for="sort">Ordenar por</label>
           <select class="select" id="sort" data-sort>
+            <option value="taller">Orden del taller</option>
             <option value="name">Nombre A–Z</option>
             <option value="price-asc">Precio: menor a mayor</option>
             <option value="price-desc">Precio: mayor a menor</option>
           </select>
         </div>
         <div class="product-grid">
-          ${products.map((p) => `
+          ${ordenarTienda(products).map((p) => `
           <article class="product-card" data-category="${p.cat}" data-availability="${availabilityOf(p)}" data-price="${p.mostrarPrecio ? p.price : ''}" data-name="${p.name}">
             <a class="product-card__media" href="${fileOf(p)}" aria-label="Ver ${p.name}">
               ${p.disponibilidad === 'vendido' ? '<span class="product-badge product-badge--sm product-badge--vendido">Vendido</span>' : (p.novedad ? '<span class="product-badge product-badge--sm">Novedad</span>' : '')}

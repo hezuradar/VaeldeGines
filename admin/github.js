@@ -5,6 +5,7 @@
 
 export const REPO = { owner: 'hezuradar', repo: 'VaeldeGines', branch: 'main' };
 export const CATALOG_PATH = '_tools/data/catalogo.json';
+export const TIENDA_PATH = '_tools/data/tienda.json';
 export const TESTIMONIOS_PATH = '_tools/data/testimonios.json';
 export const BLOG_PATH = '_tools/data/blog-posts.json';
 export const INSTRUMENTOS_PATH = '_tools/data/instrumentos.json';

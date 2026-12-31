@@ -409,7 +409,8 @@
         const mode = sort.value;
         // Las piezas con el precio oculto (data-price vacío) van siempre al final.
         const priceOf = (card, empty) => (card.dataset.price === '' ? empty : Number(card.dataset.price));
-        const sorted = [...cards].sort((a, b) => {
+        // «Orden del taller»: tal como llega la página (el orden elegido en el panel).
+        const sorted = mode === 'taller' ? cards : [...cards].sort((a, b) => {
           if (mode === 'price-asc') return (priceOf(a, Infinity) - priceOf(b, Infinity)) || 0;
           if (mode === 'price-desc') return (priceOf(b, -Infinity) - priceOf(a, -Infinity)) || 0;
           return a.dataset.name.localeCompare(b.dataset.name, 'es');

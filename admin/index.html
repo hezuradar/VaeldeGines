@@ -99,6 +99,19 @@
         </div>
       </div>
 
+      <div class="adm-card ot-panel" id="ordenTienda" role="group" aria-labelledby="ordenTitulo" hidden>
+        <div class="ot-panel__cab">
+          <div>
+            <h2 id="ordenTitulo">Orden de la tienda</h2>
+            <p class="adm-muted">Elige qué piezas salen primero según su disponibilidad. Dentro de cada grupo se respeta el «Orden en el catálogo» de cada pieza.</p>
+          </div>
+          <label class="adm-switch"><input type="checkbox" id="ordenActivo"><span class="adm-switch__track" aria-hidden="true"></span>Ordenar por disponibilidad</label>
+        </div>
+        <ol class="ot-lista" id="ordenLista" hidden></ol>
+        <p class="sr-only" id="ordenAviso" aria-live="polite"></p>
+        <button type="button" class="adm-btn" id="ordenGuardar" disabled>Guardar orden</button>
+      </div>
+
       <div class="adm-chips" role="group" aria-label="Filtrar por categoría">
         <button type="button" class="adm-chip is-active" data-cat="all">Todas</button>
         <button type="button" class="adm-chip" data-cat="guitarras">Guitarras de autor</button>
